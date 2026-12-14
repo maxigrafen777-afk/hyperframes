@@ -1,0 +1,13 @@
+TikTok "In meiner Stadt ..." – Projektordner
+
+Stilvorlage_Roblox_Videos.txt   Alle Regeln: Stimme, Tempo, Schnitte, Story-Aufbau, Farben, Untertitel, Figuren, Dorf
+Erzaehlerstimme_MERKEN.txt      Fish Audio Erzählerstimme (ID + Modell s2.1-pro-free)
+audio/                          Stimmprobe
+bilder/                         Alle festen Figuren + Dorf
+videos/                         Dorf-Drohnenflug (Handy-Version)
+code/figuren/                   Three.js-Szene mit allen Figuren (letzte renderAt-Version = Gruppenbild)
+code/dorf/                      Three.js-Szene vom Dorf
+
+Code braucht three@0.170 + playwright in node_modules:
+  node render.cjs test <prefix> <frame>      -> PNG
+  node render.cjs video out.mp4 start end fps

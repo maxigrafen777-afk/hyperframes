@@ -1,0 +1,14 @@
+ERZÄHLERSTIMME (immer diese nehmen!)
+====================================
+Plattform:   Fish Audio (fish.audio)
+Name:        "Sanfte Erzähler-Stimme"
+Ersteller:   Robin Wegher
+Stimmen-ID:  7261362d8b0848f8b9956e265d03b3f3
+Modell:      s2.1-pro-free   (kostenlos – NICHT s1, das kostet)
+
+In der App: bei der Stimmen-Suche "Sanfte Erzähler-Stimme" eingeben.
+
+Per API:
+  POST https://api.fish.audio/v1/tts
+  Header:  model: s2.1-pro-free
+  JSON:    {"text": "...", "reference_id": "7261362d8b0848f8b9956e265d03b3f3", "format": "wav"}
