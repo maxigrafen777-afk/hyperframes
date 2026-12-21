@@ -26,7 +26,7 @@ To re-check: search "TikTok Creator Rewards Program eligibility" on `support.tik
 
 ## Niche
 
-The chosen niche and its alternatives are in `references/niches.md` (research of Dec 2026, with sources). Default: **"Deutschland in Daten": animated maps and charts that answer one surprising question about money, history or everyday life in under 90 s.** This is what HyperFrames does better than template tools (registry maps, charts, kinetic type), and it sits in the higher-paying finance and education tier. Stay in one niche for the first 60 videos. Switching resets what the algorithm has learnt about your audience.
+The chosen niche and its alternatives are in `references/niches.md` (research of Dec 2026, with sources). AI-native formats (micro-dramas, history POV, AI music personas) and the current AI trend charts are in `references/ai-niches.md`. Default: **"Deutschland in Daten": animated maps and charts that answer one surprising question about money, history or everyday life in under 90 s.** This is what HyperFrames does better than template tools (registry maps, charts, kinetic type), and it sits in the higher-paying finance and education tier. Stay in one niche for the first 60 videos. Switching resets what the algorithm has learnt about your audience.
 
 ## Episode workflow
 
