@@ -1,0 +1,330 @@
+[
+  {
+    "n": 1,
+    "who": "CINDY",
+    "text": "Du hast an Silvester meine Mama geküsst, Achmed!",
+    "start": 0.12,
+    "end": 1.88,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 2,
+    "who": "ACHMED",
+    "text": "Lass mich erklären! Zwei Minuten vorher sagst du:",
+    "start": 1.96,
+    "end": 4.419,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 3,
+    "who": "CINDY",
+    "text": "Um zwölf will ich nen Kuss. Pünktlich. Sonst ist Schluss, Digga.",
+    "start": 4.499,
+    "end": 7.277,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 4,
+    "who": "ACHMED",
+    "text": "Easy, Baby. Ich steh direkt neben dir.",
+    "start": 7.357,
+    "end": 9.138,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 5,
+    "who": "PAPA",
+    "text": "Achmed! Raketen tragen. Sofort.",
+    "start": 9.218,
+    "end": 11.368,
+    "voice": "7aadcfdfa09f44a3a4209fbd234364d3"
+  },
+  {
+    "n": 6,
+    "who": "ACHMED",
+    "text": "Junge, man sagt nicht nein zu nem Boxtrainer.",
+    "start": 11.448,
+    "end": 13.229,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 7,
+    "who": "ACHMED",
+    "text": "Ich schlepp zwanzig Raketen auf die Straße.",
+    "start": 13.309,
+    "end": 15.021,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 8,
+    "who": "ACHMED",
+    "text": "Noch zwanzig Sekunden. Ich renn rein.",
+    "start": 15.101,
+    "end": 17.029,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 9,
+    "who": "ACHMED",
+    "text": "Stockdunkel. Dein Papa macht das Licht aus. Für die Stimmung.",
+    "start": 17.109,
+    "end": 20.169,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 10,
+    "who": "MAMA",
+    "text": "Zehn! Neun! Acht!",
+    "start": 20.249,
+    "end": 22.424,
+    "voice": "285f00e53ff14eb1b111532fb39569d3"
+  },
+  {
+    "n": 11,
+    "who": "ACHMED",
+    "text": "Ich taste mich durchs Wohnzimmer.",
+    "start": 22.504,
+    "end": 23.686,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 12,
+    "who": "ACHMED",
+    "text": "Ich fühl Haare. Sehr viele Haare.",
+    "start": 23.766,
+    "end": 25.485,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 13,
+    "who": "CINDY",
+    "text": "Und das kam dir nicht komisch vor?!",
+    "start": 25.565,
+    "end": 27.033,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 14,
+    "who": "MAMA",
+    "text": "Drei! Zwei! Eins!",
+    "start": 27.113,
+    "end": 28.468,
+    "voice": "285f00e53ff14eb1b111532fb39569d3"
+  },
+  {
+    "n": 15,
+    "who": "ACHMED",
+    "text": "Ich küsse. Pünktlich.",
+    "start": 28.548,
+    "end": 29.771,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 16,
+    "who": "ACHMED",
+    "text": "Das Licht geht an.",
+    "start": 29.851,
+    "end": 30.672,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 17,
+    "who": "CINDY",
+    "text": "Und du knutschst meine Mama, du Lappen!",
+    "start": 30.752,
+    "end": 32.084,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 18,
+    "who": "MAMA",
+    "text": "Ach Achmed. Frohes Neues.",
+    "start": 32.164,
+    "end": 34.297,
+    "voice": "285f00e53ff14eb1b111532fb39569d3"
+  },
+  {
+    "n": 19,
+    "who": "ACHMED",
+    "text": "Dein Papa steht in der Tür. Mit ner brennenden Rakete.",
+    "start": 34.377,
+    "end": 37.505,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 20,
+    "who": "ACHMED",
+    "text": "Papa, es war dunkel! Ich dachte, das ist Cindy!",
+    "start": 37.585,
+    "end": 39.383,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 21,
+    "who": "PAPA",
+    "text": "Cindy hat keine Locken.",
+    "start": 39.463,
+    "end": 40.627,
+    "voice": "7aadcfdfa09f44a3a4209fbd234364d3"
+  },
+  {
+    "n": 22,
+    "who": "CINDY",
+    "text": "Da hat er recht, du Blindfisch.",
+    "start": 40.707,
+    "end": 42.04,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 23,
+    "who": "PAPA",
+    "text": "Hahaha. Passiert. Ist ja Silvester.",
+    "start": 42.12,
+    "end": 44.288,
+    "voice": "7aadcfdfa09f44a3a4209fbd234364d3"
+  },
+  {
+    "n": 24,
+    "who": "ACHMED",
+    "text": "Siehste, Cindy? Alles chillig.",
+    "start": 44.368,
+    "end": 45.883,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 25,
+    "who": "CINDY",
+    "text": "Zu früh gefreut, Digga.",
+    "start": 45.963,
+    "end": 46.947,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 26,
+    "who": "PAPA",
+    "text": "Moment. Wo war eigentlich Cindy?",
+    "start": 47.027,
+    "end": 48.727,
+    "voice": "7aadcfdfa09f44a3a4209fbd234364d3"
+  },
+  {
+    "n": 27,
+    "who": "ACHMED",
+    "text": "Ja, Cindy. Wo warst du um zwölf?",
+    "start": 48.807,
+    "end": 50.478,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 28,
+    "who": "ACHMED",
+    "text": "Ich guck auf deine Story. Gepostet: null Uhr null.",
+    "start": 50.558,
+    "end": 52.893,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 29,
+    "who": "PAPA",
+    "text": "Was ist das denn?",
+    "start": 52.973,
+    "end": 53.758,
+    "voice": "7aadcfdfa09f44a3a4209fbd234364d3"
+  },
+  {
+    "n": 30,
+    "who": "ACHMED",
+    "text": "Du auf dem Balkon. Videoanruf mit Kevin!",
+    "start": 53.838,
+    "end": 56.143,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 31,
+    "who": "ACHMED",
+    "text": "Kevin. Dein Ex, Digga!",
+    "start": 56.223,
+    "end": 57.682,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 32,
+    "who": "ACHMED",
+    "text": "Und du sagst: Frohes Neues, Schatz!",
+    "start": 57.762,
+    "end": 59.519,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 33,
+    "who": "CINDY",
+    "text": "Ich wollte ihm nur Frohes Neues sagen, ey!",
+    "start": 59.599,
+    "end": 61.217,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 34,
+    "who": "ACHMED",
+    "text": "Du nennst ihn Schatz! Bist du dumm?!",
+    "start": 61.297,
+    "end": 63.108,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 35,
+    "who": "CINDY",
+    "text": "Und du hast meine Mama geknutscht, du Opfer!",
+    "start": 63.188,
+    "end": 65.423,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 36,
+    "who": "MAMA",
+    "text": "Ehrlich gesagt war das ein guter Kuss.",
+    "start": 65.503,
+    "end": 67.267,
+    "voice": "285f00e53ff14eb1b111532fb39569d3"
+  },
+  {
+    "n": 37,
+    "who": "CINDY",
+    "text": "Jetzt knackt Papa mit den Fingern. In alle Richtungen.",
+    "start": 67.347,
+    "end": 69.863,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 38,
+    "who": "ACHMED",
+    "text": "Draußen gehen seine Raketen hoch. Alle gleichzeitig.",
+    "start": 69.943,
+    "end": 72.405,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 39,
+    "who": "CINDY",
+    "text": "Wir sitzen auf dem Sofa. Keiner sagt was.",
+    "start": 72.485,
+    "end": 74.313,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 40,
+    "who": "CINDY",
+    "text": "Achmed. Nächstes Jahr feiern wir ganz allein.",
+    "start": 74.393,
+    "end": 76.442,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 41,
+    "who": "ACHMED",
+    "text": "Schatz, chill. Nächstes Jahr mach ich einfach das Licht an.",
+    "start": 76.522,
+    "end": 78.979,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  }
+]

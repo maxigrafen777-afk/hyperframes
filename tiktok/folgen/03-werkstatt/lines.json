@@ -1,0 +1,306 @@
+[
+  {
+    "n": 1,
+    "who": "CINDY",
+    "text": "Ey Achmed! Wer ist Kfz-Werkstatt mit Herz?!",
+    "start": 0.12,
+    "end": 2.516,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 2,
+    "who": "CINDY",
+    "text": "Vierzig Anrufe! Diesen Monat, Digga!",
+    "start": 2.596,
+    "end": 4.649,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 3,
+    "who": "CINDY",
+    "text": "Seit wann ist dein Auto so oft kaputt?",
+    "start": 4.729,
+    "end": 6.675,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 4,
+    "who": "ACHMED",
+    "text": "Schatz, chill. Das Auto ist alt.",
+    "start": 6.755,
+    "end": 8.804,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 5,
+    "who": "CINDY",
+    "text": "Das Auto ist zwei Jahre alt, du Lappen!",
+    "start": 8.884,
+    "end": 10.058,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 6,
+    "who": "CINDY",
+    "text": "Gut. Dann fahren wir da jetzt zusammen hin.",
+    "start": 10.138,
+    "end": 12.103,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 7,
+    "who": "ACHMED",
+    "text": "Junge. Ich schwitze. Sehr.",
+    "start": 12.183,
+    "end": 13.772,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 8,
+    "who": "CINDY",
+    "text": "Zehn Minuten später. Die Werkstatt.",
+    "start": 13.852,
+    "end": 15.585,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 9,
+    "who": "CINDY",
+    "text": "Unter nem Auto rollt jemand raus.",
+    "start": 15.665,
+    "end": 17.038,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 10,
+    "who": "ACHMED",
+    "text": "Jessy. Meine Ex. Mit Schraubenschlüssel.",
+    "start": 17.118,
+    "end": 19.004,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 11,
+    "who": "JESSY",
+    "text": "Achmed! Schon wieder die Bremsen?",
+    "start": 19.084,
+    "end": 20.321,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 12,
+    "who": "ACHMED",
+    "text": "Äh, ja. Schon wieder.",
+    "start": 20.401,
+    "end": 21.914,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 13,
+    "who": "CINDY",
+    "text": "Schon wieder?!",
+    "start": 21.994,
+    "end": 22.564,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 14,
+    "who": "JESSY",
+    "text": "Er kommt jeden Dienstag. Immer mit Kaffee.",
+    "start": 22.644,
+    "end": 24.556,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 15,
+    "who": "CINDY",
+    "text": "Mir bringst du nie Kaffee!",
+    "start": 24.636,
+    "end": 25.621,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 16,
+    "who": "CINDY",
+    "text": "Und du trinkst nicht mal Kaffee!",
+    "start": 25.701,
+    "end": 26.824,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 17,
+    "who": "ACHMED",
+    "text": "Jessy, sag ihr, dass da nix läuft!",
+    "start": 26.904,
+    "end": 28.306,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 18,
+    "who": "JESSY",
+    "text": "Da läuft nix. Er redet die ganze Zeit nur von dir.",
+    "start": 28.386,
+    "end": 30.319,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 19,
+    "who": "ACHMED",
+    "text": "Siehste, Baby? Nur von dir.",
+    "start": 30.399,
+    "end": 31.895,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 20,
+    "who": "ACHMED",
+    "text": "Zu früh gefreut.",
+    "start": 31.975,
+    "end": 32.81,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 21,
+    "who": "JESSY",
+    "text": "Moment. Du bist Cindy?",
+    "start": 32.89,
+    "end": 34.32,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 22,
+    "who": "JESSY",
+    "text": "Dein Auto war doch letzte Woche auch hier.",
+    "start": 34.4,
+    "end": 35.839,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 23,
+    "who": "ACHMED",
+    "text": "Dein Auto, Cindy? Was ist das denn?",
+    "start": 35.919,
+    "end": 37.415,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 24,
+    "who": "JESSY",
+    "text": "Mit so nem Typen. Kevin. Der im Tanktop.",
+    "start": 37.495,
+    "end": 40.352,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 25,
+    "who": "ACHMED",
+    "text": "Kevin?! Dein Ex?! Schon wieder Kevin?!",
+    "start": 40.432,
+    "end": 42.364,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 26,
+    "who": "CINDY",
+    "text": "Der hat mir nur die Reifen gewechselt!",
+    "start": 42.444,
+    "end": 43.846,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 27,
+    "who": "ACHMED",
+    "text": "Digga, Kevin ist Bäcker!",
+    "start": 43.926,
+    "end": 44.893,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 28,
+    "who": "ACHMED",
+    "text": "Gib mal dein Handy. Nagelstudio Bella. Mit Herz?!",
+    "start": 44.973,
+    "end": 47.571,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 29,
+    "who": "ACHMED",
+    "text": "Du warst seit nem Jahr nicht beim Nagelstudio!",
+    "start": 47.651,
+    "end": 49.659,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 30,
+    "who": "ACHMED",
+    "text": "Ich ruf da an. Es geht einer ran. Kevin.",
+    "start": 49.739,
+    "end": 51.96,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 31,
+    "who": "JESSY",
+    "text": "Hahaha. Ihr zwei seid ja schlimmer als ich.",
+    "start": 52.04,
+    "end": 54.134,
+    "voice": "37bab8e91a5a44fa853b41bc6a8730e8"
+  },
+  {
+    "n": 32,
+    "who": "CINDY",
+    "text": "Jessy bringt uns die Rechnung.",
+    "start": 54.214,
+    "end": 55.533,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 33,
+    "who": "CINDY",
+    "text": "Bremsen prüfen: dreihundert Euro.",
+    "start": 55.613,
+    "end": 57.146,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 34,
+    "who": "ACHMED",
+    "text": "Beziehung prüfen: gratis.",
+    "start": 57.226,
+    "end": 58.728,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 35,
+    "who": "CINDY",
+    "text": "Zu Hause. Wir sitzen auf dem Sofa. Keiner sagt was.",
+    "start": 58.808,
+    "end": 61.308,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 36,
+    "who": "CINDY",
+    "text": "Achmed. Löschen wir beide die Nummern?",
+    "start": 61.388,
+    "end": 62.929,
+    "voice": "88b18e0d81474a0ca08e2ea6f9df5ff4"
+  },
+  {
+    "n": 37,
+    "who": "ACHMED",
+    "text": "Ich lösch Kfz-Werkstatt. Du löschst Nagelstudio.",
+    "start": 63.009,
+    "end": 65.528,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  },
+  {
+    "n": 38,
+    "who": "ACHMED",
+    "text": "Schatz, chill. Nächsten Dienstag ist eh Ölwechsel.",
+    "start": 65.608,
+    "end": 68.192,
+    "voice": "06e43704c489420cab97d20ea1d289a3"
+  }
+]

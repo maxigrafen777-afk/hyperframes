@@ -1,0 +1,268 @@
+[
+  {
+    "n": 1,
+    "who": "ACHMED",
+    "text": "In meinem Handy heißt eine Nummer Kfz-Werkstatt. Mit Herz.",
+    "start": 0.12,
+    "end": 3.264
+  },
+  {
+    "n": 2,
+    "who": "ACHMED",
+    "text": "Cindy hat sie gefunden. Vierzig Anrufe. Diesen Monat.",
+    "start": 3.344,
+    "end": 6.26
+  },
+  {
+    "n": 3,
+    "who": "CINDY",
+    "text": "Seit wann ist dein Auto so oft kaputt?",
+    "start": 6.34,
+    "end": 8.286
+  },
+  {
+    "n": 4,
+    "who": "ACHMED",
+    "text": "Schatz, chill. Das Auto ist alt.",
+    "start": 8.366,
+    "end": 10.415
+  },
+  {
+    "n": 5,
+    "who": "ACHMED",
+    "text": "Das Auto ist zwei Jahre alt.",
+    "start": 10.495,
+    "end": 11.874
+  },
+  {
+    "n": 6,
+    "who": "CINDY",
+    "text": "Gut. Dann fahren wir da jetzt zusammen hin.",
+    "start": 11.954,
+    "end": 13.919
+  },
+  {
+    "n": 7,
+    "who": "ACHMED",
+    "text": "Ich schwitze. Sehr.",
+    "start": 13.999,
+    "end": 15.052
+  },
+  {
+    "n": 8,
+    "who": "ACHMED",
+    "text": "Zehn Minuten später. Die Werkstatt.",
+    "start": 15.132,
+    "end": 16.971
+  },
+  {
+    "n": 9,
+    "who": "ACHMED",
+    "text": "Unter einem Auto rollt jemand raus.",
+    "start": 17.051,
+    "end": 18.619
+  },
+  {
+    "n": 10,
+    "who": "ACHMED",
+    "text": "Jessy. Meine Ex. Mit Schraubenschlüssel.",
+    "start": 18.699,
+    "end": 20.585
+  },
+  {
+    "n": 11,
+    "who": "JESSY",
+    "text": "Achmed! Schon wieder die Bremsen?",
+    "start": 20.665,
+    "end": 21.902
+  },
+  {
+    "n": 12,
+    "who": "ACHMED",
+    "text": "Schon wieder. Cindy guckt mich an.",
+    "start": 21.982,
+    "end": 23.827
+  },
+  {
+    "n": 13,
+    "who": "CINDY",
+    "text": "Schon wieder?!",
+    "start": 23.907,
+    "end": 24.476
+  },
+  {
+    "n": 14,
+    "who": "JESSY",
+    "text": "Er kommt jeden Dienstag. Immer mit Kaffee.",
+    "start": 24.556,
+    "end": 26.468
+  },
+  {
+    "n": 15,
+    "who": "ACHMED",
+    "text": "Cindy kriegt nie Kaffee.",
+    "start": 26.548,
+    "end": 27.816
+  },
+  {
+    "n": 16,
+    "who": "CINDY",
+    "text": "Du trinkst nicht mal Kaffee!",
+    "start": 27.896,
+    "end": 29.278
+  },
+  {
+    "n": 17,
+    "who": "ACHMED",
+    "text": "Ich muss das retten. Jessy, sag ihr, dass da nix läuft.",
+    "start": 29.358,
+    "end": 31.911
+  },
+  {
+    "n": 18,
+    "who": "JESSY",
+    "text": "Da läuft nix. Er redet die ganze Zeit nur von dir.",
+    "start": 31.991,
+    "end": 33.924
+  },
+  {
+    "n": 19,
+    "who": "ACHMED",
+    "text": "Cindy lächelt. Ich atme aus.",
+    "start": 34.004,
+    "end": 35.751
+  },
+  {
+    "n": 20,
+    "who": "ACHMED",
+    "text": "Zu früh gefreut.",
+    "start": 35.831,
+    "end": 36.666
+  },
+  {
+    "n": 21,
+    "who": "JESSY",
+    "text": "Moment. Du bist Cindy?",
+    "start": 36.746,
+    "end": 38.176
+  },
+  {
+    "n": 22,
+    "who": "JESSY",
+    "text": "Dein Auto war doch letzte Woche auch hier.",
+    "start": 38.256,
+    "end": 39.695
+  },
+  {
+    "n": 23,
+    "who": "ACHMED",
+    "text": "Cindys Auto? Was ist das denn?",
+    "start": 39.775,
+    "end": 41.435
+  },
+  {
+    "n": 24,
+    "who": "JESSY",
+    "text": "Mit so nem Typen. Kevin. Der im Tanktop.",
+    "start": 41.515,
+    "end": 44.372
+  },
+  {
+    "n": 25,
+    "who": "ACHMED",
+    "text": "Kevin. Ihr Ex. Schon wieder Kevin.",
+    "start": 44.452,
+    "end": 46.266
+  },
+  {
+    "n": 26,
+    "who": "CINDY",
+    "text": "Der hat mir nur die Reifen gewechselt!",
+    "start": 46.346,
+    "end": 47.748
+  },
+  {
+    "n": 27,
+    "who": "ACHMED",
+    "text": "Kevin ist Bäcker.",
+    "start": 47.828,
+    "end": 48.687
+  },
+  {
+    "n": 28,
+    "who": "ACHMED",
+    "text": "Ich nehm ihr Handy. Ein Kontakt heißt Nagelstudio Bella. Mit Herz.",
+    "start": 48.767,
+    "end": 52.701
+  },
+  {
+    "n": 29,
+    "who": "ACHMED",
+    "text": "Cindy war seit einem Jahr nicht beim Nagelstudio.",
+    "start": 52.781,
+    "end": 54.873
+  },
+  {
+    "n": 30,
+    "who": "ACHMED",
+    "text": "Ich ruf an. Es geht einer ran. Kevin.",
+    "start": 54.953,
+    "end": 56.803
+  },
+  {
+    "n": 31,
+    "who": "JESSY",
+    "text": "Hahaha. Ihr zwei seid ja schlimmer als ich.",
+    "start": 56.883,
+    "end": 58.977
+  },
+  {
+    "n": 32,
+    "who": "ACHMED",
+    "text": "Jessy bringt uns die Rechnung.",
+    "start": 59.057,
+    "end": 60.227
+  },
+  {
+    "n": 33,
+    "who": "ACHMED",
+    "text": "Bremsen prüfen: dreihundert Euro.",
+    "start": 60.307,
+    "end": 62.007
+  },
+  {
+    "n": 34,
+    "who": "ACHMED",
+    "text": "Beziehung prüfen: gratis.",
+    "start": 62.087,
+    "end": 63.59
+  },
+  {
+    "n": 35,
+    "who": "ACHMED",
+    "text": "Zu Hause. Wir sitzen auf dem Sofa. Keiner sagt was.",
+    "start": 63.67,
+    "end": 66.627
+  },
+  {
+    "n": 36,
+    "who": "CINDY",
+    "text": "Achmed. Löschen wir beide die Nummern?",
+    "start": 66.707,
+    "end": 68.248
+  },
+  {
+    "n": 37,
+    "who": "ACHMED",
+    "text": "Ich lösch Kfz-Werkstatt. Sie löscht Nagelstudio.",
+    "start": 68.328,
+    "end": 71.05
+  },
+  {
+    "n": 38,
+    "who": "ACHMED",
+    "text": "Schatz, chill. Nächsten Dienstag ist eh Ölwechsel.",
+    "start": 71.13,
+    "end": 73.714
+  }
+]

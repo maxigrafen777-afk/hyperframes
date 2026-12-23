@@ -1,0 +1,29 @@
+[
+  {
+    "n": 13,
+    "who": "MAMA",
+    "text": "Hallo ihr Süßen! Wir sind zu früh!",
+    "heard": "Hallo, ihr Süßen! Wir sind zu früh!",
+    "missing": [],
+    "dur": 1.59,
+    "tries": 1
+  },
+  {
+    "n": 32,
+    "who": "MAMA",
+    "text": "Ach so, das ist Tinder?",
+    "heard": "Ach so, das ist Tinder.",
+    "missing": [],
+    "dur": 1.1,
+    "tries": 4
+  },
+  {
+    "n": 33,
+    "who": "MAMA",
+    "text": "Ich dachte, das ist für Rezepte.",
+    "heard": "Ich dachte, das ist für Rezepte.",
+    "missing": [],
+    "dur": 1.52,
+    "tries": 2
+  }
+]

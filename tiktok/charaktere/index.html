@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Figuren-Casting: das Mädchen</title>
+    <script src="assets/gsap-3.14.2.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1b1412;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1b1412;
+        font-family: "Poppins", sans-serif;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+      }
+      .label {
+        position: absolute;
+        left: 80px;
+        right: 180px;
+        top: 1270px;
+      }
+      .card {
+        display: inline-block;
+        padding: 34px 44px 38px;
+        border-radius: 36px;
+        background: rgba(20, 14, 12, 0.72);
+        color: #fff;
+      }
+      .name {
+        font-size: 104px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .trait {
+        margin-top: 18px;
+        font-size: 40px;
+        font-weight: 400;
+        color: #f3dccb;
+      }
+      .num {
+        position: absolute;
+        left: 80px;
+        top: 200px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: rgba(20, 14, 12, 0.72);
+        color: #fff;
+        font-size: 36px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="casting"
+      data-start="0"
+      data-duration="16"
+      data-width="1080"
+      data-height="1920"
+    >
+      <section
+        id="stage"
+        class="clip"
+        data-start="0"
+        data-duration="16"
+        data-track-index="0"
+      ></section>
+
+      <div
+        class="clip"
+        data-start="0"
+        data-duration="4"
+        data-track-index="1"
+        style="position: absolute; inset: 0; z-index: 2"
+      >
+        <div class="num">Option A · Braun</div>
+        <div class="label">
+          <div class="card">
+            <div class="name">Lena, 24</div>
+            <div class="trait">Senfgelber Hoodie, rote Herzspange</div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="clip"
+        data-start="4"
+        data-duration="4"
+        data-track-index="1"
+        style="position: absolute; inset: 0; z-index: 2"
+      >
+        <div class="num">Option A · Braun</div>
+        <div class="label">
+          <div class="card">
+            <div class="name">Lena, 24</div>
+            <div class="trait">Von der Seite: lange Haare, Muttermal</div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="clip"
+        data-start="8"
+        data-duration="4"
+        data-track-index="1"
+        style="position: absolute; inset: 0; z-index: 2"
+      >
+        <div class="num">Option B · Blond</div>
+        <div class="label">
+          <div class="card">
+            <div class="name">Lena, 24</div>
+            <div class="trait">Gleicher Look, blonde Haare</div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="clip"
+        data-start="12"
+        data-duration="4"
+        data-track-index="1"
+        style="position: absolute; inset: 0; z-index: 2"
+      >
+        <div class="num">Option B · Blond</div>
+        <div class="label">
+          <div class="card">
+            <div class="name">Lena, 24</div>
+            <div class="trait">Von der Seite: lange Haare, Muttermal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { createGirlScene } from "./assets/girl.js";
+
+      const SEG = 4;
+      const variants = [
+        { hair: ["#5b3a24", "#6e472c", "#4a2e1c"], hairShine: "#c48a5a", brow: "#4a2e1c", eyes: "#5a3d24", skin: "#f0c5a3", lips: "#c96a6e", top: "#e0a526", topDark: "#b07c12", bg: ["#d9a27a", "#6e4634"], seed: 3 },
+        { hair: ["#c9a06a", "#d8b37c", "#b88c56"], hairShine: "#fbe3ad", brow: "#9a7448", eyes: "#4f7a5a", skin: "#f2c8a8", lips: "#cf7076", top: "#e0a526", topDark: "#b07c12", bg: ["#9fb4c9", "#3e4a5e"], seed: 3 },
+      ];
+      const shots = [
+        { look: 0, from: -0.16, to: 0.12 },
+        { look: 0, from: 0.55, to: 0.75 },
+        { look: 1, from: 0.16, to: -0.12 },
+        { look: 1, from: -0.55, to: -0.75 },
+      ];
+      const renderAt = createGirlScene(document.getElementById("stage"), variants, shots, SEG);
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 16, duration: 16, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+      document.querySelectorAll("#root > .clip[data-track-index='1']").forEach((clip, i) => {
+        const at = i * SEG;
+        tl.fromTo(
+          clip.querySelector(".card"),
+          { y: 60, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          at + 0.2,
+        );
+        tl.fromTo(
+          clip.querySelector(".num"),
+          { y: -30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          at + 0.1,
+        );
+      });
+      window.addEventListener("hf-seek", (e) => {
+        if (typeof e.detail?.time === "number")
+          renderAt(Math.max(0, Math.min(15.999, e.detail.time)));
+      });
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["casting"] = tl;
+    </script>
+  </body>
+</html>

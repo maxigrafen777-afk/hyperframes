@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Look-Test: Cindy und Achmed</title>
+    <script src="assets/gsap-3.14.2.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        font-family: "Poppins", sans-serif;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+      }
+      .cap {
+        position: absolute;
+        left: 90px;
+        right: 170px;
+        top: 1180px;
+        text-align: center;
+        font-size: 82px;
+        font-weight: 900;
+        line-height: 1.1;
+        color: #fff;
+        text-shadow:
+          0 0 4px #000,
+          0 5px 0 #1a1a1a,
+          4px 4px 0 #1a1a1a,
+          -4px 4px 0 #1a1a1a,
+          4px -3px 0 #1a1a1a,
+          -4px -3px 0 #1a1a1a;
+      }
+      .cap b {
+        color: #ffd23f;
+        font-weight: 900;
+      }
+      .sfx {
+        position: absolute;
+        left: 120px;
+        top: 300px;
+        font-size: 150px;
+        font-weight: 900;
+        color: #ffd23f;
+        transform: rotate(-8deg);
+        text-shadow:
+          0 8px 0 #2a1a10,
+          6px 6px 0 #2a1a10,
+          -6px 6px 0 #2a1a10,
+          6px -4px 0 #2a1a10,
+          -6px -4px 0 #2a1a10;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="look" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <section id="stage" class="clip" data-start="0" data-duration="9" data-track-index="0"></section>
+      <div id="cap-1" class="clip cap" data-start="0" data-duration="3" data-track-index="1">Achmed schaut <b>schon wieder</b> Fußball</div>
+      <div id="cap-2" class="clip cap" data-start="3" data-duration="3" data-track-index="1">Und Cindy? <b>Kocht.</b></div>
+      <div id="sfx-2" class="clip sfx" data-start="3.2" data-duration="2.8" data-track-index="2">SEUFZ!</div>
+      <div id="cap-3" class="clip cap" data-start="6" data-duration="3" data-track-index="1">„Nur noch <b>ein</b> Spiel, Schatz!“</div>
+    </div>
+
+    <script type="module">
+      import { THREE, makePerson, makeLivingRoom, makeRenderer, addLights } from "./assets/world.js";
+
+      const renderer = makeRenderer(document.getElementById("stage"), 1080, 1920);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#f4e4c4");
+      addLights(scene);
+      makeLivingRoom(scene);
+
+      const lena = makePerson({ pose: "sit", hairStyle: "long", lashes: true, mole: true, earrings: true, phone: "#f27aa6", head: [0.6, 0.62, 0.55, 0.2], wide: 0.92, skin: "#f3c7a5", skinDark: "#e8ad8c", hair: "#5a3620", hairHi: "#e3b874", brow: "#4f2f1a", top: "#f28fb0", pants: "#8fb0d8", shoes: "#f4f0e8" });
+      lena.position.set(-0.5, 0, -0.45);
+      lena.rotation.y = 0.18;
+      lena.userData.head.rotation.y = 0.45;
+      scene.add(lena);
+
+      const ben = makePerson({ pose: "sit", hairStyle: "curly", beard: true, browH: 0.075, browW: 0.17, head: [0.68, 0.66, 0.58, 0.12], wide: 1.18, skin: "#e9b48e", skinDark: "#d99a74", hair: "#2e2018", top: "#9aa0a8", pants: "#3b4a63", shoes: "#f4f0e8" });
+      ben.position.set(0.52, 0, -0.45);
+      ben.scale.setScalar(1.08);
+      ben.rotation.y = -0.1;
+      scene.add(ben);
+
+      const camera = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.05, 40);
+      const shots = [
+        { from: [0.3, 1.45, 4.6], to: [0.25, 1.4, 4.2], look: [0, 0.85, -0.3], fov: 50, lena: "annoyed", ben: "happy" },
+        { from: [0.05, 1.6, 1.55], to: [-0.02, 1.57, 1.3], look: [-0.5, 1.4, -0.42], fov: 40, lena: "annoyed", ben: "happy" },
+        { from: [0.0, 1.72, 2.25], to: [0.08, 1.7, 2.0], look: [0.52, 1.52, -0.42], fov: 40, lena: "annoyed", ben: "smug" },
+      ];
+      const v = (a) => new THREE.Vector3(...a);
+      function renderAt(t) {
+        const i = Math.min(2, Math.max(0, Math.floor(t / 3)));
+        const s = shots[i];
+        const p = (t - i * 3) / 3;
+        const e = p * p * (3 - 2 * p);
+        camera.fov = s.fov;
+        camera.updateProjectionMatrix();
+        camera.position.copy(v(s.from).lerp(v(s.to), e));
+        camera.lookAt(v(s.look));
+        lena.userData.setMood(s.lena);
+        ben.userData.setMood(s.ben);
+        renderer.render(scene, camera);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 9, duration: 9, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+      ["#cap-1", "#cap-2", "#cap-3"].forEach((id, i) => tl.fromTo(id, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, i * 3 + 0.1));
+      tl.fromTo("#sfx-2", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 3.3);
+      window.addEventListener("hf-seek", (e) => {
+        if (typeof e.detail?.time === "number") renderAt(Math.max(0, Math.min(8.999, e.detail.time)));
+      });
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["look"] = tl;
+    </script>
+  </body>
+</html>
