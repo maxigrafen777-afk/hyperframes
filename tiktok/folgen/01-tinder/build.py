@@ -185,7 +185,7 @@ D = {r["n"]: (L[i + 1]["start"] if i + 1 < len(L) else TOTAL) - r["start"] for i
 cut = lambda n, f: S[n] + D[n] * f  # time of a reaction cut inside line n
 OUT = L[-1]["end"] + 0.35
 cues = [
-    (S[1], boom(0.7)), (S[1], pop()), (S[1] + 0.12, match()), (cut(1, 0.5), whoosh(0.25)),
+    (S[0], boom(0.7)), (S[0], pop()), (cut(0, 0.5), match()), (cut(0, 0.5), pop()), (S[1], whoosh(0.25)), (cut(1, 0.5), pop()),
     (cut(2, 0.66), pop()),
     (S[3], tick()), (S[3] + 0.5, tick()), (cut(3, 0.6), pop()),
     (S[4], boom(0.5) * 0.6),
