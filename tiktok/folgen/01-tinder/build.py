@@ -12,7 +12,7 @@ TEMPO, GAP, GAP_SWITCH, LEAD = 1.0, 0.04, 0.1, 0.02  # reference pacing: no paus
 
 L = json.load(open("lines.json"))
 # short dramatic beats before the big reveals (the only pauses longer than the reference pacing)
-PAUSE = {25: 0.3, 29: 0.28, 34: 0.42, 41: 0.32}
+PAUSE = {1: 0.114, 25: 0.3, 29: 0.28, 34: 0.42, 41: 0.32}
 TAIL = 2.3  # outro after the last line: crack from the kitchen + teaser for episode 2
 
 
