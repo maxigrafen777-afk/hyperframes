@@ -8,7 +8,7 @@ import json, math, re, subprocess, wave
 import numpy as np
 
 SR = 44100
-TEMPO, GAP, GAP_SWITCH, LEAD = 1.0, 0.04, 0.1, 0.1  # reference pacing: no pause over 0.35 s; speed comes from the TTS itself, never atempo
+TEMPO, GAP, GAP_SWITCH, LEAD = 1.0, 0.04, 0.1, 0.02  # reference pacing: no pause over 0.35 s; speed comes from the TTS itself, never atempo
 
 L = json.load(open("lines.json"))
 # short dramatic beats before the big reveals (the only pauses longer than the reference pacing)
@@ -185,7 +185,7 @@ D = {r["n"]: (L[i + 1]["start"] if i + 1 < len(L) else TOTAL) - r["start"] for i
 cut = lambda n, f: S[n] + D[n] * f  # time of a reaction cut inside line n
 OUT = L[-1]["end"] + 0.35
 cues = [
-    (S[0], boom(0.7)), (S[0], pop()), (cut(0, 0.5), match()), (cut(0, 0.5), pop()), (S[1], whoosh(0.25)), (cut(1, 0.5), pop()),
+    (0.0, boom(1.0) * 1.4), (0.0, scratch()), (0.0, pop()), (cut(0, 0.24), boom(0.5)), (cut(0, 0.24), pop()), (cut(0, 0.52) - 0.12, whoosh(0.14)), (cut(0, 0.52), boom(0.7) * 1.2), (cut(0, 0.52), match()), (S[1], whoosh(0.25)), (cut(1, 0.5), pop()),
     (cut(2, 0.66), pop()),
     (S[3], tick()), (S[3] + 0.5, tick()), (cut(3, 0.6), pop()),
     (S[4], boom(0.5) * 0.6),
@@ -215,60 +215,69 @@ for at, x in cues:
     sfx[i : i + len(x)] += x[: N - i]
 write("audio/sfx.wav", sfx)
 
-# ---------- music: self-composed cheeky sitcom groove (own work, free to publish), 112 bpm ----------
-# I-vi-IV-V in C: staccato bass, offbeat ukulele-style chords, soft kick/snap/shaker, sparse marimba hook
-BPM = 112
+# ---------- music: self-composed tense "drama" underscore (own work, free to publish), 142 bpm ----------
+# D minor, Dm-Bb-Gm-A: pulsing bass 8ths, staccato 16th string ostinato, clock-tick hats,
+# heartbeat kick, low drone; layers build up toward the 300-matches reveal
+BPM = 142
 BEAT = 60 / BPM
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
-def env(n, dec):
+def env(n, dec, att=0.004):
     t = np.arange(n) / SR
     e = np.exp(-t / dec)
-    a = min(n, int(0.004 * SR)); e[:a] *= np.linspace(0, 1, a)
+    a = min(n, max(1, int(att * SR))); e[:a] *= np.linspace(0, 1, a)
     return e
-def marimba(m, dur=0.5):
-    n = int(dur * SR); t = np.arange(n) / SR; f = hz(m)
-    return ((np.sin(2*np.pi*f*t) + 0.25*np.sin(2*np.pi*4*f*t)*np.exp(-t/0.05)) * env(n, 0.22)).astype(np.float32)
-def uke(m, dur=0.22):
-    n = int(dur * SR); t = np.arange(n) / SR; f = hz(m)
-    x = sum(np.sin(2*np.pi*f*h*t) / h**1.3 for h in range(1, 6))
-    return (x * env(n, 0.09)).astype(np.float32)
-def bassn(m, dur=0.3):
-    n = int(dur * SR); t = np.arange(n) / SR; f = hz(m)
-    x = np.sin(2*np.pi*f*t) + 0.3*np.sin(2*np.pi*2*f*t)
-    e = env(n, 0.16); e[-int(0.02*SR):] *= np.linspace(1, 0, int(0.02*SR))
-    return (x * e).astype(np.float32)
+def saw(f, n, harm=10):
+    t = np.arange(n) / SR
+    return sum(np.sin(2*np.pi*f*h*t) / h for h in range(1, harm + 1) if f * h < 9000)
+def stab(m, dur=0.11):
+    n = int(dur * SR)
+    x = saw(hz(m), n, 8) * env(n, 0.05, 0.003)
+    return (x / 1.6).astype(np.float32)
+def bassn(m, dur=0.2):
+    n = int(dur * SR)
+    x = saw(hz(m), n, 5) * env(n, 0.12, 0.003)
+    x[-int(0.015*SR):] *= np.linspace(1, 0, int(0.015*SR))
+    return (x / 1.5).astype(np.float32)
 def kick():
-    n = int(0.16 * SR); t = np.arange(n) / SR
-    f = 50 + 70 * np.exp(-t / 0.03)
-    return (np.sin(2*np.pi*np.cumsum(f)/SR) * env(n, 0.06)).astype(np.float32)
+    n = int(0.22 * SR); t = np.arange(n) / SR
+    f = 45 + 80 * np.exp(-t / 0.025)
+    return (np.sin(2*np.pi*np.cumsum(f)/SR) * env(n, 0.08)).astype(np.float32)
 def noise_hit(dur, dec, hp):
     n = int(dur * SR); x = rng.uniform(-1, 1, n)
     for _ in range(hp): x = np.diff(x, prepend=0)
-    return (x / (np.abs(x).max() + 1e-6) * env(n, dec)).astype(np.float32)
-SNAP, SHAKE, KICK = noise_hit(0.08, 0.025, 1), noise_hit(0.04, 0.012, 2), kick()
-prog = [(48, [60, 64, 67]), (45, [60, 64, 69]), (41, [60, 65, 69]), (43, [59, 62, 67])]  # C Am F G (bass root midi, chord)
-hook = [(0, 76), (0.5, 79), (1.5, 76), (2, 74), (3, 72), (4, 74), (4.5, 76), (5.5, 72), (6, 69), (7, 67),
-        (8, 76), (8.5, 79), (9.5, 81), (10, 79), (11, 76), (12, 74), (12.5, 72), (13.5, 74), (14, 72)]  # beats within a 4-bar phrase
+    return (x / (np.abs(x).max() + 1e-6) * env(n, dec, 0.001)).astype(np.float32)
+TICK, KICK = noise_hit(0.03, 0.006, 3), kick()
+prog = [(38, [62, 65, 69]), (34, [62, 65, 70]), (31, [62, 67, 70]), (33, [61, 64, 69])]  # Dm Bb Gm A
 music = np.zeros(N, np.float32)
 def put(at, x, g):
     i = int(at * SR)
     if 0 <= i < N: music[i:i + len(x)] += x[:N - i] * g
+# intensity 0..1 over the story: tense start, calmer in the living room, rises with Papa, peak at 300 matches
+def level(t):
+    pts = [(0, 1.0), (S[1], 0.85), (S[12], 0.75), (S[15], 0.85), (S[24], 0.9), (S[30], 0.95), (S[34], 1.0), (S[37], 0.95), (TOTAL, 0.95)]
+    for (t1, a1), (t2, a2) in zip(pts, pts[1:]):
+        if t1 <= t <= t2: return a1 + (a2 - a1) * (t - t1) / max(1e-6, t2 - t1)
+    return 0.9
 bar = 0
 while bar * 4 * BEAT < TOTAL:
     t0 = bar * 4 * BEAT
-    root, ch = prog[bar % 4]
-    for bt, nm, g in [(0, root, 1.0), (1.5, root + 7, 0.7), (2, root, 0.9), (3, root + 12, 0.6), (3.5, root + 7, 0.5)]:
-        put(t0 + bt * BEAT, bassn(nm), 0.55 * g)
-    for off in (0.5, 1.5, 2.5, 3.5):  # offbeat strum
-        for j, nm in enumerate(ch):
-            put(t0 + off * BEAT + j * 0.012, uke(nm), 0.16)
-    for bt in (0, 2): put(t0 + bt * BEAT, KICK, 0.5)
-    for bt in (1, 3): put(t0 + bt * BEAT, SNAP, 0.22)
-    for e8 in range(8): put(t0 + e8 * BEAT / 2, SHAKE, 0.07 if e8 % 2 else 0.04)
-    if (bar // 4) % 2 == 1:  # hook every other phrase, so it does not fight the voice
-        for bt, nm in hook:
-            pb = (bar % 4) * 4
-            if pb <= bt < pb + 4: put(t0 + (bt - pb) * BEAT, marimba(nm), 0.3)
+    root, ch = prog[(bar // 2) % 4]  # two bars per chord
+    lv = level(t0)
+    for e8 in range(8):  # driving bass 8ths, octave jump on the offbeats
+        put(t0 + e8 * BEAT / 2, bassn(root + (12 if e8 % 2 else 0)), 0.5 * (1.0 if e8 % 2 == 0 else 0.7))
+    arp = [ch[0], ch[1], ch[2], ch[1] + 12 if lv > 0.85 else ch[1]]
+    for s16 in range(16):  # staccato string ostinato
+        nm = arp[s16 % 4] + (12 if lv >= 0.95 and s16 % 8 >= 4 else 0)
+        put(t0 + s16 * BEAT / 4, stab(nm), (0.22 if s16 % 4 == 0 else 0.14) * (0.6 + 0.4 * lv))
+    for s16 in range(16):  # clock ticks
+        put(t0 + s16 * BEAT / 4, TICK, (0.09 if s16 % 2 == 0 else 0.05) * lv)
+    for bt in (0, 0.5, 2, 2.5):  # heartbeat ba-bum
+        put(t0 + bt * BEAT, KICK, (0.6 if bt % 1 == 0 else 0.4) * (0.5 + 0.5 * lv))
+    # low drone on the chord root, swells over the 2-bar chord
+    if bar % 2 == 0:
+        n = int(8 * BEAT * SR)
+        dr = (saw(hz(root + 12), n, 4) + saw(hz(root + 12) * 1.004, n, 4)) * np.sin(np.linspace(0, np.pi, n)) ** 2
+        put(t0, dr.astype(np.float32), 0.07 * lv)
     bar += 1
 music /= np.abs(music).max() + 1e-6
 # mood: music drops out on the reveals, gets soft and muffled on the sofa, back for the outro
@@ -298,7 +307,7 @@ sh(
     "ffmpeg", "-v", "error", "-y", "-i", "audio/voice.wav", "-i", "audio/sfx.wav", "-i", "audio/music.wav",
     "-filter_complex",
     "[0]volume=1.0,asplit=3[v][vk][vk2];[1]volume=0.5[s0];[s0][vk]sidechaincompress=threshold=0.02:ratio=8:attack=5:release=300[s];"
-    "[2]volume=0.18[m0];[m0][vk2]sidechaincompress=threshold=0.03:ratio=2.5:attack=10:release=400[m];[v][s][m]amix=inputs=3:normalize=0,"  # effects and music duck under the voice
+    "[2]volume=0.34[m0];[m0][vk2]sidechaincompress=threshold=0.03:ratio=2:attack=10:release=400[m];[v][s][m]amix=inputs=3:normalize=0,"  # effects and music duck under the voice
     "acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-12:LRA=6:TP=-1[o]",
     "-map", "[o]", "-ar", str(SR), "-ac", "2", "audio/mix.wav",
 )
