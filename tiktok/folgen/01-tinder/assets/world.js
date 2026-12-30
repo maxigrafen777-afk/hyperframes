@@ -118,36 +118,6 @@ function knit() {
   return knitCache;
 }
 const fabric = (color) => mat(color, { roughness: 0.95, bumpMap: knit(), bumpScale: 0.6 });
-let leoCache;
-function leopard() {
-  if (leoCache) return leoCache;
-  leoCache = canvasTex(
-    256,
-    256,
-    (g, w, h) => {
-      g.fillStyle = "#e7b062";
-      g.fillRect(0, 0, w, h);
-      const rnd = mulberry32(44);
-      for (let i = 0; i < 46; i++) {
-        const x = rnd() * w,
-          y = rnd() * h,
-          r = 7 + rnd() * 7;
-        g.fillStyle = "#8a4a1c";
-        g.beginPath();
-        g.ellipse(x, y, r, r * 0.8, rnd() * 3, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = "#2a1a10";
-        g.lineWidth = 3.5;
-        g.strokeStyle = "#2a1a10";
-        g.beginPath();
-        g.arc(x, y, r + 2, rnd() * 3, rnd() * 3 + 3.6);
-        g.stroke();
-      }
-    },
-    [2, 2],
-  );
-  return leoCache;
-}
 
 // ---------------- people ----------------
 // opts: skin, hair, hairStyle ("long" | "short"), top, pants, shoes, eyes, pose ("sit" | "stand"), mood
@@ -156,7 +126,7 @@ export function makePerson(o) {
   const skin = mat(o.skin, { roughness: 0.7 });
   const skinDark = mat(o.skinDark, { roughness: 0.75 });
   const hair = mat(o.hair, { roughness: 0.75 });
-  const top = o.leopard ? mat("#ffffff", { map: leopard(), roughness: 0.6 }) : fabric(o.top);
+  const top = o.leopard ? fabric("#e2a95a") : fabric(o.top);
   const pants = fabric(o.pants);
   const shoes = mat(o.shoes, { roughness: 0.6 });
   const sit = o.pose === "sit";
@@ -227,9 +197,32 @@ export function makePerson(o) {
     arm.rotation.set(...arm.userData.base);
     put(arm, rbox(0.16, 0.52, 0.17, 0.07), top, [0, -0.24, 0]);
     if (o.stripes) put(arm, rbox(0.04, 0.5, 0.18, 0.015), mat("#f4f4f4"), [s * 0.065, -0.24, 0]);
+    if (o.leopard)
+      for (let i = 0; i < 4; i++)
+        for (const f of [1, -1])
+          put(
+            arm,
+            new THREE.SphereGeometry(1, 12, 8),
+            mat("#8a4a1c", { roughness: 0.9 }),
+            [((i % 2) - 0.5) * 0.06, -0.06 - i * 0.11, f * 0.088],
+            null,
+            [0.026, 0.021, 0.01],
+          );
     if (o.gloves)
       put(arm, rbox(0.24, 0.26, 0.26, 0.1), mat("#d8262e", { roughness: 0.35 }), [0, -0.6, 0.02]);
     else put(arm, rbox(0.14, 0.13, 0.14, 0.06), skin, [0, -0.55, 0]);
+    if (o.handbag && s === -1) {
+      // small handbag hanging from the forearm
+      const bm = mat(o.handbag, { roughness: 0.35, metalness: 0.15 });
+      put(arm, rbox(0.26, 0.2, 0.1, 0.035), bm, [0.06, -0.48, 0.12]);
+      put(arm, new THREE.TorusGeometry(0.075, 0.012, 8, 24, Math.PI), bm, [0.06, -0.38, 0.12]);
+      put(
+        arm,
+        rbox(0.06, 0.03, 0.02, 0.008),
+        mat("#e6b53a", { roughness: 0.2, metalness: 0.85 }),
+        [0.06, -0.44, 0.175],
+      );
+    }
     if (o.nails) {
       // long glossy nails on the fingertips
       const nm = mat(o.nails, { roughness: 0.15, metalness: 0.1 });
@@ -255,6 +248,52 @@ export function makePerson(o) {
   if (o.stripes)
     for (const s of [-1, 1])
       put(root, rbox(0.05, 0.6, 0.02, 0.01), mat("#f4f4f4"), [s * 0.12, ty, 0.18]);
+  if (o.belly) {
+    // round belly pushing the top forward
+    put(root, new THREE.SphereGeometry(1, 28, 20), top, [0, ty - 0.08, 0.1], null, [
+      0.27 * W,
+      0.24,
+      0.17,
+    ]);
+  }
+  if (o.openJacket) {
+    // open zip jacket: white vest showing in the middle, zipper edges either side
+    put(root, rbox(0.17, 0.6, 0.02, 0.008), mat("#f4f4f2", { roughness: 0.9 }), [
+      0,
+      ty + 0.01,
+      0.175,
+    ]);
+    if (o.belly)
+      put(
+        root,
+        new THREE.SphereGeometry(1, 24, 16),
+        mat("#f4f4f2", { roughness: 0.9 }),
+        [0, ty - 0.08, 0.105],
+        null,
+        [0.085, 0.235, 0.172],
+      );
+    const zm = mat("#d9dde2", { roughness: 0.3, metalness: 0.7 });
+    for (const sd of [-1, 1])
+      put(root, rbox(0.014, 0.6, 0.02, 0.005), zm, [sd * 0.092, ty + 0.01, 0.185]);
+  }
+  if (o.leopard) {
+    // leopard print: round brown spots with a dark rim, on a jittered grid over front and back
+    const spot = mat("#8a4a1c", { roughness: 0.9 });
+    const rim = mat("#2a1a10", { roughness: 0.9 });
+    const dot = new THREE.SphereGeometry(1, 14, 10);
+    const rnd = mulberry32(44);
+    const sw = 0.56 * W;
+    for (const face of [1, -1])
+      for (let gy = 0; gy < 4; gy++)
+        for (let gx = 0; gx < 4; gx++) {
+          const x = (-0.5 + (gx + 0.5 + (gy % 2) * 0.5) / 4.5) * (sw - 0.08) + (rnd() - 0.5) * 0.04;
+          const y = ty - 0.22 + gy * 0.14 + (rnd() - 0.5) * 0.04;
+          if (face === 1 && o.necklace && y > ty + 0.1 && Math.abs(x) < 0.2) continue;
+          const r = 0.03 + rnd() * 0.01;
+          put(root, dot, rim, [x, y, face * 0.176], null, [r * 1.25, r * 1.05, 0.012]);
+          put(root, dot, spot, [x, y, face * 0.182], null, [r, r * 0.8, 0.012]);
+        }
+  }
   if (o.necklace) {
     const pearl = mat("#fbf6ee", { roughness: 0.2, metalness: 0.1 });
     const g = new THREE.SphereGeometry(0.028, 12, 10);
@@ -310,7 +349,39 @@ export function makePerson(o) {
       [0, ty + 0.33, 0.2],
       [-0.22, 0, Math.PI],
     );
-    put(root, rbox(0.06, 0.075, 0.025, 0.012), gold, [0, ty + 0.15, 0.205], [-0.22, 0, 0]);
+    if (o.chainPendant === "glove") {
+      // tiny red boxing glove hanging from the chain
+      const gm = mat("#d8262e", { roughness: 0.3 });
+      put(root, rbox(0.09, 0.1, 0.06, 0.03), gm, [0, ty + 0.13, 0.215], [-0.22, 0, 0]);
+      put(root, rbox(0.04, 0.05, 0.05, 0.02), gm, [0.045, ty + 0.12, 0.225], [-0.22, 0, 0.4]);
+      put(
+        root,
+        rbox(0.08, 0.03, 0.06, 0.012),
+        mat("#f4f0e8"),
+        [0, ty + 0.07, 0.205],
+        [-0.22, 0, 0],
+      );
+    } else put(root, rbox(0.06, 0.075, 0.025, 0.012), gold, [0, ty + 0.15, 0.205], [-0.22, 0, 0]);
+  }
+  if (o.whistle) {
+    // coach whistle on a black cord, resting on the chest
+    const cord = mat("#222222", { roughness: 0.8 });
+    put(
+      root,
+      new THREE.TorusGeometry(0.2, 0.008, 8, 40, Math.PI),
+      cord,
+      [0, ty + 0.36, 0.19],
+      [-0.2, 0, Math.PI],
+    );
+    const wm = mat("#cfd4da", { roughness: 0.2, metalness: 0.9 });
+    put(root, rbox(0.1, 0.055, 0.055, 0.02), wm, [-0.2, ty + 0.14, 0.22], [0, 0, 0.5]);
+    put(
+      root,
+      new THREE.CylinderGeometry(0.04, 0.04, 0.055, 18),
+      wm,
+      [-0.16, ty + 0.12, 0.22],
+      [Math.PI / 2, 0, 0],
+    );
   }
 
   // head
@@ -364,7 +435,16 @@ export function makePerson(o) {
   const blush = mat("#f29a9a", { roughness: 0.9, transparent: true, opacity: 0.85 });
   for (const s of [-1, 1])
     put(head, rbox(0.1, 0.055, 0.01, 0.004), blush, [s * 0.2, -0.09, F - 0.003]);
-  put(head, rbox(0.075, 0.07, 0.06, 0.025), skinDark, [0, -0.06, F + 0.01]);
+  if (o.boxerNose) {
+    // broken boxer's nose: wider, bent to one side, with a bump
+    put(head, rbox(0.1, 0.09, 0.07, 0.03), skinDark, [0.015, -0.06, F + 0.015], [0, 0, 0.28]);
+    put(head, rbox(0.05, 0.04, 0.04, 0.015), skinDark, [-0.005, -0.015, F + 0.03], [0, 0, -0.3]);
+  } else put(head, rbox(0.075, 0.07, 0.06, 0.025), skinDark, [0, -0.06, F + 0.01]);
+  if (o.scar) {
+    // small pale scar running down through the left brow
+    const sm = mat("#d98a80", { roughness: 0.6 });
+    put(head, rbox(0.02, 0.13, 0.012, 0.006), sm, [-0.17, 0.13, F + 0.004], [0, 0, 0.35]);
+  }
   const mouth = new THREE.Group();
   mouth.position.set(0, o.beard ? -0.185 : -0.18, F + (o.beard ? 0.01 : 0));
   head.add(mouth);
@@ -442,6 +522,21 @@ export function makePerson(o) {
         );
       }
     }
+  } else if (o.hairStyle === "bald" && o.hairRing) {
+    // short grey ring of hair hugging the sides and back of the head, below the dome
+    const bd = hd - 0.14;
+    put(head, rbox(hw + 0.03, 0.3, bd + 0.03, hr + 0.015), hair, [
+      0,
+      -0.1,
+      -hd / 2 + bd / 2 - 0.004,
+    ]);
+    put(
+      head,
+      rbox(0.12, 0.06, 0.02, 0.01),
+      new THREE.MeshBasicMaterial({ color: "#fff4e8" }),
+      [-0.12, 0.3, 0.2],
+      [0.5, 0, 0.3],
+    );
   } else if (o.hairStyle === "bald") {
     // shiny dome, horseshoe of hair at the back and sides
     // stands clear of the skin so the two surfaces never flicker against each other (z-fighting)
@@ -459,8 +554,16 @@ export function makePerson(o) {
     // big round blonde perm, fuller at the sides, face clear
     const curl = new THREE.SphereGeometry(1, 20, 14);
     const rnd = mulberry32(o.seed || 9);
-    put(head, rbox(0.72, 0.28, 0.66, 0.13), hair, [0, 0.28, -0.03]);
-    put(head, rbox(0.8, 0.6, 0.3, 0.13), hair, [0, 0.0, -0.22]);
+    const k = o.permSmall ? 0.8 : 1;
+    put(head, rbox(0.72 * k + 0.08 * (1 - k), 0.28, 0.66, 0.13), hair, [0, 0.28, -0.03]);
+    if (o.permSmall) {
+      const bd = hd - 0.14;
+      put(head, rbox(hw + 0.035, 0.6, bd + 0.035, hr + 0.018), hair, [
+        0,
+        0.0,
+        -hd / 2 + bd / 2 - 0.004,
+      ]);
+    } else put(head, rbox(0.8, 0.6, 0.3, 0.13), hair, [0, 0.0, -0.22]);
     for (let i = 0; i < 90; i++) {
       const th = (i / 90) * Math.PI * 2 * 8.3;
       const ph = Math.acos(1 - 2 * ((i + 0.5) / 90));
@@ -469,8 +572,20 @@ export function makePerson(o) {
         z = Math.sin(ph) * Math.sin(th);
       if (y < -0.55) continue;
       if (z > 0.3 && y < 0.45 && Math.abs(x) < 0.75) continue;
-      const r = 0.1 + rnd() * 0.04;
-      put(head, curl, hair, [x * 0.46, 0.1 + y * 0.33, -0.04 + z * 0.36], null, [r, r, r]);
+      if (o.permSmall && y < -0.1) continue; // short perm: ends around the ears
+      const r = (0.1 + rnd() * 0.04) * (o.permSmall ? 0.78 : 1);
+      put(
+        head,
+        curl,
+        hair,
+        [
+          x * 0.46 * k,
+          0.1 + y * 0.33 * (o.permSmall ? 0.85 : 1),
+          -0.04 + z * 0.36 * (o.permSmall ? 0.88 : 1),
+        ],
+        null,
+        [r, r, r],
+      );
     }
   } else if (o.hairStyle === "curly") {
     // a dense mop of round curls over the top, sides and back, clear of the face
@@ -537,7 +652,12 @@ export function makePerson(o) {
     put(head, rbox(0.06, 0.04, 0.06, 0.02), cm, [0, 0.485, -0.01]);
     put(head, rbox(0.16, 0.03, 0.03, 0.012), mat("#f4f0e8", { roughness: 0.6 }), [0, 0.25, 0.315]);
   }
-  if (o.mustache)
+  if (o.mustache === "walrus") {
+    const mm = mat(o.mustacheColor || o.hair, { roughness: 0.95 });
+    put(head, rbox(0.32, 0.09, 0.07, 0.035), mm, [0, -0.125, F + 0.025]);
+    for (const s of [-1, 1])
+      put(head, rbox(0.07, 0.13, 0.06, 0.028), mm, [s * 0.15, -0.18, F + 0.018], [0, 0, s * 0.12]);
+  } else if (o.mustache)
     put(
       head,
       rbox(0.24, 0.06, 0.05, 0.025),
@@ -579,6 +699,24 @@ export function makePerson(o) {
       );
   }
 
+  if (o.glasses) {
+    // big round-cornered glasses, sitting a bit low on the nose
+    const fm = mat(o.glasses, { roughness: 0.3, metalness: 0.3 });
+    const gy = -0.025;
+    for (const sd of [-1, 1]) {
+      const cx = sd * 0.135;
+      put(head, rbox(0.2, 0.028, 0.025, 0.012), fm, [cx, gy + 0.098, hd / 2 + 0.035]);
+      put(head, rbox(0.2, 0.024, 0.025, 0.011), fm, [cx, gy - 0.085, hd / 2 + 0.035]);
+      put(head, rbox(0.026, 0.2, 0.025, 0.012), fm, [cx - 0.088, gy + 0.006, hd / 2 + 0.035]);
+      put(head, rbox(0.026, 0.2, 0.025, 0.012), fm, [cx + 0.088, gy + 0.006, hd / 2 + 0.035]);
+    }
+    put(head, rbox(0.06, 0.02, 0.02, 0.008), fm, [0, gy + 0.05, hd / 2 + 0.04]); // bridge
+  }
+  if (o.pearlStuds) {
+    const pearl = mat("#fbf6ee", { roughness: 0.2, metalness: 0.1 });
+    for (const sd of [-1, 1])
+      put(head, new THREE.SphereGeometry(0.035, 14, 12), pearl, [sd * 0.36, -0.12, 0.02]);
+  }
   if (o.earStuds) {
     // small silver hoop with a stud on each earlobe
     const silver = mat("#d9dde2", { roughness: 0.2, metalness: 0.9 });
