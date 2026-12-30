@@ -165,9 +165,17 @@ export function makePerson(o) {
   // legs
   for (const s of [-1, 1]) {
     if (sit) {
-      put(root, rbox(0.2, 0.2, 0.5, 0.07), pants, [s * 0.13, hipY, 0.2]);
-      put(root, rbox(0.19, 0.44, 0.2, 0.07), pants, [s * 0.13, hipY - 0.22, 0.43]);
-      put(root, rbox(0.22, 0.12, 0.3, 0.05), shoes, [s * 0.13, 0.06, 0.5]);
+      const lw = o.wideJeans ? 0.04 : 0;
+      put(root, rbox(0.2 + lw, 0.2, 0.5, 0.07), pants, [s * 0.13, hipY, 0.2]);
+      put(root, rbox(0.19 + lw * 1.3, 0.44, 0.2 + lw, 0.07), pants, [s * 0.13, hipY - 0.22, 0.43]);
+      if (o.chunky) {
+        put(root, rbox(0.26, 0.15, 0.34, 0.06), shoes, [s * 0.13, 0.09, 0.5]);
+        put(root, rbox(0.27, 0.06, 0.36, 0.025), mat("#e2ddd4", { roughness: 0.7 }), [
+          s * 0.13,
+          0.03,
+          0.5,
+        ]);
+      } else put(root, rbox(0.22, 0.12, 0.3, 0.05), shoes, [s * 0.13, 0.06, 0.5]);
       if (o.shoeStripe)
         put(root, rbox(0.228, 0.032, 0.25, 0.012), mat(o.shoeStripe, { roughness: 0.5 }), [
           s * 0.13,
@@ -175,8 +183,18 @@ export function makePerson(o) {
           0.5,
         ]);
     } else {
-      put(root, rbox(0.2, 0.74, 0.22, 0.07), pants, [s * 0.13, hipY - 0.37, 0]);
-      put(root, rbox(0.22, 0.12, 0.3, 0.05), shoes, [s * 0.13, 0.06, 0.05]);
+      if (o.wideJeans) {
+        put(root, rbox(0.24, 0.5, 0.25, 0.08), pants, [s * 0.135, hipY - 0.25, 0]);
+        put(root, rbox(0.28, 0.3, 0.29, 0.08), pants, [s * 0.14, hipY - 0.6, 0.01]); // flared, baggy bottom
+      } else put(root, rbox(0.2, 0.74, 0.22, 0.07), pants, [s * 0.13, hipY - 0.37, 0]);
+      if (o.chunky) {
+        put(root, rbox(0.26, 0.15, 0.34, 0.06), shoes, [s * 0.14, 0.09, 0.06]);
+        put(root, rbox(0.27, 0.06, 0.36, 0.025), mat("#e2ddd4", { roughness: 0.7 }), [
+          s * 0.14,
+          0.03,
+          0.06,
+        ]);
+      } else put(root, rbox(0.22, 0.12, 0.3, 0.05), shoes, [s * 0.13, 0.06, 0.05]);
       if (o.shoeStripe)
         put(root, rbox(0.228, 0.032, 0.25, 0.012), mat(o.shoeStripe, { roughness: 0.5 }), [
           s * 0.13,
@@ -188,8 +206,16 @@ export function makePerson(o) {
   // torso (sweater) with ribbed hem and neck
   const ty = hipY + 0.3;
   const W = o.wide || 1;
-  put(root, rbox(0.56 * W, 0.62, 0.36, 0.11), top, [0, ty, 0]);
-  put(root, rbox(0.58 * W, 0.08, 0.38, 0.04), top, [0, hipY + 0.02, 0]);
+  if (o.crop) {
+    // cropped top: a strip of belly above a waistband
+    put(root, rbox(0.56 * W, 0.5, 0.36, 0.11), top, [0, ty + 0.06, 0]);
+    put(root, rbox(0.58 * W, 0.07, 0.38, 0.035), top, [0, hipY + 0.13, 0]);
+    put(root, rbox(0.5 * W, 0.1, 0.31, 0.05), skin, [0, hipY + 0.06, 0]);
+    put(root, rbox(0.54 * W, 0.07, 0.34, 0.03), pants, [0, hipY + 0.005, 0]);
+  } else {
+    put(root, rbox(0.56 * W, 0.62, 0.36, 0.11), top, [0, ty, 0]);
+    put(root, rbox(0.58 * W, 0.08, 0.38, 0.04), top, [0, hipY + 0.02, 0]);
+  }
   put(root, rbox(0.18, 0.1, 0.16, 0.04), skin, [0, ty + 0.34, 0]);
   // arms resting on thighs / hanging
   const arms = [];
@@ -204,6 +230,12 @@ export function makePerson(o) {
     if (o.gloves)
       put(arm, rbox(0.24, 0.26, 0.26, 0.1), mat("#d8262e", { roughness: 0.35 }), [0, -0.6, 0.02]);
     else put(arm, rbox(0.14, 0.13, 0.14, 0.06), skin, [0, -0.55, 0]);
+    if (o.nails) {
+      // long glossy nails on the fingertips
+      const nm = mat(o.nails, { roughness: 0.15, metalness: 0.1 });
+      for (let k = 0; k < 4; k++)
+        put(arm, rbox(0.024, 0.055, 0.014, 0.006), nm, [-0.045 + k * 0.03, -0.625, 0.058]);
+    }
     if (o.phone && s === 1) {
       phone = new THREE.Group();
       phone.position.set(-0.02, -0.6, 0.1);
@@ -249,7 +281,7 @@ export function makePerson(o) {
     put(root, rbox(0.5, 0.24, 0.2, 0.09), top, [0, ty + 0.36, -0.12], [-0.25, 0, 0]);
     for (const s of [-1, 1])
       put(root, rbox(0.12, 0.12, 0.3, 0.05), top, [s * 0.15, ty + 0.33, -0.01], [0, s * 0.25, 0]);
-    put(root, rbox(0.32 * W, 0.17, 0.03, 0.03), topDark, [0, ty - 0.14, 0.175]);
+    if (!o.crop) put(root, rbox(0.32 * W, 0.17, 0.03, 0.03), topDark, [0, ty - 0.14, 0.175]);
     const cord = mat("#f4f2ee", { roughness: 0.7 });
     for (const s of [-1, 1]) {
       put(
@@ -301,7 +333,10 @@ export function makePerson(o) {
     put(e, rbox(0.12, 0.15, 0.04, 0.035), eyeMat, [0, 0, 0]);
     put(e, rbox(0.04, 0.045, 0.02, 0.01), white, [s * -0.018 + 0.02, 0.035, 0.022]);
     put(e, rbox(0.018, 0.02, 0.02, 0.006), white, [-0.025, -0.035, 0.022]);
-    if (o.lashes)
+    if (o.lashes && o.longLashes) {
+      put(e, rbox(0.07, 0.022, 0.02, 0.008), eyeMat, [s * 0.07, 0.065, 0.0], [0, 0, s * -0.6]);
+      put(e, rbox(0.055, 0.018, 0.02, 0.007), eyeMat, [s * 0.075, 0.03, 0.0], [0, 0, s * -0.25]);
+    } else if (o.lashes)
       put(e, rbox(0.05, 0.018, 0.02, 0.006), eyeMat, [s * 0.065, 0.06, 0.0], [0, 0, s * -0.6]);
     // eyelid that lowers for annoyed / tired looks
     const lid = put(e, rbox(0.14, 0.09, 0.05, 0.02), lidMat, [0, 0.1, 0.014]);
@@ -357,6 +392,56 @@ export function makePerson(o) {
     // curtain bangs, parted in the middle, sweeping to the sides above the brows
     for (const s of [-1, 1])
       put(head, rbox(0.33, 0.17, 0.16, 0.075), hair, [s * 0.15, 0.27, 0.24], [0.15, 0, s * -0.42]);
+  } else if (o.hairStyle === "bun") {
+    // high messy bun, sides and back smooth, two loose strands framing the face, light highlights
+    const hl = mat(o.highlight || o.hair, { roughness: 0.7 });
+    put(head, rbox(hw + 0.07, 0.24, hd + 0.06, 0.12), hair, [0, 0.29, -0.02]);
+    // smooth pulled-back hair: a shell hugging the back half of the head, same rounding as the skull
+    const bd = hd - 0.14;
+    put(head, rbox(hw + 0.03, 0.62, bd + 0.03, hr + 0.015), hair, [
+      0,
+      0.02,
+      -hd / 2 + bd / 2 - 0.002,
+    ]);
+    // smooth round bun: a wrapped donut at the base, a round knot on top, a pink scrunchie
+    const ball = new THREE.SphereGeometry(1, 32, 24);
+    put(
+      head,
+      new THREE.TorusGeometry(0.13, 0.065, 18, 36),
+      hair,
+      [0, 0.47, -0.08],
+      [Math.PI / 2, 0, 0],
+    );
+    put(head, ball, hair, [0, 0.55, -0.08], null, [0.16, 0.13, 0.155]);
+    if (o.scrunchie)
+      put(
+        head,
+        new THREE.TorusGeometry(0.135, 0.032, 14, 36),
+        mat(o.scrunchie, { roughness: 0.85 }),
+        [0, 0.43, -0.08],
+        [Math.PI / 2, 0, 0],
+      );
+    // curtain fringe and two loose strands hanging in front of the ears
+    for (const sd of [-1, 1]) {
+      put(head, rbox(0.3, 0.14, 0.14, 0.065), hair, [sd * 0.16, 0.27, 0.25], [0.15, 0, sd * -0.42]);
+      // loose wavy strand: three soft pieces, highlighted
+      if (o.strands) {
+        put(
+          head,
+          rbox(0.06, 0.26, 0.05, 0.026),
+          hl,
+          [sd * (hw / 2 + 0.005), 0.0, hd / 2 - 0.06],
+          [0, 0, sd * 0.1],
+        );
+        put(
+          head,
+          rbox(0.055, 0.2, 0.05, 0.025),
+          hl,
+          [sd * (hw / 2 + 0.012), -0.2, hd / 2 - 0.07],
+          [0, 0, sd * -0.12],
+        );
+      }
+    }
   } else if (o.hairStyle === "bald") {
     // shiny dome, horseshoe of hair at the back and sides
     // stands clear of the skin so the two surfaces never flicker against each other (z-fighting)
@@ -471,7 +556,18 @@ export function makePerson(o) {
     put(head, rbox(0.045, 0.032, 0.03, 0.012), bm, [0, -0.222, F + 0.004]);
     put(head, rbox(0.17, 0.07, 0.05, 0.03), bm, [0, -0.275, F - 0.006]);
   }
-  if (o.earrings) {
+  if (o.earrings === "ear") {
+    // big gold hoops hanging from the earlobes
+    const gold = mat("#e6b53a", { roughness: 0.2, metalness: 0.85 });
+    for (const sd of [-1, 1])
+      put(
+        head,
+        new THREE.TorusGeometry(0.07, 0.013, 10, 30),
+        gold,
+        [sd * 0.355, -0.17, 0.0],
+        [0, sd * 0.85, 0],
+      );
+  } else if (o.earrings) {
     const gold = mat("#e6b53a", { roughness: 0.25, metalness: 0.8 });
     for (const s of [-1, 1])
       put(
@@ -500,7 +596,9 @@ export function makePerson(o) {
 
   // expressions
   const mouthMat = mat("#5a1f22", { roughness: 0.5 });
-  const lipMat = mat("#c4565e", { roughness: 0.5 });
+  const lipMat = o.lipgloss
+    ? mat(o.lipgloss, { roughness: 0.1, metalness: 0.15 })
+    : mat("#c4565e", { roughness: 0.5 });
   const tongue = mat("#e07a82", { roughness: 0.6 });
   const puff = new THREE.Group();
   head.add(puff);
@@ -535,6 +633,7 @@ export function makePerson(o) {
     reach: { r: [-1.25, 0, -0.55] },
     point: { r: [-1.55, 0, 0.1] },
     touch: { r: [-0.75, 0, 0.6] },
+    cross: { l: [-1.45, 0, 1.05], r: [-1.3, 0, -1.05], ph: [-1.2, 0, 0] },
   };
   function setArms(name) {
     arms.forEach((a) => a.rotation.set(...a.userData.base));
