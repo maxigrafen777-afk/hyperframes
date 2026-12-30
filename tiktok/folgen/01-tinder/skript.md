@@ -177,3 +177,44 @@ Text und Stimmen wie v6. Geändert wurden Schnitt, Kamera, Ton und Ende:
 - Dragan: „Dun-dun-dun“ und Schnitt auf Papa.
 - Küche: erst Papa und Mama beim Streiten, dann Schnitt aufs Sofa; Musik dort leiser und gedämpft.
 - Ende: Match-Karte, dann KNACK aus der Küche, beide zucken, Teaser „Folge 2: Silvester. Achmed küsst … Mama?!“.
+
+## Skript v6 (30.12.2026): Achmed erzählt
+
+Achmed erzählt die ganze Geschichte in Ich-Form direkt zu den Zuschauern, schnell und in einem Fluss. Die anderen haben nur kurze Sätze. Hook: Cindy schreit zuerst.
+Stimmen (ElevenLabs): Achmed = Kiez Kaan, Cindy = Leto Ulbricht, Mama = DeMandy, Papa = Kalle (Platzhalter).
+
+| #   | Wer    | Text                                                                               | Bild                                     |
+| --- | ------ | ---------------------------------------------------------------------------------- | ---------------------------------------- |
+| 0   | CINDY  | Achmed! Du Arschloch! Warum hast du Tinder?!                                       | Hook: Nah Cindy, schreit, Handy hoch     |
+| 1   | ACHMED | Okay Leute, kurz zur Lage.                                                         | Achmed guckt in die Kamera               |
+| 2   | ACHMED | Cindy hat auf meinem Handy Tinder gefunden. Zuletzt aktiv: gestern.                | Insert Handy                             |
+| 3   | ACHMED | In zehn Minuten kommen Cindys Eltern. Cindys Papa ist Boxtrainer.                  | Wanduhr, Foto Papa mit Handschuhen       |
+| 4   | ACHMED | Ich so: Schatz, chill. Das ist ne Wetter-App.                                      | Nah Achmed, freches Grinsen              |
+| 5   | CINDY  | Ne Wetter-App mit vierunddreißig Matches?!                                         | Nah Cindy, Arme verschränkt              |
+| 6   | ACHMED | Sie scrollt. Vanessa, dreiundzwanzig, liebt Reisen.                                | Insert Profilkarte                       |
+| 7   | CINDY  | Du liebst doch auch Reisen, du Lappen!                                             | Nah Cindy                                |
+| 8   | ACHMED | Digga, ich war noch nie im Urlaub.                                                 | Nah Achmed, deadpan                      |
+| 9   | ACHMED | Ich will das Ding löschen. Aber Cindy hält mein Handy wie ne Geisel.               | Cindy weicht zurück                      |
+| 10  | ACHMED | Dann klingelt's. Cindys Eltern. Zehn Minuten zu früh.                              | Haustür auf                              |
+| 11  | MAMA   | Hallo ihr Süßen!                                                                   | Mama winkt                               |
+| 12  | ACHMED | Cindys Papa setzt sich direkt neben mich und knackt mit den Fingern. Zwölfmal.     | Esstisch, Papas Hände                    |
+| 13  | CINDY  | Papa, Achmed hat Tinder!                                                           | Nah Cindy, zufrieden                     |
+| 14  | PAPA   | Zeig her.                                                                          | Nah Papa                                 |
+| 15  | ACHMED | Er scrollt. Fünf Minuten. Kein Wort. Ich schwitz durch den Hoodie.                 | Papa mit Handy, Achmed schwitzt          |
+| 16  | ACHMED | Ich sag: Ich wollte nur gucken, ob Cindy da noch drauf ist!                        | Achmed Hände hoch                        |
+| 17  | PAPA   | Hahaha! Typisch Männer.                                                            | Papa lacht, haut Achmed auf die Schulter |
+| 18  | ACHMED | Ich atme aus. Zu früh gefreut.                                                     | Lachen bricht ab                         |
+| 19  | PAPA   | Moment. Was ist das denn?                                                          | Papa, Augen zu Schlitzen                 |
+| 20  | ACHMED | Neues Match. Cindy, vierundzwanzig, sucht was Ernstes. Aktiv: heute, vierzehn Uhr. | Insert Profil Cindy                      |
+| 21  | CINDY  | Das ist ein altes Foto!                                                            | Nah Cindy, rot                           |
+| 22  | ACHMED | Bruder, die Jacke hab ich ihr letzte Woche gekauft.                                | Split: Foto und Cindy in der Jacke       |
+| 23  | ACHMED | Jetzt knackt Cindys Papa mit den Fingern. In ihre Richtung.                        | Papa dreht sich zu Cindy                 |
+| 24  | MAMA   | Ach, das ist Tinder? Ich dachte, das ist für Rezepte.                              | Mama holt ihr Handy raus                 |
+| 25  | ACHMED | Leute. Cindys Mama hat dreihundert Matches.                                        | Liste scrollt endlos                     |
+| 26  | ACHMED | Und eins davon ist Dragan. Der Kumpel von Cindys Papa aus dem Boxclub.             | Profil: Mann mit Boxhandschuhen          |
+| 27  | PAPA   | DRAGAN?!                                                                           | Nah Papa, explodiert                     |
+| 28  | ACHMED | Jetzt knackt Cindys Papa mit allem.                                                | Papa steht auf                           |
+| 29  | ACHMED | Cindys Eltern schreien in der Küche. Cindy und ich sitzen auf dem Sofa.            | Sofa, Küchentür wackelt                  |
+| 30  | CINDY  | Achmed … löschen wir beide? Auf drei?                                              | Nah Cindy, zahm                          |
+| 31  | ACHMED | Eins, zwei, drei. Keiner drückt.                                                   | Zwei Daumen über Löschen                 |
+| 32  | ACHMED | Schatz, chill. Wenigstens haben wir jetzt ein Match.                               | Achmed grinst in die Kamera              |
