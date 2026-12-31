@@ -8,11 +8,11 @@ import json, math, re, subprocess, wave
 import numpy as np
 
 SR = 44100
-TEMPO, GAP, GAP_SWITCH, LEAD = 1.0, 0.04, 0.1, 0.02  # reference pacing: no pause over 0.35 s; speed comes from the TTS itself, never atempo
+TEMPO, GAP, GAP_SWITCH, LEAD = 1.0, 0.02, 0.05, 0.02  # reference pacing: no pause over 0.35 s; speed comes from the TTS itself, never atempo
 
 L = json.load(open("lines.json"))
 # short dramatic beats before the big reveals (the only pauses longer than the reference pacing)
-PAUSE = {1: 0.114, 25: 0.3, 29: 0.28, 34: 0.42, 41: 0.32}
+PAUSE = {}  # v14 voices are already tightly paced
 TAIL = 2.3  # outro after the last line: crack from the kitchen + teaser for episode 2
 
 
@@ -182,31 +182,32 @@ def bigknack(count, gap):
 
 S = {r["n"]: r["start"] for r in L}
 D = {r["n"]: (L[i + 1]["start"] if i + 1 < len(L) else TOTAL) - r["start"] for i, r in enumerate(L)}
+# merged lines: one recorded line carries two shots; the second shot starts at fraction f of the line
+for r in L:
+    for m in r.get("merge", []):
+        S[m["n"]] = S[r["n"]] + D[r["n"]] * m["f"]
+        D[m["n"]] = D[r["n"]] * (1 - m["f"])
+        D[r["n"]] = D[r["n"]] * m["f"]
 cut = lambda n, f: S[n] + D[n] * f  # time of a reaction cut inside line n
 OUT = L[-1]["end"] + 0.35
 cues = [
-    (0.0, boom(1.0) * 1.4), (0.0, scratch()), (0.0, pop()), (cut(0, 0.24), boom(0.5)), (cut(0, 0.24), pop()), (cut(0, 0.52) - 0.12, whoosh(0.14)), (cut(0, 0.52), boom(0.7) * 1.2), (cut(0, 0.52), match()), (S[1], whoosh(0.25)), (cut(1, 0.5), pop()),
-    (cut(2, 0.66), pop()),
-    (S[3], tick()), (S[3] + 0.5, tick()), (cut(3, 0.6), pop()),
+    (0.0, boom(1.0) * 1.4), (0.0, scratch()), (0.0, pop()), (cut(0, 0.24), boom(0.5)), (cut(0, 0.24), pop()), (cut(0, 0.52) - 0.12, whoosh(0.14)), (cut(0, 0.52), boom(0.7) * 1.2), (cut(0, 0.52), match()), (S[6], whoosh(0.25)),
     (S[4], boom(0.5) * 0.6),
     (S[7], whoosh()), (S[7] + 0.15, pings(10, 0.6)), (S[7] + 0.4, boom(0.6) * 0.8),
     (S[8], match()), (cut(8, 0.6), pop()),
     (S[12] - 0.05, ding_dong() * 1.8), (cut(12, 0.5), pop()),
     (S[15], bigknack(12, 0.07)), (S[15] + 0.5, pop()),
-    (S[18], tick()), (S[18] + 0.5, tick()), (S[18] + 1.0, tick()), (S[18] + 1.5, tick()),
     (S[21], pop()), (S[23], scratch()),
     (S[24], boom(0.5) * 0.5),
     (S[25] - 0.3, riser(0.3) * 0.7), (S[25], match()),
     (S[26], match()), (cut(26, 0.72), pop()),
     (cut(27, 0.72), pop()),
-    (S[30] + 0.3, pop()), (cut(30, 0.5), kaching()),
-    (S[31], bigknack(5, 0.11)),
     (S[34] - 0.42, riser(0.45)), (S[34] + 0.2, boom(1.0)), (S[34] + 0.2, pings(14, 0.9)), (cut(34, 0.45), whoosh(0.2)), (cut(34, 0.75), pop()),
     (cut(35, 0.3), pop()), (cut(35, 0.66), dundun()),
     (S[36], bigknack(10, 0.06)), (S[36] + 0.05, pop()),
-    (S[37], bigknack(3, 0.15) * 0.6), (cut(37, 0.5), whoosh(0.3)),
+    (S[43], boom(0.8)), (S[43], pop()), (S[39], whoosh(0.3)),
     (S[40] + D[40] * 0.1, tick()), (S[40] + D[40] * 0.4, tick()), (S[40] + D[40] * 0.7, tick()),
-    (S[42] + (L[-1]["end"] - S[42]) * 0.42, match()),
+    (S[42] + (L[-1]["end"] - S[42]) * 0.8, match()),
     (OUT, bigknack(4, 0.09)), (OUT + 0.5, pop()),
 ]
 sfx = np.zeros(N, np.float32)
@@ -254,7 +255,7 @@ def put(at, x, g):
     if 0 <= i < N: music[i:i + len(x)] += x[:N - i] * g
 # intensity 0..1 over the story: tense start, calmer in the living room, rises with Papa, peak at 300 matches
 def level(t):
-    pts = [(0, 1.0), (S[1], 0.85), (S[12], 0.75), (S[15], 0.85), (S[24], 0.9), (S[30], 0.95), (S[34], 1.0), (S[37], 0.95), (TOTAL, 0.95)]
+    pts = [(0, 1.0), (S[6], 0.85), (S[12], 0.75), (S[15], 0.85), (S[24], 0.9), (S[29], 0.95), (S[34], 1.0), (S[39], 0.95), (TOTAL, 0.95)]
     for (t1, a1), (t2, a2) in zip(pts, pts[1:]):
         if t1 <= t <= t2: return a1 + (a2 - a1) * (t - t1) / max(1e-6, t2 - t1)
     return 0.9
@@ -290,8 +291,8 @@ def drop(a, b, lvl=0.0, ramp=0.06):
 drop(cut(12, 0.0), cut(12, 0.5))
 drop(S[24], S[25] + 0.4)
 drop(S[34] - 0.42, S[34] + 0.9)
-drop(cut(35, 0.66), S[36])
-soft = int(cut(37, 0.5) * SR), int(OUT * SR)
+drop(cut(35, 0.66), S[43])
+soft = int(S[39] * SR), int(OUT * SR)
 y = music[soft[0]:soft[1]].copy()
 for i in range(1, len(y)):
     y[i] = y[i - 1] + 0.12 * (y[i] - y[i - 1])  # muffled
@@ -368,7 +369,7 @@ for i, v in enumerate(lvl):
     sm[i] = prev
 sm = np.roll(sm, -1)
 mouth = "".join(str(0 if v < 0.18 else 1 if v < 0.4 else 2 if v < 0.6 else 3 if v < 0.82 else 4) for v in sm)
-data = {"mouth": mouth, "total": TOTAL, "lines": [{k: r[k] for k in ("n", "who", "start", "end")} for r in L], "caps": groups}
+data = {"mouth": mouth, "total": TOTAL, "lines": [{**{k: r[k] for k in ("n", "who", "start", "end")}, **({"merge": r["merge"]} if r.get("merge") else {})} for r in L], "caps": groups}
 html = open("index.html").read()
 html = re.sub(r"/\*DATA\*/.*?/\*END\*/", "/*DATA*/" + json.dumps(data, ensure_ascii=False) + "/*END*/", html, flags=re.S)
 html = re.sub(r'data-duration="[0-9.]+"(?= data-width)', f'data-duration="{TOTAL}"', html)

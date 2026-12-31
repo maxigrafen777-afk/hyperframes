@@ -218,3 +218,37 @@ Stimmen (ElevenLabs): Achmed = Kiez Kaan, Cindy = Leto Ulbricht, Mama = DeMandy,
 | 30  | CINDY  | Achmed … löschen wir beide? Auf drei?                                              | Nah Cindy, zahm                          |
 | 31  | ACHMED | Eins, zwei, drei. Keiner drückt.                                                   | Zwei Daumen über Löschen                 |
 | 32  | ACHMED | Schatz, chill. Wenigstens haben wir jetzt ein Match.                               | Achmed grinst in die Kamera              |
+
+## Skript v7 (30.12.2026): wie die Vorbilder
+
+Kürzer, trockener Erzähler (deadpan), keine Einleitungen wie „Ich so:“ oder „Ich sag:“. Etwa 77 Sekunden Ton.
+
+| #   | Wer    | Text                                                                                                 |
+| --- | ------ | ---------------------------------------------------------------------------------------------------- |
+| 0   | CINDY  | Achmed! Du Arschloch! Warum hast du Tinder?!                                                         |
+| 1   | ACHMED | Cindy findet Tinder auf meinem Handy. Zuletzt aktiv: gestern.                                        |
+| 2   | ACHMED | In zehn Minuten sind Cindys Eltern da. Ihr Papa: Boxtrainer.                                         |
+| 3   | ACHMED | Schatz, chill. Das ist ne Wetter-App.                                                                |
+| 4   | CINDY  | Mit vierunddreißig Matches?!                                                                         |
+| 5   | ACHMED | Vanessa, dreiundzwanzig, liebt Reisen.                                                               |
+| 6   | CINDY  | Du liebst doch auch Reisen, du Lappen!                                                               |
+| 7   | ACHMED | Alter, ich war noch nie im Urlaub.                                                                   |
+| 8   | ACHMED | Es klingelt. Cindys Eltern. Zehn Minuten zu früh.                                                    |
+| 9   | MAMA   | Hallo ihr Süßen!                                                                                     |
+| 10  | ACHMED | Cindys Papa setzt sich neben mich. Knackt mit den Fingern. Zwölfmal.                                 |
+| 11  | CINDY  | Papa, Achmed hat Tinder!                                                                             |
+| 12  | PAPA   | Zeig her.                                                                                            |
+| 13  | ACHMED | Er scrollt. Fünf Minuten. Kein Wort.                                                                 |
+| 14  | ACHMED | Ich wollte nur gucken, ob Cindy da noch drauf ist!                                                   |
+| 15  | PAPA   | Hahaha! Typisch Männer, ey.                                                                          |
+| 16  | ACHMED | Zu früh gefreut.                                                                                     |
+| 17  | PAPA   | Moment. Was ist das denn?                                                                            |
+| 18  | ACHMED | Neues Match. Cindy, vierundzwanzig, sucht was Ernstes. Aktiv: heute.                                 |
+| 19  | CINDY  | Das ist ein altes Foto!                                                                              |
+| 20  | ACHMED | Bruder, die Jacke hab ich ihr letzte Woche gekauft.                                                  |
+| 21  | MAMA   | Ach, das ist Tinder? Ich dachte, das ist für Rezepte.                                                |
+| 22  | ACHMED | Cindys Mama hat dreihundert Matches. Eins davon: Dragan. Der Kumpel von Cindys Papa aus dem Boxclub. |
+| 23  | PAPA   | Dragan?!                                                                                             |
+| 24  | ACHMED | Jetzt knackt Cindys Papa mit allem.                                                                  |
+| 25  | CINDY  | Achmed … löschen wir beide? Auf drei?                                                                |
+| 26  | ACHMED | Eins, zwei, drei. Keiner drückt. Bruder, wenigstens haben wir jetzt ein Match.                       |

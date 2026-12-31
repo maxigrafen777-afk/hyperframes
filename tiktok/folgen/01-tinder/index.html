@@ -34,7 +34,7 @@
       #cap {
         position: absolute;
         left: 60px;
-        right: 60px;
+        right: 170px;
         top: 1290px;
         text-align: center;
         font-size: 96px;
@@ -59,7 +59,7 @@
       #sfx {
         position: absolute;
         left: 70px;
-        top: 250px;
+        top: 270px;
         font-size: 150px;
         font-weight: 900;
         color: #ffd23f;
@@ -81,9 +81,10 @@
       }
       #big {
         position: absolute;
-        left: 0;
-        right: 0;
+        left: 40px;
+        right: 160px;
         top: 170px;
+        white-space: pre;
         text-align: center;
         font-size: 150px;
         font-weight: 900;
@@ -107,7 +108,7 @@
         box-shadow:
           0 30px 70px rgba(0, 0, 0, 0.45),
           inset 0 0 0 6px #33333c;
-        transform-origin: 50% 60%;
+        transform-origin: 50% 100%;
       }
       #phone.gold {
         background: #c99a2e;
@@ -408,9 +409,11 @@
       }
       /* closing gag: the two of them matched each other */
       #endmatch {
-        left: 170px;
-        top: 70px;
+        left: 130px;
+        top: 250px;
         width: 740px;
+        transform-origin: 50% 0;
+        scale: 0.82;
         padding: 26px 20px 30px;
         border-radius: 40px;
         background: linear-gradient(160deg, #ff5f6d, #ff9a44);
@@ -532,8 +535,8 @@
       }
       /* teaser for the next episode */
       #teaser {
-        left: 90px;
-        right: 90px;
+        left: 70px;
+        right: 170px;
         top: 1180px;
         padding: 30px 20px 34px;
         border-radius: 40px;
@@ -575,7 +578,7 @@
         data-duration="67.22"
         data-track-index="0"
       ></section>
-      <section id="ui" class="clip" data-start="0" data-duration="67.22" data-track-index="1">
+      <section id="ui" class="clip" data-start="0" data-duration="66.58" data-track-index="1">
         <div id="photoframe" class="layer" style="inset: 0">
           <div id="frame" class="layer" style="visibility: inherit">
             <div class="mask"></div>
@@ -670,7 +673,7 @@
                   <div class="bio">sucht was Ernstes</div>
                 </div>
               </div>
-              <div class="pill green" id="activepill" style="top: 190px">aktiv: heute, 14:00</div>
+              <div class="pill green" id="activepill" style="top: 190px">aktiv: heute</div>
               <div class="btns">
                 <div style="color: #e8343c">✕</div>
                 <div style="color: #2fae5a">♥</div>
@@ -714,7 +717,7 @@
         </div>
 
         <div id="dual" class="layer">
-          <div class="mini" style="left: 90px">
+          <div class="mini" style="left: 50px">
             <div class="s">
               <div class="apphead">Flamme</div>
               <div class="dlg">
@@ -723,7 +726,7 @@
               </div>
             </div>
           </div>
-          <div class="mini" style="left: 560px">
+          <div class="mini" style="left: 480px">
             <div class="s">
               <div class="apphead">Flamme</div>
               <div class="dlg">
@@ -763,167 +766,7 @@
         addLights,
       } from "./assets/world.js";
 
-      const DATA = /*DATA*/ {
-        mouth:
-          "01432124443311100000000000332122233221233321123433333321331133224442100000004432110343222433221100000232143321133334332144333243322100000000133321102210003321233113333434431133211000000024444444311000443224444444443243224443343433432332100000134312432433221143221134322110000000144321044421102321000000003321242114443210000000244321110000344432100024322214444233233210000000221103332113322214442124321100000044432102344432122210000000000014443344211044432132110000000001444211213444224431000443343211212432133343344321000000031000032244332333333244333210000000144334321132144343324433212333321100000024433223432221000001443311443321121111000000001443444333443224444444434422421244443321000014422342443343221332144342113444333322110000033214432124333323333221000000132444213433211000000021121111133111210114433210000000134442143321100000023313421224432110000001443234344311321000000243332444311000033214322100000323432343234432210000023224442233421342232231224333344323442122211000000110000021132122210000003443243422244344210000000034432133243333331000000442332323244213321100000000243224444211443124324322100000002444432111000000000000024432332122222134433110000002333334444322433222110002243233211000144433223433233221002211243213443233321000000244322433233221000044343443433332243432111322110000000000000022111024421333233211033311444431000034444213324333211433422133343232321232111000000013442111013432110343243222233332321132111000000034324443433211344444421000033224431344342233243322242134322434321000000000000000000233343321100000002224433444314431122110000000023332144214433100000243432213431321332143243221133210000024442211144421114334332114332210000343432442333222344323333421432232100000000344343223332143334432222100000000211443244443224443110000023444322443444321100000000221001133321100000233332211001134443210003344321000000000000000003212242111332334444431110000000343243223321100001334311111002344321100143343323444421332101432100000000000000000000000000000000000000000000000000000000000000000000000",
-        total: 67.22,
-        lines: [
-          { n: 0, who: "CINDY", start: 0.02, end: 2.286 },
-          { n: 1, who: "ACHMED", start: 2.5, end: 4.529 },
-          { n: 2, who: "CINDY", start: 4.629, end: 6.536 },
-          { n: 3, who: "ACHMED", start: 6.636, end: 8.017 },
-          { n: 4, who: "ACHMED", start: 8.057, end: 9.15 },
-          { n: 5, who: "CINDY", start: 9.25, end: 10.734 },
-          { n: 6, who: "ACHMED", start: 10.834, end: 12.341 },
-          { n: 7, who: "CINDY", start: 12.441, end: 13.497 },
-          { n: 8, who: "CINDY", start: 13.537, end: 16.286 },
-          { n: 9, who: "CINDY", start: 16.326, end: 17.572 },
-          { n: 10, who: "ACHMED", start: 17.672, end: 18.928 },
-          { n: 11, who: "ACHMED", start: 18.968, end: 20.581 },
-          { n: 12, who: "ACHMED", start: 20.621, end: 21.409 },
-          { n: 13, who: "MAMA", start: 21.509, end: 22.891 },
-          { n: 14, who: "ACHMED", start: 22.991, end: 24.433 },
-          { n: 15, who: "ACHMED", start: 24.473, end: 26.042 },
-          { n: 16, who: "CINDY", start: 26.142, end: 27.152 },
-          { n: 17, who: "PAPA", start: 27.252, end: 27.786 },
-          { n: 18, who: "ACHMED", start: 27.886, end: 29.831 },
-          { n: 19, who: "ACHMED", start: 29.871, end: 31.046 },
-          { n: 20, who: "ACHMED", start: 31.086, end: 32.867 },
-          { n: 21, who: "PAPA", start: 32.967, end: 34.262 },
-          { n: 22, who: "ACHMED", start: 34.362, end: 35.905 },
-          { n: 23, who: "CINDY", start: 36.005, end: 37.002 },
-          { n: 24, who: "PAPA", start: 37.102, end: 37.537 },
-          { n: 25, who: "PAPA", start: 37.877, end: 38.714 },
-          { n: 26, who: "ACHMED", start: 38.814, end: 40.672 },
-          { n: 27, who: "ACHMED", start: 40.712, end: 42.124 },
-          { n: 28, who: "ACHMED", start: 42.164, end: 43.204 },
-          { n: 29, who: "CINDY", start: 43.584, end: 44.673 },
-          { n: 30, who: "ACHMED", start: 44.773, end: 46.348 },
-          { n: 31, who: "ACHMED", start: 46.388, end: 47.892 },
-          { n: 32, who: "MAMA", start: 47.992, end: 48.836 },
-          { n: 33, who: "MAMA", start: 48.876, end: 50.228 },
-          { n: 34, who: "CINDY", start: 50.748, end: 52.182 },
-          { n: 35, who: "ACHMED", start: 52.282, end: 54.143 },
-          { n: 36, who: "ACHMED", start: 54.183, end: 55.312 },
-          { n: 37, who: "ACHMED", start: 55.352, end: 57.731 },
-          { n: 38, who: "CINDY", start: 57.831, end: 58.617 },
-          { n: 39, who: "CINDY", start: 58.657, end: 60.051 },
-          { n: 40, who: "ACHMED", start: 60.151, end: 61.272 },
-          { n: 41, who: "CINDY", start: 61.692, end: 62.645 },
-          { n: 42, who: "ACHMED", start: 62.745, end: 64.918 },
-        ],
-        caps: [
-          { t0: 0.02, t1: 0.375, w: ["Achmed"], hi: 0, line: 0 },
-          { t0: 0.375, t1: 1.086, w: ["du", "Arschloch!"], hi: 1, line: 0 },
-          { t0: 1.086, t1: 1.842, w: ["Warum", "hast", "du"], hi: 0, line: 0 },
-          { t0: 1.842, t1: 2.5, w: ["Tinder?!"], hi: 0, line: 0 },
-          { t0: 2.5, t1: 3.095, w: ["Ich", "und", "Cindy"], hi: 2, line: 1 },
-          { t0: 3.095, t1: 3.829, w: ["Sie", "findet", "Tinder"], hi: 2, line: 1 },
-          { t0: 3.829, t1: 4.629, w: ["auf", "meinem", "Handy"], hi: 2, line: 1 },
-          { t0: 4.629, t1: 5.432, w: ["Zuletzt", "aktiv"], hi: 0, line: 2 },
-          { t0: 5.432, t1: 5.884, w: ["gestern"], hi: 0, line: 2 },
-          { t0: 5.884, t1: 6.636, w: ["du", "Lappen!"], hi: 1, line: 2 },
-          { t0: 6.636, t1: 7.276, w: ["In", "zehn", "Minuten"], hi: 2, line: 3 },
-          { t0: 7.276, t1: 8.057, w: ["kommen", "ihre", "Eltern"], hi: 2, line: 3 },
-          { t0: 8.057, t1: 8.682, w: ["Ihr", "Papa", "ist"], hi: -1, line: 4 },
-          { t0: 8.682, t1: 9.25, w: ["Boxtrainer"], hi: 0, line: 4 },
-          { t0: 9.25, t1: 10.013, w: ["Lenk", "nicht", "ab!"], hi: 1, line: 5 },
-          { t0: 10.013, t1: 10.834, w: ["Was", "ist", "das?!"], hi: -1, line: 5 },
-          { t0: 10.834, t1: 11.128, w: ["Schatz"], hi: 0, line: 6 },
-          { t0: 11.128, t1: 11.385, w: ["chill"], hi: 0, line: 6 },
-          { t0: 11.385, t1: 11.9, w: ["Das", "ist", "ne"], hi: -1, line: 6 },
-          { t0: 11.9, t1: 12.441, w: ["Wetter-App"], hi: 0, line: 6 },
-          { t0: 12.441, t1: 13.134, w: ["Mit", "vierunddreißig"], hi: 1, line: 7 },
-          { t0: 13.134, t1: 13.537, w: ["Matches?!"], hi: 0, line: 7 },
-          { t0: 13.537, t1: 14.574, w: ["Wer", "ist", "Vanessa?"], hi: 2, line: 8 },
-          { t0: 14.574, t1: 15.404, w: ["Dreiundzwanzig"], hi: 0, line: 8 },
-          { t0: 15.404, t1: 16.326, w: ["liebt", "Reisen?!"], hi: 1, line: 8 },
-          { t0: 16.326, t1: 17.006, w: ["Du", "liebst", "doch"], hi: 1, line: 9 },
-          { t0: 17.006, t1: 17.672, w: ["auch", "Reisen!"], hi: 1, line: 9 },
-          { t0: 17.672, t1: 18.281, w: ["Ich", "war", "noch"], hi: -1, line: 10 },
-          { t0: 18.281, t1: 18.968, w: ["nie", "im", "Urlaub"], hi: 2, line: 10 },
-          { t0: 18.968, t1: 19.551, w: ["Ich", "will", "mein"], hi: -1, line: 11 },
-          { t0: 19.551, t1: 20.066, w: ["Handy", "zurück"], hi: 1, line: 11 },
-          { t0: 20.066, t1: 20.621, w: ["Keine", "Chance"], hi: 1, line: 11 },
-          { t0: 20.621, t1: 21.509, w: ["Dann", "klingelt", "es"], hi: 1, line: 12 },
-          { t0: 21.509, t1: 22.167, w: ["Hallo", "ihr", "Süßen!"], hi: 0, line: 13 },
-          { t0: 22.167, t1: 22.661, w: ["Wir", "sind", "zu"], hi: -1, line: 13 },
-          { t0: 22.661, t1: 22.991, w: ["früh!"], hi: 0, line: 13 },
-          { t0: 22.991, t1: 23.568, w: ["Ihr", "Papa", "setzt"], hi: 2, line: 14 },
-          { t0: 23.568, t1: 24.241, w: ["sich", "direkt", "neben"], hi: 1, line: 14 },
-          { t0: 24.241, t1: 24.473, w: ["mich"], hi: -1, line: 14 },
-          { t0: 24.473, t1: 25.124, w: ["Er", "knackt", "mit"], hi: 1, line: 15 },
-          { t0: 25.124, t1: 25.659, w: ["den", "Fingern"], hi: 1, line: 15 },
-          { t0: 25.659, t1: 26.142, w: ["Zwölfmal"], hi: 0, line: 15 },
-          { t0: 26.142, t1: 26.358, w: ["Papa"], hi: -1, line: 16 },
-          { t0: 26.358, t1: 27.252, w: ["Achmed", "hat", "Tinder!"], hi: 2, line: 16 },
-          { t0: 27.252, t1: 27.886, w: ["Zeig", "her"], hi: 0, line: 17 },
-          { t0: 27.886, t1: 28.637, w: ["Er", "guckt", "rein"], hi: 1, line: 18 },
-          { t0: 28.637, t1: 29.301, w: ["Fünf", "Minuten"], hi: 1, line: 18 },
-          { t0: 29.301, t1: 29.871, w: ["Kein", "Wort"], hi: 1, line: 18 },
-          { t0: 29.871, t1: 30.114, w: ["Okay"], hi: -1, line: 19 },
-          { t0: 30.114, t1: 30.762, w: ["Ich", "muss", "was"], hi: -1, line: 19 },
-          { t0: 30.762, t1: 31.086, w: ["sagen"], hi: 0, line: 19 },
-          { t0: 31.086, t1: 31.68, w: ["Ich", "wollte", "nur"], hi: 1, line: 20 },
-          { t0: 31.68, t1: 31.944, w: ["gucken"], hi: 0, line: 20 },
-          { t0: 31.944, t1: 32.438, w: ["ob", "Cindy", "da"], hi: 1, line: 20 },
-          { t0: 32.438, t1: 32.967, w: ["drauf", "ist!"], hi: 0, line: 20 },
-          { t0: 32.967, t1: 33.399, w: ["Hahaha!"], hi: 0, line: 21 },
-          { t0: 33.399, t1: 34.362, w: ["Typisch", "Männer!"], hi: 1, line: 21 },
-          { t0: 34.362, t1: 34.718, w: ["Siehste"], hi: 0, line: 22 },
-          { t0: 34.718, t1: 35.035, w: ["Cindy?"], hi: 0, line: 22 },
-          { t0: 35.035, t1: 36.005, w: ["Papa", "versteht", "mich"], hi: 1, line: 22 },
-          { t0: 36.005, t1: 36.734, w: ["Zu", "früh", "gefreut"], hi: 2, line: 23 },
-          { t0: 36.734, t1: 37.102, w: ["Digga"], hi: 0, line: 23 },
-          { t0: 37.102, t1: 37.877, w: ["Moment"], hi: 0, line: 24 },
-          { t0: 37.877, t1: 38.448, w: ["Was", "ist", "das"], hi: -1, line: 25 },
-          { t0: 38.448, t1: 38.814, w: ["denn?"], hi: 0, line: 25 },
-          { t0: 38.814, t1: 39.655, w: ["Ein", "neues", "Match"], hi: 2, line: 26 },
-          { t0: 39.655, t1: 39.964, w: ["Cindy"], hi: 0, line: 26 },
-          { t0: 39.964, t1: 40.712, w: ["vierundzwanzig"], hi: 0, line: 26 },
-          { t0: 40.712, t1: 41.394, w: ["Aktiv", "heute"], hi: 0, line: 27 },
-          { t0: 41.394, t1: 42.164, w: ["vierzehn", "Uhr"], hi: 0, line: 27 },
-          { t0: 42.164, t1: 42.731, w: ["Ihre", "Mama", "hält"], hi: -1, line: 28 },
-          { t0: 42.731, t1: 43.584, w: ["die", "Luft", "an"], hi: 1, line: 28 },
-          { t0: 43.584, t1: 44.147, w: ["Das", "ist", "ein"], hi: -1, line: 29 },
-          { t0: 44.147, t1: 44.773, w: ["altes", "Foto!"], hi: 0, line: 29 },
-          { t0: 44.773, t1: 45.318, w: ["Die", "Jacke", "habe"], hi: 1, line: 30 },
-          { t0: 45.318, t1: 45.863, w: ["ich", "ihr", "letzte"], hi: 2, line: 30 },
-          { t0: 45.863, t1: 46.388, w: ["Woche", "gekauft"], hi: 1, line: 30 },
-          { t0: 46.388, t1: 47.158, w: ["Jetzt", "knackt", "Papa"], hi: 1, line: 31 },
-          { t0: 47.158, t1: 47.992, w: ["in", "ihre", "Richtung"], hi: 2, line: 31 },
-          { t0: 47.992, t1: 48.263, w: ["Ach", "so"], hi: -1, line: 32 },
-          { t0: 48.263, t1: 48.876, w: ["das", "ist", "Tinder?"], hi: 2, line: 32 },
-          { t0: 48.876, t1: 49.351, w: ["Ich", "dachte"], hi: 1, line: 33 },
-          { t0: 49.351, t1: 49.899, w: ["das", "ist", "für"], hi: -1, line: 33 },
-          { t0: 49.899, t1: 50.748, w: ["Rezepte"], hi: 0, line: 33 },
-          { t0: 50.748, t1: 51.106, w: ["Mama?!"], hi: -1, line: 34 },
-          { t0: 51.106, t1: 52.282, w: ["Dreihundert", "Matches?!"], hi: 0, line: 34 },
-          { t0: 52.282, t1: 52.797, w: ["Eins", "davon"], hi: 1, line: 35 },
-          { t0: 52.797, t1: 53.589, w: ["Papas", "Kumpel", "aus"], hi: 1, line: 35 },
-          { t0: 53.589, t1: 54.183, w: ["dem", "Boxclub"], hi: 1, line: 35 },
-          { t0: 54.183, t1: 54.901, w: ["Jetzt", "knackt", "Papa"], hi: 1, line: 36 },
-          { t0: 54.901, t1: 55.352, w: ["mit", "allem"], hi: 1, line: 36 },
-          { t0: 55.352, t1: 56.179, w: ["Ihre", "Eltern", "streiten"], hi: 1, line: 37 },
-          { t0: 56.179, t1: 56.731, w: ["in", "der", "Küche"], hi: 2, line: 37 },
-          { t0: 56.731, t1: 57.352, w: ["Wir", "sitzen", "auf"], hi: 1, line: 37 },
-          { t0: 57.352, t1: 57.831, w: ["dem", "Sofa"], hi: -1, line: 37 },
-          { t0: 57.831, t1: 58.412, w: ["Gib", "mir", "deine"], hi: 2, line: 38 },
-          { t0: 58.412, t1: 58.657, w: ["Hand"], hi: 0, line: 38 },
-          { t0: 58.657, t1: 59.572, w: ["Wir", "löschen", "beide"], hi: 1, line: 39 },
-          { t0: 59.572, t1: 60.151, w: ["Auf", "drei"], hi: 1, line: 39 },
-          { t0: 60.151, t1: 60.525, w: ["Eins"], hi: -1, line: 40 },
-          { t0: 60.525, t1: 60.898, w: ["zwei"], hi: -1, line: 40 },
-          { t0: 60.898, t1: 61.692, w: ["drei"], hi: 0, line: 40 },
-          { t0: 61.692, t1: 62.232, w: ["Du", "drückst", "ja"], hi: 1, line: 41 },
-          { t0: 62.232, t1: 62.745, w: ["gar", "nicht!"], hi: 1, line: 41 },
-          { t0: 62.745, t1: 63.405, w: ["Du", "auch", "nicht"], hi: 2, line: 42 },
-          { t0: 63.405, t1: 63.715, w: ["Schatz"], hi: 0, line: 42 },
-          { t0: 63.715, t1: 63.987, w: ["chill"], hi: 0, line: 42 },
-          { t0: 63.987, t1: 64.646, w: ["Wir", "haben", "ein"], hi: 1, line: 42 },
-          { t0: 64.646, t1: 66.92, w: ["Match"], hi: 0, line: 42 },
-        ],
-      }; /*END*/
+      const DATA = /*DATA*/{"mouth": "3342211133211222144444222113333321100144444223233443211022211024333323333331100000233334421111101333443322332100033222221234321443211444322222110000013432111011344433332323444321122111124442112224444322111000111000112211100000011122222111110010000134433344332244432112443322112134432112233211101244432101211344433221111222221001000002333444211114432110444433211123433321111111112333444311001111000110000123332122333443332100023224442332123443333331123343334443322221100001332211124433333221000000144432100244333222432233322222321222112222111000222111222111003332211000244210134311444443210044311222101113333322222110000000044444432234322233322113333321110001233443222222110144211444222432111112322123444422222211110000012123432101221133211114432211110000001232113334432111122222211100000000144311344444321004432111233111243111113222223333212321001114444321112433333221100000024432211003232144432133333311224310002332112223422133234432222110112333211011111111000000000443210343110343112333210013332112332221113443223332124332110000012322321111034443223211101122111000000002334333244432100011000024443221333222210014432221101444432110000000234444443221334442113332110012224433222333321000123443222111144432112244321100013432111044322112333221110121111110023311101133332110002444321111110000003322222214442212444431123211103333211133322211010003444322111000332212111101133444444442100433144421104324321122111232132111134211344321011001223444332333221234432333322321002224443322322344210233311232211011110002443322211344211443321100143344433211111111000000344214442211114432114332232112332134311111000111100000000123444444422444333211000000023311221101212344210122244433332321023421233322211112221111000000044322112232211000000013333332222343224444322443221003321101212444432112110044444322111111000012223444433321100024334443221100001114332222211112210000000001343432111121110013444332211222224442222433332111111112112111002222110000000000000000000000000000000000000000000000000000000000000000000000000", "total": 66.58, "lines": [{"n": 0, "who": "CINDY", "start": 0.02, "end": 2.581}, {"n": 6, "who": "ACHMED", "start": 2.631, "end": 4.937}, {"n": 7, "who": "CINDY", "start": 4.987, "end": 6.911}, {"n": 8, "who": "ACHMED", "start": 6.961, "end": 10.883}, {"n": 9, "who": "CINDY", "start": 10.933, "end": 13.197}, {"n": 10, "who": "ACHMED", "start": 13.247, "end": 15.712}, {"n": 12, "who": "ACHMED", "start": 15.732, "end": 20.566, "merge": [{"n": 4, "f": 0.67}]}, {"n": 13, "who": "MAMA", "start": 20.616, "end": 21.745}, {"n": 14, "who": "ACHMED", "start": 21.795, "end": 26.196, "merge": [{"n": 15, "f": 0.482}]}, {"n": 16, "who": "CINDY", "start": 26.246, "end": 28.005}, {"n": 17, "who": "PAPA", "start": 28.055, "end": 29.035}, {"n": 20, "who": "ACHMED", "start": 29.085, "end": 32.031}, {"n": 21, "who": "PAPA", "start": 32.081, "end": 34.247}, {"n": 23, "who": "ACHMED", "start": 34.297, "end": 35.601}, {"n": 24, "who": "PAPA", "start": 35.651, "end": 37.784, "merge": [{"n": 25, "f": 0.431}]}, {"n": 26, "who": "ACHMED", "start": 37.834, "end": 42.884, "merge": [{"n": 27, "f": 0.792}]}, {"n": 29, "who": "CINDY", "start": 42.934, "end": 44.547}, {"n": 32, "who": "MAMA", "start": 44.597, "end": 47.552, "merge": [{"n": 33, "f": 0.494}]}, {"n": 34, "who": "ACHMED", "start": 47.602, "end": 53.524, "merge": [{"n": 35, "f": 0.441}]}, {"n": 43, "who": "PAPA", "start": 53.574, "end": 54.442}, {"n": 36, "who": "ACHMED", "start": 54.492, "end": 56.658}, {"n": 39, "who": "CINDY", "start": 56.708, "end": 59.076}, {"n": 40, "who": "ACHMED", "start": 59.126, "end": 61.798, "merge": [{"n": 41, "f": 0.782}]}, {"n": 42, "who": "ACHMED", "start": 61.818, "end": 64.276}], "caps": [{"t0": 0.02, "t1": 0.422, "w": ["Achmed"], "hi": 0, "line": 0}, {"t0": 0.422, "t1": 1.225, "w": ["du", "Arschloch!"], "hi": 1, "line": 0}, {"t0": 1.225, "t1": 2.079, "w": ["Warum", "hast", "du"], "hi": 0, "line": 0}, {"t0": 2.079, "t1": 2.631, "w": ["Tinder?!"], "hi": 0, "line": 0}, {"t0": 2.631, "t1": 3.06, "w": ["Schatz"], "hi": 0, "line": 6}, {"t0": 3.06, "t1": 3.489, "w": ["chill!"], "hi": 0, "line": 6}, {"t0": 3.489, "t1": 4.24, "w": ["Das", "ist", "ne"], "hi": -1, "line": 6}, {"t0": 4.24, "t1": 4.987, "w": ["Wetter-App!"], "hi": 0, "line": 6}, {"t0": 4.987, "t1": 6.25, "w": ["Mit", "vierunddreißig"], "hi": 1, "line": 7}, {"t0": 6.25, "t1": 6.961, "w": ["Matches?!"], "hi": 0, "line": 7}, {"t0": 6.961, "t1": 7.978, "w": ["Sie", "scrollt"], "hi": 1, "line": 8}, {"t0": 7.978, "t1": 8.631, "w": ["Vanessa"], "hi": 0, "line": 8}, {"t0": 8.631, "t1": 9.794, "w": ["dreiundzwanzig"], "hi": 0, "line": 8}, {"t0": 9.794, "t1": 10.933, "w": ["liebt", "Reisen"], "hi": 1, "line": 8}, {"t0": 10.933, "t1": 11.839, "w": ["Du", "liebst", "doch"], "hi": 1, "line": 9}, {"t0": 11.839, "t1": 12.543, "w": ["auch", "Reisen"], "hi": 1, "line": 9}, {"t0": 12.543, "t1": 13.247, "w": ["du", "Lappen!"], "hi": 1, "line": 9}, {"t0": 13.247, "t1": 13.668, "w": ["Alter"], "hi": 0, "line": 10}, {"t0": 13.668, "t1": 14.63, "w": ["ich", "war", "noch"], "hi": -1, "line": 10}, {"t0": 14.63, "t1": 15.732, "w": ["nie", "im", "Urlaub!"], "hi": 2, "line": 10}, {"t0": 15.732, "t1": 16.501, "w": ["Es", "klingelt"], "hi": 1, "line": 12}, {"t0": 16.501, "t1": 16.721, "w": ["Oh"], "hi": -1, "line": 12}, {"t0": 16.721, "t1": 17.819, "w": ["Ihre", "Eltern", "sind"], "hi": 1, "line": 12}, {"t0": 17.819, "t1": 18.424, "w": ["schon", "da"], "hi": 0, "line": 12}, {"t0": 18.424, "t1": 19.303, "w": ["Bisschen", "früh"], "hi": 1, "line": 12}, {"t0": 19.303, "t1": 19.907, "w": ["Ihr", "Papa"], "hi": -1, "line": 12}, {"t0": 19.907, "t1": 20.616, "w": ["Boxtrainer"], "hi": 0, "line": 12}, {"t0": 20.616, "t1": 21.795, "w": ["Hallo", "ihr", "Süßen!"], "hi": 0, "line": 13}, {"t0": 21.795, "t1": 22.995, "w": ["Cindys", "Papa", "setzt"], "hi": 0, "line": 14}, {"t0": 22.995, "t1": 24.081, "w": ["sich", "neben", "mich"], "hi": 1, "line": 14}, {"t0": 24.081, "t1": 25.11, "w": ["Knackt", "mit", "den"], "hi": 0, "line": 14}, {"t0": 25.11, "t1": 25.624, "w": ["Fingern"], "hi": 0, "line": 14}, {"t0": 25.624, "t1": 26.246, "w": ["Zwölfmal"], "hi": 0, "line": 14}, {"t0": 26.246, "t1": 26.671, "w": ["Papa!"], "hi": -1, "line": 16}, {"t0": 26.671, "t1": 28.055, "w": ["Achmed", "hat", "Tinder!"], "hi": 2, "line": 16}, {"t0": 28.055, "t1": 29.085, "w": ["Zeig", "her"], "hi": 0, "line": 17}, {"t0": 29.085, "t1": 29.969, "w": ["Ich", "wollte", "nur"], "hi": 1, "line": 20}, {"t0": 29.969, "t1": 30.362, "w": ["gucken"], "hi": 0, "line": 20}, {"t0": 30.362, "t1": 31.098, "w": ["ob", "Cindy", "da"], "hi": 1, "line": 20}, {"t0": 31.098, "t1": 32.081, "w": ["noch", "drauf", "ist!"], "hi": 1, "line": 20}, {"t0": 32.081, "t1": 32.71, "w": ["Hahaha!"], "hi": 0, "line": 21}, {"t0": 32.71, "t1": 33.898, "w": ["Typisch", "Männer"], "hi": 1, "line": 21}, {"t0": 33.898, "t1": 34.297, "w": ["ey!"], "hi": -1, "line": 21}, {"t0": 34.297, "t1": 35.651, "w": ["Zu", "früh", "gefreut"], "hi": 2, "line": 23}, {"t0": 35.651, "t1": 36.22, "w": ["Moment"], "hi": 0, "line": 24}, {"t0": 36.22, "t1": 37.286, "w": ["Was", "ist", "das"], "hi": -1, "line": 24}, {"t0": 37.286, "t1": 37.834, "w": ["denn?"], "hi": 0, "line": 24}, {"t0": 37.834, "t1": 38.816, "w": ["Neues", "Match"], "hi": 1, "line": 26}, {"t0": 38.816, "t1": 39.307, "w": ["Cindy"], "hi": 0, "line": 26}, {"t0": 39.307, "t1": 40.429, "w": ["vierundzwanzig"], "hi": 0, "line": 26}, {"t0": 40.429, "t1": 41.902, "w": ["sucht", "was", "Ernstes"], "hi": 2, "line": 26}, {"t0": 41.902, "t1": 42.393, "w": ["Aktiv"], "hi": 0, "line": 26}, {"t0": 42.393, "t1": 42.934, "w": ["heute"], "hi": 0, "line": 26}, {"t0": 42.934, "t1": 43.768, "w": ["Das", "ist", "ein"], "hi": -1, "line": 29}, {"t0": 43.768, "t1": 44.597, "w": ["altes", "Foto!"], "hi": 0, "line": 29}, {"t0": 44.597, "t1": 44.835, "w": ["Ach"], "hi": -1, "line": 32}, {"t0": 44.835, "t1": 45.741, "w": ["das", "ist", "Tinder?"], "hi": 2, "line": 32}, {"t0": 45.741, "t1": 46.36, "w": ["Ich", "dachte"], "hi": 1, "line": 32}, {"t0": 46.36, "t1": 47.075, "w": ["das", "ist", "für"], "hi": -1, "line": 32}, {"t0": 47.075, "t1": 47.602, "w": ["Rezepte!"], "hi": 0, "line": 32}, {"t0": 47.602, "t1": 48.774, "w": ["Cindys", "Mama", "hat"], "hi": 0, "line": 34}, {"t0": 48.774, "t1": 50.131, "w": ["dreihundert", "Matches"], "hi": 0, "line": 34}, {"t0": 50.131, "t1": 50.933, "w": ["Eins", "davon"], "hi": 1, "line": 34}, {"t0": 50.933, "t1": 51.427, "w": ["Dragan"], "hi": 0, "line": 34}, {"t0": 51.427, "t1": 52.66, "w": ["Papas", "Kumpel", "aus"], "hi": 1, "line": 34}, {"t0": 52.66, "t1": 53.574, "w": ["dem", "Boxclub"], "hi": 1, "line": 34}, {"t0": 53.574, "t1": 54.492, "w": ["Dragan?!"], "hi": 0, "line": 43}, {"t0": 54.492, "t1": 55.707, "w": ["Jetzt", "knackt", "Cindys"], "hi": 1, "line": 36}, {"t0": 55.707, "t1": 56.708, "w": ["Papa", "mit", "allem"], "hi": 2, "line": 36}, {"t0": 56.708, "t1": 57.948, "w": ["Achmed", "löschen", "wir"], "hi": 1, "line": 39}, {"t0": 57.948, "t1": 58.399, "w": ["beide?"], "hi": 0, "line": 39}, {"t0": 58.399, "t1": 59.126, "w": ["Auf", "drei?"], "hi": 1, "line": 39}, {"t0": 59.126, "t1": 59.598, "w": ["Eins"], "hi": -1, "line": 40}, {"t0": 59.598, "t1": 60.069, "w": ["zwei"], "hi": -1, "line": 40}, {"t0": 60.069, "t1": 60.541, "w": ["drei"], "hi": 0, "line": 40}, {"t0": 60.541, "t1": 61.818, "w": ["Keiner", "drückt"], "hi": 0, "line": 40}, {"t0": 61.818, "t1": 62.782, "w": ["Schatz", "wenigstens"], "hi": 1, "line": 42}, {"t0": 62.782, "t1": 63.698, "w": ["haben", "wir", "jetzt"], "hi": 0, "line": 42}, {"t0": 63.698, "t1": 66.28, "w": ["ein", "Match"], "hi": 1, "line": 42}]}/*END*/
       const TOTAL = DATA.total;
       const LINES = DATA.lines;
       const CAPS = DATA.caps;
@@ -1141,6 +984,16 @@
         SOFA_A: { p: [0.0, 1.72, 2.25], l: [0.52, 1.52, -0.42], f: 40 },
         STUDIO_P: { p: [12, 1.9, 4.6], l: [12, 1.6, 0], f: 40 },
       };
+      // more room around the characters (TikTok framing, not face-filling close-ups):
+      // pull close cameras back along their view line and open the lens a little
+      const BACK = { LV_WIDE: 1, LV_TWO: 1.15, TB_WIDE: 1, SOFA_WIDE: 1.15, SOFA_TWO: 1.25, TB_MP: 1.15, LV_CX: 1.3, LV_AX: 1.3, DOOR: 1.2, DOOR_W: 1.2, STUDIO_P: 1, TB_HANDS: 1, SOFA_HANDS: 1 };
+      const WIDEN = { LV_WIDE: 1.12, TB_WIDE: 1.08, STUDIO_P: 1, TB_HANDS: 1, SOFA_HANDS: 1 };
+      for (const k in CAM) {
+        const c = CAM[k], b = BACK[k] ?? 1.55, w = WIDEN[k] ?? 1.12;
+        c.p = c.p.map((v, i) => c.l[i] + (v - c.l[i]) * b);
+        if (b > 1) c.p[1] = Math.min(c.p[1], 2.6);
+        c.f = (2 * Math.atan(w * Math.tan((c.f * Math.PI) / 360)) * 180) / Math.PI;
+      }
 
       // ---------- shots, one per line ----------
       // show: extra cast group; set: per-character overrides; talk: who moves the mouth; ui: insert
@@ -1158,8 +1011,8 @@
           shake: 1.8,
           flashAt: 0,
           big: "ACHMED!!",
-          bigSize: 180,
-          bigTop: 1400,
+          bigSize: 150,
+          bigTop: 1380,
           bigSlam: 1,
           set: { cSt: { mood: "angry", arms: "phoneShow" }, aSt: { mood: "shocked", sweat: 1 } },
           cuts: [
@@ -1173,8 +1026,8 @@
               flashAt: 0,
               jolt: ["aSt"],
               big: "DU\nARSCHLOCH!",
-              bigSize: 150,
-              bigTop: 1330,
+              bigSize: 110,
+              bigTop: 1250,
               bigSlam: 1,
               bigColor: "#ff4040",
               set: {
@@ -1273,8 +1126,8 @@
           blur: 1,
           big: "34 MATCHES",
           bigAt: 0.4,
-          bigSize: 140,
-          bigTop: 60,
+          bigSize: 112,
+          bigTop: 245,
           flashAt: 0.4,
         },
         8: {
@@ -1398,10 +1251,9 @@
         },
         22: { cam: "TB_A", set: { aTab: { mood: "happy", head: -0.1, arms: "shrug" } } },
         23: {
-          cam: "TB_C",
-          talk: "cTab",
+          cam: "TB_A",
           punch: [0.0, 0.1],
-          set: { cTab: { mood: "smug" }, pTab: { arms: "phoneLook" } },
+          set: { aTab: { mood: "happy", head: -0.1 }, pTab: { arms: "phoneLook" } },
         },
         24: {
           cam: "TB_P",
@@ -1494,8 +1346,8 @@
           gold: 1,
           big: "300 MATCHES",
           bigAt: 0.2,
-          bigSize: 132,
-          bigTop: 60,
+          bigSize: 104,
+          bigTop: 245,
           flashAt: 0.2,
           shake: 1.0,
           cuts: [
@@ -1505,7 +1357,6 @@
               ui: "",
               blur: 0,
               big: "",
-              talk: "cTab",
               jolt: ["cTab"],
               punch: [0.0, 0.14],
               set: { cTab: { mood: "shocked", arms: "handsUp", sweat: 1 } },
@@ -1526,8 +1377,8 @@
           gold: 1,
           big: "PAPAS KUMPEL!",
           bigAt: 0.3,
-          bigSize: 112,
-          bigTop: 60,
+          bigSize: 90,
+          bigTop: 245,
           cuts: [
             {
               at: 0.66,
@@ -1578,10 +1429,24 @@
           set: { cSofa: { arms: "touch", mood: "sad", head: 0.5 }, aSofa: { head: -0.4 } },
         },
         39: {
-          cam: "SOFA_C",
+          cam: "SOFA_WIDE",
           show: "sofa",
-          talk: "cSofa",
           set: { cSofa: { mood: "sad", arms: "touch" } },
+          cuts: [{ at: 0.3, cam: "SOFA_C", talk: "cSofa", set: { cSofa: { mood: "sad", arms: "touch" } } }],
+        },
+        43: {
+          cam: "TB_PW",
+          tabs: ["pTab", "mTab", "cTab", "aTab"],
+          talk: "pTab",
+          big: "DRAGAN?!",
+          noCap: 1,
+          bigSize: 150,
+          bigTop: 270,
+          bigColor: "#ff4040",
+          shake: 1.6,
+          punch: [0.0, 0.18],
+          jolt: ["mTab", "aTab", "cTab"],
+          set: { pTab: { mood: "angry", arms: "flex", head: -0.3 }, mTab: { mood: "scared" } },
         },
         40: { cam: "SOFA_TWO", show: "sofa", ui: "dual", blur: 1, talk: "aSofa" },
         41: {
@@ -1701,7 +1566,7 @@
         return ph < 0.16 ? Math.sin((ph / 0.16) * Math.PI) : 0;
       };
       const WHO = { ACHMED: "a", CINDY: "c", PAPA: "p", MAMA: "m", JESSY: "j" };
-      const NO_TALK = [1, 3, 4, 11, 12, 14, 15, 18, 26, 27, 28, 30, 31, 35, 36, 37]; // Achmed narrating to the viewer: no mouth moves
+      const NO_TALK = [8, 12, 14, 23, 26, 34, 36, 40]; // Achmed narrating to the viewer: no mouth moves
       const EMO = {
         0: "angry",
         1: "angry",
@@ -1717,6 +1582,7 @@
         34: "shocked",
         36: "angry",
         41: "angry",
+        43: "angry",
       };
       // the speaker is the visible character of that person nearest to where the camera looks
       function pickTalker(S, line, look) {
@@ -1767,8 +1633,29 @@
         return S;
       }
       const spanOf = (l) => {
-        const nx = LINES.find((x) => x.n === l.n + 1);
+        const nx = LINES[LINES.indexOf(l) + 1];
         return (nx ? nx.start : TOTAL) - l.start;
+      };
+      // merged lines: one recorded line carries two shots, the second becomes a cut at fraction f
+      const MERGED = {};
+      for (const l of LINES)
+        for (const m of l.merge || []) {
+          const H = SHOTS[l.n] || {};
+          const { cuts: mc = [], ...mBase } = SHOTS[m.n] || {};
+          const mSet = mBase.set || {};
+          H.cuts = [
+            ...(H.cuts || []).map((c) => ({ ...c, at: c.at * m.f })),
+            { ...mBase, at: m.f, set: mSet },
+            ...mc.map((c) => ({ ...c, at: m.f + (1 - m.f) * c.at, set: { ...mSet, ...(c.set || {}) } })),
+          ];
+          SHOTS[l.n] = H;
+          MERGED[m.n] = { host: l, f: m.f };
+        }
+      const vStart = (n) => {
+        const l = LINES.find((x) => x.n === n);
+        if (l) return l.start;
+        const g = MERGED[n];
+        return g.host.start + spanOf(g.host) * g.f;
       };
       // outro after the last line: a crack from the kitchen, both flinch, teaser for episode 2
       const L42 = LINES.find((l) => l.n === 42);
@@ -1791,7 +1678,7 @@
 
       function renderAt(t) {
         const line = lineAt(t);
-        const next = LINES.find((l) => l.n === line.n + 1);
+        const next = LINES[LINES.indexOf(line) + 1];
         const t0 = line.start;
         const t1 = next ? next.start : TOTAL;
         const p = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
@@ -1857,7 +1744,7 @@
         };
         const e = p * p * (3 - 2 * p);
         const cur = camState(S, e);
-        const prevL = LINES.find((l) => l.n === line.n - 1);
+        const prevL = LINES[LINES.indexOf(line) - 1];
         const PS = prevL ? effShot(prevL.n, 1e9, spanOf(prevL)) : null;
         const NS = next ? effShot(next.n, 0, spanOf(next)) : null;
         const GLIDE = 0.34;
@@ -1961,7 +1848,7 @@
                 ? t - (startLine ? startLine.start : t0)
                 : dt - S._t0;
             const s = S.slam ? 0.9 + 1.5 * (1 - easeOut(ud / 0.15)) : 0.6 + 0.4 * popScale(ud, 0.3);
-            $("phone").style.transform = (S.slam ? "translateY(70px) " : "") + `scale(${s})`;
+            $("phone").style.transform = (S.slam ? "translateY(70px) " : "") + `scale(${s * 0.84})`;
             const skin = S.gold ? "#f1c4a2" : line.n >= 23 ? "#efbf9c" : "#f3c7a5";
             $("th1").style.background = $("th2").style.background = skin;
             if (uiName === "matches")
@@ -1971,9 +1858,8 @@
               $("lastpill").style.transform = `translateX(-50%) scale(${popScale(ud - 0.35)})`;
             if (uiName === "cindy") {
               $("newmatch").style.transform = `scale(${popScale(ud - 0.05)})`;
-              const pl = LINES.find((l) => l.n === 27);
               $("activepill").style.transform =
-                `translateX(-50%) scale(${1.2 * popScale(t - pl.start - 0.1)})`;
+                `translateX(-50%) scale(${1.2 * popScale(t - vStart(27) - 0.1)})`;
               $("jring").style.display = S.ring ? "block" : "none";
               if (S.ring)
                 $("jring").style.transform =
@@ -2007,7 +1893,7 @@
           if (uiName === "receipt")
             $("minicard").style.transform = `rotate(-5deg) scale(${popScale(dt - S._t0, 0.3)})`;
           // line 42: "Aber guck: Wir haben ein Match." -> the match card pops in on "guck"
-          const em = line.n === 42 ? dt - (line.end - line.start) * 0.42 : -1;
+          const em = line.n === 42 ? dt - (line.end - line.start) * 0.8 : -1;
           show("endmatch", em > 0 && !S.outro);
           if (em > 0) $("endmatch").style.transform = `rotate(-4deg) scale(${popScale(em, 0.3)})`;
           show("dual", uiName === "dual");

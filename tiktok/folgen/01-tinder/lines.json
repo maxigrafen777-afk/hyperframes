@@ -4,471 +4,233 @@
     "who": "CINDY",
     "text": "Achmed, du Arschloch! Warum hast du Tinder?!",
     "shot": "Hook: Nah Cindy schreit, Handy hoch; Schnitt auf Tinder-Profil",
-    "fx": "ERWISCHT!",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
     "start": 0.02,
-    "end": 2.286
-  },
-  {
-    "n": 1,
-    "who": "ACHMED",
-    "text": "Ich und Cindy. Sie findet Tinder auf meinem Handy.",
-    "shot": "Nah: Cindy hält Handy hoch, Achmed daneben",
-    "fx": "SFX **„ERWISCHT!“**",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.13678,
-    "start": 2.5,
-    "end": 4.529
-  },
-  {
-    "n": 2,
-    "who": "CINDY",
-    "text": "Zuletzt aktiv: gestern, du Lappen!",
-    "shot": "Insert Handy-Screen: App „Tinder“-Parodie („Flamme“), „zuletzt aktiv: gestern“",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.645828,
-    "start": 4.629,
-    "end": 6.536
-  },
-  {
-    "n": 3,
-    "who": "ACHMED",
-    "text": "In zehn Minuten kommen ihre Eltern.",
-    "shot": "Insert Wanduhr 18:50",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.999773,
-    "start": 6.636,
-    "end": 8.017
-  },
-  {
-    "n": 4,
-    "who": "ACHMED",
-    "text": "Ihr Papa ist Boxtrainer.",
-    "shot": "Insert Foto an der Wand: Papa mit Boxhandschuhen",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.68551,
-    "start": 8.057,
-    "end": 9.15
-  },
-  {
-    "n": 5,
-    "who": "CINDY",
-    "text": "Lenk nicht ab! Was ist das?!",
-    "shot": "Nah Cindy, wütend",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.280748,
-    "start": 9.25,
-    "end": 10.734
+    "end": 2.581
   },
   {
     "n": 6,
     "who": "ACHMED",
-    "text": "Schatz, chill. Das ist ne Wetter-App.",
+    "text": "Schatz, chill! Das ist ne Wetter-App!",
     "shot": "Nah Achmed, schwitzt",
-    "fx": "Schweißtropfen",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.888435,
-    "start": 10.834,
-    "end": 12.341
+    "start": 2.631,
+    "end": 4.937
   },
   {
     "n": 7,
     "who": "CINDY",
     "text": "Mit vierunddreißig Matches?!",
     "shot": "Insert Handy, Liste scrollt",
-    "fx": "groß **„34 MATCHES“**",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 2.304875,
-    "start": 12.441,
-    "end": 13.497
+    "start": 4.987,
+    "end": 6.911
   },
   {
     "n": 8,
-    "who": "CINDY",
-    "text": "Wer ist Vanessa? Dreiundzwanzig, liebt Reisen?!",
+    "who": "ACHMED",
+    "text": "Sie scrollt. Vanessa, dreiundzwanzig, liebt Reisen.",
     "shot": "Insert Profilkarte „Vanessa, 23 ✈️“",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 2.971383,
-    "start": 13.537,
-    "end": 16.286
+    "start": 6.961,
+    "end": 10.883
   },
   {
     "n": 9,
     "who": "CINDY",
-    "text": "Du liebst doch auch Reisen!",
+    "text": "Du liebst doch auch Reisen, du Lappen!",
     "shot": "Nah Cindy",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.142268,
-    "start": 16.326,
-    "end": 17.572
+    "start": 10.933,
+    "end": 13.197
   },
   {
     "n": 10,
     "who": "ACHMED",
-    "text": "Ich war noch nie im Urlaub.",
+    "text": "Alter, ich war noch nie im Urlaub!",
     "shot": "Nah Achmed, deadpan",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.229433,
-    "start": 17.672,
-    "end": 18.928
-  },
-  {
-    "n": 11,
-    "who": "ACHMED",
-    "text": "Ich will mein Handy zurück. Keine Chance.",
-    "shot": "Halbtotale Wohnzimmer, Cindy weicht zurück",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 3.435669,
-    "start": 18.968,
-    "end": 20.581
+    "start": 13.247,
+    "end": 15.712
   },
   {
     "n": 12,
     "who": "ACHMED",
-    "text": "Dann klingelt es.",
+    "text": "Es klingelt. Oh. Ihre Eltern sind schon da. Bisschen früh. Ihr Papa: Boxtrainer.",
     "shot": "Haustür",
-    "fx": "SFX **„DING DONG!“**",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 0.65356,
-    "start": 20.621,
-    "end": 21.409
+    "merge": [
+      {
+        "n": 4,
+        "f": 0.67
+      }
+    ],
+    "start": 15.732,
+    "end": 20.566
   },
   {
     "n": 13,
     "who": "MAMA",
-    "text": "Hallo ihr Süßen! Wir sind zu früh!",
+    "text": "Hallo ihr Süßen!",
     "shot": "Tür auf: Papa und Mama",
-    "fx": "",
-    "voice": "359b120846d94263aa91760e86fa45da",
-    "dur": 1.97576,
-    "start": 21.509,
-    "end": 22.891
+    "start": 20.616,
+    "end": 21.745
   },
   {
     "n": 14,
     "who": "ACHMED",
-    "text": "Ihr Papa setzt sich direkt neben mich.",
+    "text": "Cindys Papa setzt sich neben mich. Knackt mit den Fingern. Zwölfmal.",
     "shot": "Totale Esstisch",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.331383,
-    "start": 22.991,
-    "end": 24.433
-  },
-  {
-    "n": 15,
-    "who": "ACHMED",
-    "text": "Er knackt mit den Fingern. Zwölfmal.",
-    "shot": "Nah Papas Hände",
-    "fx": "SFX **„KNACK!“** + groß **„12×“**",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.341429,
-    "start": 24.473,
-    "end": 26.042
+    "merge": [
+      {
+        "n": 15,
+        "f": 0.482
+      }
+    ],
+    "start": 21.795,
+    "end": 26.196
   },
   {
     "n": 16,
     "who": "CINDY",
-    "text": "Papa, Achmed hat Tinder!",
+    "text": "Papa! Achmed hat Tinder!",
     "shot": "Nah Cindy, zufrieden",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.741633,
-    "start": 26.142,
-    "end": 27.152
+    "start": 26.246,
+    "end": 28.005
   },
   {
     "n": 17,
     "who": "PAPA",
     "text": "Zeig her.",
     "shot": "Nah Papa",
-    "fx": "",
-    "voice": "b0b42d13509a43f1b4c34540edb74004",
-    "dur": 0.774807,
-    "start": 27.252,
-    "end": 27.786
-  },
-  {
-    "n": 18,
-    "who": "ACHMED",
-    "text": "Er guckt rein. Fünf Minuten. Kein Wort.",
-    "shot": "Papa mit Handy, Achmed daneben erstarrt",
-    "fx": "Insert Uhr springt +5 Min",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.72068,
-    "start": 27.886,
-    "end": 29.831
-  },
-  {
-    "n": 19,
-    "who": "ACHMED",
-    "text": "Okay. Ich muss was sagen.",
-    "shot": "Nah Achmed",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.236984,
-    "start": 29.871,
-    "end": 31.046
+    "start": 28.055,
+    "end": 29.035
   },
   {
     "n": 20,
     "who": "ACHMED",
-    "text": "Ich wollte nur gucken, ob Cindy da drauf ist!",
+    "text": "Ich wollte nur gucken, ob Cindy da noch drauf ist!",
     "shot": "Nah Achmed, Hände hoch",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.509002,
-    "start": 31.086,
-    "end": 32.867
+    "start": 29.085,
+    "end": 32.031
   },
   {
     "n": 21,
     "who": "PAPA",
-    "text": "Hahaha! Typisch Männer!",
+    "text": "Hahaha! Typisch Männer, ey!",
     "shot": "Papa lacht, haut Achmed auf die Schulter",
-    "fx": "SFX **„HAHA!“**",
-    "voice": "b0b42d13509a43f1b4c34540edb74004",
-    "dur": 2.145147,
-    "start": 32.967,
-    "end": 34.262
-  },
-  {
-    "n": 22,
-    "who": "ACHMED",
-    "text": "Siehste, Cindy? Papa versteht mich.",
-    "shot": "Achmed sackt zusammen",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 0.972993,
-    "start": 34.362,
-    "end": 35.905
+    "start": 32.081,
+    "end": 34.247
   },
   {
     "n": 23,
-    "who": "CINDY",
-    "text": "Zu früh gefreut, Digga.",
+    "who": "ACHMED",
+    "text": "Zu früh gefreut.",
     "shot": "Schnitt auf Papa, Lachen bricht ab",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 0.994762,
-    "start": 36.005,
-    "end": 37.002
+    "start": 34.297,
+    "end": 35.601
   },
   {
     "n": 24,
     "who": "PAPA",
-    "text": "Moment.",
+    "text": "Moment. Was ist das denn?",
     "shot": "Nah Papa, Augen zu Schlitzen",
-    "fx": "",
-    "voice": "b0b42d13509a43f1b4c34540edb74004",
-    "dur": 0.529615,
-    "start": 37.102,
-    "end": 37.537
-  },
-  {
-    "n": 25,
-    "who": "PAPA",
-    "text": "Was ist das denn?",
-    "shot": "Insert Handy: Profilkarte",
-    "fx": "",
-    "voice": "b0b42d13509a43f1b4c34540edb74004",
-    "dur": 0.922608,
-    "start": 37.877,
-    "end": 38.714
+    "merge": [
+      {
+        "n": 25,
+        "f": 0.431
+      }
+    ],
+    "start": 35.651,
+    "end": 37.784
   },
   {
     "n": 26,
     "who": "ACHMED",
-    "text": "Ein neues Match. Cindy, vierundzwanzig.",
+    "text": "Neues Match. Cindy, vierundzwanzig, sucht was Ernstes. Aktiv: heute.",
     "shot": "Insert Profil „Cindy, 24 ❤️“",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 4.074399,
-    "start": 38.814,
-    "end": 40.672
-  },
-  {
-    "n": 27,
-    "who": "ACHMED",
-    "text": "Aktiv heute, vierzehn Uhr.",
-    "shot": "Insert „aktiv: heute 14:00“",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.887302,
-    "start": 40.712,
-    "end": 42.124
-  },
-  {
-    "n": 28,
-    "who": "ACHMED",
-    "text": "Ihre Mama hält die Luft an.",
-    "shot": "Nah Mama, Backen aufgeblasen",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.270476,
-    "start": 42.164,
-    "end": 43.204
+    "merge": [
+      {
+        "n": 27,
+        "f": 0.792
+      }
+    ],
+    "start": 37.834,
+    "end": 42.884
   },
   {
     "n": 29,
     "who": "CINDY",
     "text": "Das ist ein altes Foto!",
     "shot": "Nah Cindy, rot",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.286054,
-    "start": 43.584,
-    "end": 44.673
-  },
-  {
-    "n": 30,
-    "who": "ACHMED",
-    "text": "Die Jacke habe ich ihr letzte Woche gekauft.",
-    "shot": "Split: Profilfoto und Cindy in derselben Jacke",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.443991,
-    "start": 44.773,
-    "end": 46.348
-  },
-  {
-    "n": 31,
-    "who": "ACHMED",
-    "text": "Jetzt knackt Papa in ihre Richtung.",
-    "shot": "Papa dreht sich zu Cindy",
-    "fx": "SFX **„KNACK!“**",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 3.195442,
-    "start": 46.388,
-    "end": 47.892
+    "start": 42.934,
+    "end": 44.547
   },
   {
     "n": 32,
     "who": "MAMA",
-    "text": "Ach so, das ist Tinder?",
+    "text": "Ach, das ist Tinder? Ich dachte, das ist für Rezepte!",
     "shot": "Nah Mama, holt ihr Handy raus",
-    "fx": "",
-    "voice": "359b120846d94263aa91760e86fa45da",
-    "dur": 2.130385,
-    "start": 47.992,
-    "end": 48.836
-  },
-  {
-    "n": 33,
-    "who": "MAMA",
-    "text": "Ich dachte, das ist für Rezepte.",
-    "shot": "Insert Mamas Handy: Flamme-App",
-    "fx": "",
-    "voice": "359b120846d94263aa91760e86fa45da",
-    "dur": 2.190499,
-    "start": 48.876,
-    "end": 50.228
+    "merge": [
+      {
+        "n": 33,
+        "f": 0.494
+      }
+    ],
+    "start": 44.597,
+    "end": 47.552
   },
   {
     "n": 34,
-    "who": "CINDY",
-    "text": "Mama?! Dreihundert Matches?!",
+    "who": "ACHMED",
+    "text": "Cindys Mama hat dreihundert Matches. Eins davon: Dragan. Papas Kumpel aus dem Boxclub.",
     "shot": "Insert Liste scrollt endlos",
-    "fx": "groß **„300 MATCHES“**",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.609002,
-    "start": 50.748,
-    "end": 52.182
+    "merge": [
+      {
+        "n": 35,
+        "f": 0.441
+      }
+    ],
+    "start": 47.602,
+    "end": 53.524
   },
   {
-    "n": 35,
-    "who": "ACHMED",
-    "text": "Eins davon: Papas Kumpel aus dem Boxclub.",
-    "shot": "Insert Profil: Mann mit Boxhandschuhen",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.688912,
-    "start": 52.282,
-    "end": 54.143
+    "n": 43,
+    "who": "PAPA",
+    "text": "Dragan?!",
+    "shot": "Papa brüllt, Nahaufnahme",
+    "start": 53.574,
+    "end": 54.442
   },
   {
     "n": 36,
     "who": "ACHMED",
-    "text": "Jetzt knackt Papa mit allem.",
+    "text": "Jetzt knackt Cindys Papa mit allem.",
     "shot": "Totale: Papa steht auf, alle schrumpfen",
-    "fx": "SFX **„KNACK! KNACK!“**",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 1.446145,
-    "start": 54.183,
-    "end": 55.312
-  },
-  {
-    "n": 37,
-    "who": "ACHMED",
-    "text": "Ihre Eltern streiten in der Küche. Wir sitzen auf dem Sofa.",
-    "shot": "Halbtotale Sofa, im Hintergrund Küchentür wackelt",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 4.011429,
-    "start": 55.352,
-    "end": 57.731
-  },
-  {
-    "n": 38,
-    "who": "CINDY",
-    "text": "Gib mir deine Hand.",
-    "shot": "Nah die Hände",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.73458,
-    "start": 57.831,
-    "end": 58.617
+    "start": 54.492,
+    "end": 56.658
   },
   {
     "n": 39,
     "who": "CINDY",
-    "text": "Wir löschen beide. Auf drei.",
+    "text": "Achmed… löschen wir beide? Auf drei?",
     "shot": "Nah Cindy, zahm",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 1.465828,
-    "start": 58.657,
-    "end": 60.051
+    "start": 56.708,
+    "end": 59.076
   },
   {
     "n": 40,
     "who": "ACHMED",
-    "text": "Eins, zwei, drei.",
+    "text": "Eins, zwei, drei. Keiner drückt.",
     "shot": "Insert zwei Handys nebeneinander",
-    "fx": "",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.882766,
-    "start": 60.151,
-    "end": 61.272
-  },
-  {
-    "n": 41,
-    "who": "CINDY",
-    "text": "Du drückst ja gar nicht!",
-    "shot": "Nah: beide Daumen über „Löschen“, keiner bewegt sich",
-    "fx": "",
-    "voice": "48428c5e925a4381a01fb1fc4eb10876",
-    "dur": 0.717937,
-    "start": 61.692,
-    "end": 62.645
+    "merge": [
+      {
+        "n": 41,
+        "f": 0.782
+      }
+    ],
+    "start": 59.126,
+    "end": 61.798
   },
   {
     "n": 42,
     "who": "ACHMED",
-    "text": "Du auch nicht. Schatz, chill. Wir haben ein Match.",
+    "text": "Schatz … wenigstens haben wir jetzt ein Match.",
     "shot": "Nah Achmed, deadpan zur Kamera",
-    "fx": "Ende, harter Schnitt",
-    "voice": "96c8edd8a3a54f53b94867edaea45fe0",
-    "dur": 2.896032,
-    "start": 62.745,
-    "end": 64.918
+    "start": 61.818,
+    "end": 64.276
   }
 ]
