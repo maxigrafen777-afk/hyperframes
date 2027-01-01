@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cindy &amp; Achmed – Ich bin nicht sauer.</title>
+    <script src="assets/gsap-3.14.2.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        font-family: "Poppins", sans-serif;
+      }
+      #stage,
+      #ui {
+        position: absolute;
+        inset: 0;
+      }
+      .layer {
+        position: absolute;
+        visibility: hidden;
+      }
+      /* captions: 1-3 words, mid-screen, keyword in yellow (kept out of TikTok's UI zones) */
+      #cap {
+        position: absolute;
+        left: 60px;
+        right: 170px;
+        top: 1300px;
+        text-align: center;
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 1.08;
+        color: #fff;
+        letter-spacing: -1px;
+        transform-origin: 50% 50%;
+        text-shadow:
+          0 0 5px #000,
+          0 6px 0 #161616,
+          5px 5px 0 #161616,
+          -5px 5px 0 #161616,
+          5px -4px 0 #161616,
+          -5px -4px 0 #161616;
+      }
+      #cap b {
+        color: #ffd23f;
+      }
+      #big {
+        left: 40px;
+        right: 160px;
+        top: 300px;
+        white-space: pre;
+        text-align: center;
+        font-size: 150px;
+        font-weight: 900;
+        line-height: 1;
+        color: #ffd23f;
+        transform-origin: 50% 50%;
+        text-shadow:
+          0 9px 0 #2a1a10,
+          7px 7px 0 #2a1a10,
+          -7px 7px 0 #2a1a10,
+          7px -5px 0 #2a1a10,
+          -7px -5px 0 #2a1a10;
+      }
+      /* day counter */
+      #day {
+        left: 56px;
+        top: 262px;
+        padding: 14px 34px 16px;
+        border-radius: 26px;
+        background: #e8343c;
+        color: #fff;
+        font-size: 66px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        box-shadow:
+          0 8px 0 #8e1a20,
+          0 14px 30px rgba(0, 0, 0, 0.35);
+        transform-origin: 0 50%;
+      }
+      /* speech bubble */
+      #bub {
+        padding: 22px 40px 26px;
+        border-radius: 44px;
+        background: #fff;
+        color: #222;
+        font-size: 64px;
+        font-weight: 900;
+        white-space: nowrap;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transform-origin: 50% 100%;
+      }
+      #bub:after {
+        content: "";
+        position: absolute;
+        bottom: -30px;
+        left: var(--tail, 50%);
+        margin-left: -22px;
+        border: 22px solid transparent;
+        border-top: 18px solid #fff;
+        border-bottom: 0;
+        border-top-width: 32px;
+      }
+      /* phone insert */
+      #phone {
+        left: 230px;
+        top: 250px;
+        width: 620px;
+        height: 1010px;
+        border-radius: 86px;
+        background: #17171c;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.45),
+          inset 0 0 0 6px #33333c;
+        transform-origin: 50% 100%;
+      }
+      #screen {
+        position: absolute;
+        inset: 22px;
+        border-radius: 66px;
+        overflow: hidden;
+        background: #fff7f2;
+      }
+      .notch {
+        position: absolute;
+        left: 50%;
+        top: 18px;
+        width: 150px;
+        height: 36px;
+        margin-left: -75px;
+        background: #111;
+        border-radius: 20px;
+        z-index: 5;
+      }
+      .scr {
+        position: absolute;
+        inset: 0;
+        display: none;
+        overflow: hidden;
+      }
+      .head {
+        height: 150px;
+        color: #fff;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 22px;
+        box-sizing: border-box;
+        font-size: 46px;
+        font-weight: 800;
+        position: relative;
+        z-index: 2;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 22px 30px;
+        border-bottom: 2px solid #eee2da;
+        font-size: 38px;
+        font-weight: 800;
+        color: #222;
+      }
+      .row .av {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+        color: #fff;
+      }
+      .row small {
+        display: block;
+        font-size: 34px;
+        font-weight: 600;
+        color: #8a7f78;
+        margin-top: 4px;
+      }
+      .stamp {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        top: 430px;
+        padding: 26px 0 30px;
+        border-radius: 30px;
+        background: #2fae5a;
+        color: #fff;
+        text-align: center;
+        font-size: 66px;
+        font-weight: 900;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+        transform-origin: 50% 50%;
+      }
+      .msg {
+        position: absolute;
+        max-width: 420px;
+        padding: 26px 32px 30px;
+        border-radius: 40px;
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1.15;
+        transform-origin: 50% 100%;
+      }
+      .msg.me {
+        right: 30px;
+        background: #2f7cf6;
+        color: #fff;
+        border-bottom-right-radius: 10px;
+      }
+      .msg.bot {
+        left: 30px;
+        background: #e9e4ef;
+        color: #222;
+        border-bottom-left-radius: 10px;
+        font-size: 60px;
+      }
+      .call {
+        background: linear-gradient(180deg, #2b2d42, #1a1b26);
+        color: #fff;
+        text-align: center;
+      }
+      .call img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-top: 170px;
+        border: 8px solid #fff;
+      }
+      .call .nm {
+        font-size: 64px;
+        font-weight: 900;
+        margin-top: 30px;
+      }
+      .call .st {
+        font-size: 40px;
+        color: #c9c9d9;
+        margin-top: 10px;
+      }
+      .call .end {
+        position: absolute;
+        left: 50%;
+        bottom: 90px;
+        width: 150px;
+        height: 150px;
+        margin-left: -75px;
+        border-radius: 50%;
+        background: #e8343c;
+      }
+      .likes .list {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 230px;
+      }
+      .likes .yr {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 150px;
+        height: 80px;
+        background: #fff7f2;
+        z-index: 2;
+        font-size: 44px;
+        font-weight: 900;
+        color: #e8343c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .likes .row .av {
+        border-radius: 18px;
+      }
+      .card {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 180px;
+        height: 560px;
+        border-radius: 40px;
+        overflow: hidden;
+        background: #ddd;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 42%;
+      }
+      .card .info {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 26px 34px 30px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+        color: #fff;
+        font-size: 56px;
+        font-weight: 900;
+      }
+      .likebar {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        top: 770px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 36px;
+        font-weight: 800;
+        color: #222;
+        line-height: 1.2;
+      }
+      .likebar .h {
+        font-size: 110px;
+        line-height: 1;
+        color: #e8343c;
+        transform-origin: 50% 50%;
+      }
+      .banner {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        top: 70px;
+        padding: 22px 26px;
+        border-radius: 34px;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        z-index: 6;
+        font-size: 38px;
+        font-weight: 700;
+        color: #444;
+      }
+      .banner img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .banner b {
+        display: block;
+        font-size: 46px;
+        color: #111;
+      }
+      /* closing card */
+      #team {
+        left: 60px;
+        top: 270px;
+        width: 800px;
+        text-align: center;
+        color: #fff;
+        transform-origin: 50% 0;
+      }
+      #team .pp {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 26px;
+      }
+      #team figure {
+        margin: 0;
+        padding: 14px 14px 18px;
+        border-radius: 34px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        font-size: 50px;
+        font-weight: 900;
+      }
+      #team img {
+        width: 290px;
+        height: 330px;
+        object-fit: cover;
+        border-radius: 24px;
+        display: block;
+        margin-bottom: 12px;
+      }
+      #team .or {
+        font-size: 60px;
+        font-weight: 900;
+        text-shadow: 0 5px 0 #161616;
+      }
+      #team .cm {
+        margin-top: 26px;
+        display: inline-block;
+        padding: 16px 34px 20px;
+        border-radius: 24px;
+        background: #ffd23f;
+        color: #222;
+        font-size: 48px;
+        font-weight: 900;
+        box-shadow: 0 8px 0 #a8831c;
+      }
+      /* bedside clock at night */
+      #nclock {
+        left: 560px;
+        top: 300px;
+        padding: 18px 34px;
+        border-radius: 24px;
+        background: #111;
+        color: #ff3b3b;
+        font-size: 96px;
+        font-weight: 900;
+        letter-spacing: 6px;
+        font-family: "DejaVu Sans Mono", monospace;
+        box-shadow: 0 0 40px rgba(255, 40, 40, 0.35);
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="ep03"
+      data-start="0"
+      data-duration="73.73"
+      data-width="1080"
+      data-height="1920"
+    >
+      <section
+        id="stage"
+        class="clip"
+        data-start="0"
+        data-duration="73.73"
+        data-track-index="0"
+      ></section>
+      <section id="ui" class="clip" data-start="0" data-duration="73.73" data-track-index="1">
+        <div id="phone" class="layer">
+          <div class="notch"></div>
+          <div id="screen">
+            <div class="scr" data-scr="chats">
+              <div class="head" style="background: linear-gradient(90deg, #25a35a, #46c97a)">
+                Chats
+              </div>
+              <div class="row">
+                <div class="av" style="background: #ffb74d">M</div>
+                <div>Mama<small>Hast du gegessen?</small></div>
+              </div>
+              <div class="row">
+                <div class="av" style="background: #64b5f6">D</div>
+                <div>Dragan Boxclub<small>Training 18 Uhr</small></div>
+              </div>
+              <div class="row">
+                <div class="av" style="background: #e57373">P</div>
+                <div>Pizza Roma<small>Deine Bestellung kommt</small></div>
+              </div>
+              <div class="row">
+                <div class="av" style="background: #f06292">C</div>
+                <div>Cindy<small>ok.</small></div>
+              </div>
+              <div class="row">
+                <div class="av" style="background: #90a4ae">B</div>
+                <div>Bruder<small>Digga wo bist du</small></div>
+              </div>
+              <div class="stamp" id="clean" data-layout-allow-overlap>✓ Alles sauber</div>
+            </div>
+            <div class="scr" data-scr="ki">
+              <div class="head" style="background: linear-gradient(90deg, #6b4cf6, #9b7bff)">
+                KI-Chat
+              </div>
+              <div class="msg me" id="q" style="top: 210px">
+                Warum ist meine Freundin sauer?
+              </div>
+              <div class="msg bot" id="a" style="top: 470px">Viel Glück. 🍀</div>
+            </div>
+            <div class="scr call" data-scr="call">
+              <img data-pic="mama" alt="" />
+              <div class="nm">Cindys Mama</div>
+              <div class="st" id="callst">Anruf …</div>
+              <div class="end"></div>
+            </div>
+            <div class="scr likes" data-scr="likes">
+              <div class="head" style="background: linear-gradient(90deg, #ff5a5f, #ff9a3c)">
+                Gefällt mir
+              </div>
+              <div class="yr" id="yr">2026</div>
+              <div class="list" id="likelist" data-layout-allow-overlap></div>
+            </div>
+            <div class="scr" data-scr="found">
+              <div class="head" style="background: linear-gradient(90deg, #ff5a5f, #ff9a3c)">
+                Gefällt mir
+              </div>
+              <div class="card">
+                <img data-pic="vanessa" alt="" />
+                <div class="info">Vanessa</div>
+              </div>
+              <div class="likebar">
+                <div class="h" id="heart">♥</div>
+                <div id="liketxt">
+                  Gefällt Achmed<br /><span style="color: #e8343c">14.03.2019 · 03:00 Uhr</span>
+                </div>
+              </div>
+              <div class="banner" id="note">
+                <img data-pic="vanessa" alt="" />
+                <div><b>Vanessa</b>Neue Nachricht: Hey du 😘</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="team" class="layer">
+          <div class="pp">
+            <figure style="background: #f27aa6">
+              <img data-pic="cindy" alt="" />Team Cindy
+            </figure>
+            <div class="or">oder</div>
+            <figure style="background: #2a2a2e">
+              <img data-pic="achmed" alt="" />Team Achmed
+            </figure>
+          </div>
+          <div class="cm">Schreib's in die Kommentare!</div>
+        </div>
+        <div id="nclock" class="layer">03:47</div>
+        <div id="bub" class="layer"></div>
+        <div id="day" class="layer">TAG 1</div>
+        <div id="big" class="layer"></div>
+        <div id="cap"></div>
+        <div id="flash"></div>
+      </section>
+      <audio
+        id="mix"
+        src="audio/mix.wav"
+        class="clip"
+        data-start="0"
+        data-duration="73.73"
+        data-track-index="2"
+      ></audio>
+    </div>
+
+    <script type="module">
+      import {
+        THREE,
+        makePerson,
+        makeLivingRoom,
+        makeBackdrop,
+        makeRenderer,
+        addLights,
+        rbox,
+        put,
+      } from "./assets/world.js";
+
+      const DATA = /*DATA*/{"total": 73.73, "segs": [{"n": "c1", "who": "CINDY", "start": 0.0, "end": 1.483}, {"n": "n1", "who": "N", "start": 1.783, "end": 23.535}, {"n": "n2", "who": "N", "start": 23.985, "end": 57.394}, {"n": "a1", "who": "ACHMED", "start": 57.694, "end": 59.726}, {"n": "n3", "who": "N", "start": 60.026, "end": 67.076}, {"n": "c2", "who": "CINDY", "start": 67.476, "end": 68.641}, {"n": "n4", "who": "N", "start": 69.241, "end": 71.526}], "words": [{"w": "Ich", "t0": 0, "t1": 0.25}, {"w": "bin", "t0": 0.39, "t1": 0.56}, {"w": "nicht", "t0": 0.56, "t1": 1.04}, {"w": "sauer.", "t0": 1.04, "t1": 1.54}, {"w": "Cindy", "t0": 1.78, "t1": 2.03}, {"w": "ist", "t0": 2.17, "t1": 2.34}, {"w": "sauer.", "t0": 2.34, "t1": 3.16}, {"w": "Achmed", "t0": 3.21, "t1": 3.56}, {"w": "weiß", "t0": 3.56, "t1": 3.88}, {"w": "nicht,", "t0": 3.88, "t1": 4.26}, {"w": "warum.", "t0": 4.36, "t1": 4.96}, {"w": "Tag", "t0": 5.48, "t1": 5.7}, {"w": "eins.", "t0": 5.7, "t1": 6.48}, {"w": "Achmed", "t0": 6.76, "t1": 6.98}, {"w": "fragt.", "t0": 6.98, "t1": 7.8}, {"w": "Cindy", "t0": 8.12, "t1": 8.37}, {"w": "sagt:", "t0": 8.51, "t1": 9}, {"w": "nichts.", "t0": 9.08, "t1": 9.92}, {"w": "Nichts", "t0": 10.1, "t1": 10.36}, {"w": "ist", "t0": 10.41, "t1": 10.6}, {"w": "das", "t0": 10.6, "t1": 10.83}, {"w": "Schlimmste.", "t0": 10.83, "t1": 11.86}, {"w": "Achmed", "t0": 11.91, "t1": 12.33}, {"w": "bringt", "t0": 12.33, "t1": 12.89}, {"w": "Blumen.", "t0": 12.89, "t1": 13.74}, {"w": "Cindy", "t0": 13.92, "t1": 14.12}, {"w": "stellt", "t0": 14.12, "t1": 14.58}, {"w": "sie", "t0": 14.58, "t1": 14.8}, {"w": "ins", "t0": 14.87, "t1": 15.04}, {"w": "Bad.", "t0": 15.04, "t1": 15.4}, {"w": "Tag", "t0": 15.96, "t1": 16.19}, {"w": "zwei.", "t0": 16.19, "t1": 16.86}, {"w": "Achmed", "t0": 16.91, "t1": 17.27}, {"w": "checkt", "t0": 17.27, "t1": 17.76}, {"w": "sein", "t0": 17.76, "t1": 18.06}, {"w": "Handy.", "t0": 18.15, "t1": 18.66}, {"w": "Alles", "t0": 18.71, "t1": 19.15}, {"w": "sauber.", "t0": 19.15, "t1": 19.8}, {"w": "Er", "t0": 19.8, "t1": 20.12}, {"w": "fragt", "t0": 20.12, "t1": 20.59}, {"w": "die", "t0": 20.59, "t1": 20.9}, {"w": "KI.", "t0": 21, "t1": 21.46}, {"w": "Die", "t0": 21.68, "t1": 21.89}, {"w": "KI", "t0": 21.89, "t1": 22.18}, {"w": "sagt:", "t0": 22.18, "t1": 22.78}, {"w": "Viel", "t0": 22.78, "t1": 23.08}, {"w": "Glück.", "t0": 23.08, "t1": 23.68}, {"w": "Tag", "t0": 23.96, "t1": 24.21}, {"w": "drei.", "t0": 24.35, "t1": 24.9}, {"w": "Achmed", "t0": 24.95, "t1": 25.36}, {"w": "ruft", "t0": 25.36, "t1": 25.72}, {"w": "Cindys", "t0": 25.72, "t1": 26.36}, {"w": "Mama", "t0": 26.36, "t1": 26.73}, {"w": "an.", "t0": 26.73, "t1": 27.24}, {"w": "Mama", "t0": 27.29, "t1": 27.69}, {"w": "weiß", "t0": 27.69, "t1": 28.14}, {"w": "es.", "t0": 28.14, "t1": 28.72}, {"w": "Mama", "t0": 28.98, "t1": 29.23}, {"w": "sagt", "t0": 29.28, "t1": 29.52}, {"w": "es", "t0": 29.57, "t1": 29.65}, {"w": "nicht.", "t0": 29.65, "t1": 30.2}, {"w": "Mama", "t0": 30.25, "t1": 30.56}, {"w": "will", "t0": 30.56, "t1": 30.79}, {"w": "Kuchen.", "t0": 30.93, "t1": 31.74}, {"w": "Tag", "t0": 31.95, "t1": 32.45}, {"w": "vier.", "t0": 32.45, "t1": 33.16}, {"w": "Achmed", "t0": 33.16, "t1": 33.57}, {"w": "baut", "t0": 33.57, "t1": 33.81}, {"w": "im", "t0": 33.86, "t1": 34.06}, {"w": "Wohnzimmer", "t0": 34.06, "t1": 34.88}, {"w": "eine", "t0": 34.88, "t1": 35.04}, {"w": "Pinnwand.", "t0": 35.34, "t1": 35.84}, {"w": "Mit", "t0": 35.84, "t1": 36.14}, {"w": "roten", "t0": 36.14, "t1": 36.39}, {"w": "Fäden.", "t0": 36.53, "t1": 37.24}, {"w": "Wie", "t0": 37.24, "t1": 37.51}, {"w": "in", "t0": 37.56, "t1": 37.65}, {"w": "einem", "t0": 37.65, "t1": 38.06}, {"w": "Krimi.", "t0": 38.06, "t1": 38.74}, {"w": "Achmed", "t0": 38.74, "t1": 39.16}, {"w": "schläft", "t0": 39.16, "t1": 39.65}, {"w": "nicht", "t0": 39.65, "t1": 39.94}, {"w": "mehr.", "t0": 40.04, "t1": 40.6}, {"w": "Tag", "t0": 41.12, "t1": 41.32}, {"w": "fünf.", "t0": 41.32, "t1": 42.04}, {"w": "Achmed", "t0": 42.09, "t1": 42.5}, {"w": "geht", "t0": 42.5, "t1": 42.87}, {"w": "Cindys", "t0": 42.87, "t1": 43.51}, {"w": "Likes", "t0": 43.51, "t1": 43.94}, {"w": "durch.", "t0": 44.24, "t1": 44.46}, {"w": "Bis", "t0": 44.51, "t1": 44.69}, {"w": "zurück", "t0": 44.69, "t1": 45.16}, {"w": "ins", "t0": 45.16, "t1": 45.39}, {"w": "Jahr", "t0": 45.39, "t1": 45.7}, {"w": "2019.", "t0": 45.7, "t1": 46.92}, {"w": "Er", "t0": 46.92, "t1": 47.27}, {"w": "kriegt", "t0": 47.27, "t1": 47.51}, {"w": "graue", "t0": 47.65, "t1": 47.98}, {"w": "Haare.", "t0": 47.98, "t1": 48.68}, {"w": "Tag", "t0": 48.68, "t1": 49.2}, {"w": "sechs.", "t0": 49.2, "t1": 49.98}, {"w": "Er", "t0": 49.98, "t1": 50.4}, {"w": "findet", "t0": 50.4, "t1": 50.86}, {"w": "es.", "t0": 50.86, "t1": 51.4}, {"w": "2019,", "t0": 51.72, "t1": 53.17}, {"w": "drei", "t0": 53.17, "t1": 53.2}, {"w": "Uhr", "t0": 53.51, "t1": 53.67}, {"w": "nachts.", "t0": 53.67, "t1": 54.2}, {"w": "Achmed", "t0": 54.25, "t1": 54.6}, {"w": "hat", "t0": 54.6, "t1": 54.77}, {"w": "ein", "t0": 54.91, "t1": 55.08}, {"w": "Bild", "t0": 55.08, "t1": 55.3}, {"w": "geliked.", "t0": 55.4, "t1": 56}, {"w": "Von", "t0": 56, "t1": 56.57}, {"w": "Vanessa.", "t0": 56.57, "t1": 57.34}, {"w": "Das", "t0": 57.68, "t1": 57.9}, {"w": "war", "t0": 57.9, "t1": 58.12}, {"w": "ein", "t0": 58.12, "t1": 58.34}, {"w": "Versehen,", "t0": 58.34, "t1": 58.91}, {"w": "ehrlich!", "t0": 58.91, "t1": 59.68}, {"w": "Achmed", "t0": 60, "t1": 60.18}, {"w": "entliked.", "t0": 60.18, "t1": 61.28}, {"w": "Das", "t0": 61.28, "t1": 61.84}, {"w": "Handy", "t0": 61.84, "t1": 62.06}, {"w": "piept.", "t0": 62.06, "t1": 62.86}, {"w": "Neue", "t0": 62.91, "t1": 63.16}, {"w": "Nachricht.", "t0": 63.16, "t1": 64.08}, {"w": "Von", "t0": 64.08, "t1": 64.41}, {"w": "Vanessa.", "t0": 64.41, "t1": 65.28}, {"w": "Cindy", "t0": 65.28, "t1": 65.74}, {"w": "steht", "t0": 65.74, "t1": 65.99}, {"w": "hinter", "t0": 66.13, "t1": 66.52}, {"w": "ihm.", "t0": 66.62, "t1": 67.1}, {"w": "Ich", "t0": 67.1, "t1": 67.45}, {"w": "bin", "t0": 67.5, "t1": 67.58}, {"w": "nicht", "t0": 67.58, "t1": 67.99}, {"w": "sauer.", "t0": 67.99, "t1": 68.68}, {"w": "Team", "t0": 68.83, "t1": 69.3}, {"w": "Cindy", "t0": 69.3, "t1": 69.98}, {"w": "oder", "t0": 70.08, "t1": 70.52}, {"w": "Team", "t0": 70.52, "t1": 70.68}, {"w": "Achmed?", "t0": 70.99, "t1": 71.52}], "caps": [{"t0": 0, "t1": 1.04, "w": ["Ich", "bin", "nicht"], "hi": 2}, {"t0": 1.04, "t1": 1.78, "w": ["sauer"], "hi": 0}, {"t0": 1.78, "t1": 3.21, "w": ["Cindy", "ist", "sauer"], "hi": 2}, {"t0": 3.21, "t1": 4.36, "w": ["Achmed", "weiß", "nicht"], "hi": 1}, {"t0": 4.36, "t1": 5.21, "w": ["warum"], "hi": 0}, {"t0": 6.76, "t1": 8.05, "w": ["Achmed", "fragt"], "hi": 0}, {"t0": 8.12, "t1": 9.08, "w": ["Cindy", "sagt"], "hi": 0}, {"t0": 9.08, "t1": 10.1, "w": ["nichts"], "hi": 0}, {"t0": 10.1, "t1": 10.83, "w": ["Nichts", "ist", "das"], "hi": 0}, {"t0": 10.83, "t1": 11.91, "w": ["Schlimmste"], "hi": 0}, {"t0": 11.91, "t1": 13.92, "w": ["Achmed", "bringt", "Blumen"], "hi": 2}, {"t0": 13.92, "t1": 14.87, "w": ["Cindy", "stellt", "sie"], "hi": 1}, {"t0": 14.87, "t1": 15.65, "w": ["ins", "Bad"], "hi": 1}, {"t0": 16.91, "t1": 18.15, "w": ["Achmed", "checkt", "sein"], "hi": 0}, {"t0": 18.15, "t1": 18.71, "w": ["Handy"], "hi": 0}, {"t0": 18.71, "t1": 19.8, "w": ["Alles", "sauber"], "hi": 1}, {"t0": 19.8, "t1": 21, "w": ["Er", "fragt", "die"], "hi": 1}, {"t0": 21, "t1": 21.68, "w": ["KI"], "hi": 0}, {"t0": 21.68, "t1": 22.78, "w": ["Die", "KI", "sagt"], "hi": 1}, {"t0": 22.78, "t1": 23.93, "w": ["Viel", "Glück"], "hi": 1}, {"t0": 24.95, "t1": 26.36, "w": ["Achmed", "ruft", "Cindys"], "hi": 0}, {"t0": 26.36, "t1": 27.29, "w": ["Mama", "an"], "hi": 0}, {"t0": 27.29, "t1": 28.97, "w": ["Mama", "weiß", "es"], "hi": 0}, {"t0": 28.98, "t1": 29.65, "w": ["Mama", "sagt", "es"], "hi": 0}, {"t0": 29.65, "t1": 30.25, "w": ["nicht"], "hi": 0}, {"t0": 30.25, "t1": 31.99, "w": ["Mama", "will", "Kuchen"], "hi": 2}, {"t0": 33.16, "t1": 34.06, "w": ["Achmed", "baut", "im"], "hi": 0}, {"t0": 34.06, "t1": 35.29, "w": ["Wohnzimmer", "eine"], "hi": 0}, {"t0": 35.34, "t1": 35.84, "w": ["Pinnwand"], "hi": 0}, {"t0": 35.84, "t1": 37.24, "w": ["Mit", "roten", "Fäden"], "hi": 2}, {"t0": 37.24, "t1": 38.06, "w": ["Wie", "in", "einem"], "hi": 2}, {"t0": 38.06, "t1": 38.74, "w": ["Krimi"], "hi": 0}, {"t0": 38.74, "t1": 39.65, "w": ["Achmed", "schläft"], "hi": 1}, {"t0": 39.65, "t1": 40.85, "w": ["nicht", "mehr"], "hi": 0}, {"t0": 42.09, "t1": 43.51, "w": ["Achmed", "geht", "Cindys"], "hi": 0}, {"t0": 43.51, "t1": 44.51, "w": ["Likes", "durch"], "hi": 0}, {"t0": 44.51, "t1": 45.39, "w": ["Bis", "zurück", "ins"], "hi": 1}, {"t0": 45.39, "t1": 46.92, "w": ["Jahr", "2019"], "hi": 1}, {"t0": 46.92, "t1": 47.98, "w": ["Er", "kriegt", "graue"], "hi": 1}, {"t0": 47.98, "t1": 48.93, "w": ["Haare"], "hi": 0}, {"t0": 49.98, "t1": 51.65, "w": ["Er", "findet", "es"], "hi": 1}, {"t0": 51.72, "t1": 53.17, "w": ["2019"], "hi": 0}, {"t0": 53.17, "t1": 54.25, "w": ["drei", "Uhr", "nachts"], "hi": 2}, {"t0": 54.25, "t1": 55.08, "w": ["Achmed", "hat", "ein"], "hi": 0}, {"t0": 55.08, "t1": 56, "w": ["Bild", "geliked"], "hi": 1}, {"t0": 56, "t1": 57.59, "w": ["Von", "Vanessa"], "hi": 1}, {"t0": 57.68, "t1": 58.34, "w": ["Das", "war", "ein"], "hi": -1}, {"t0": 58.34, "t1": 58.91, "w": ["Versehen"], "hi": 0}, {"t0": 58.91, "t1": 59.93, "w": ["ehrlich!"], "hi": 0}, {"t0": 60, "t1": 61.28, "w": ["Achmed", "entliked"], "hi": 1}, {"t0": 61.28, "t1": 62.91, "w": ["Das", "Handy", "piept"], "hi": 1}, {"t0": 62.91, "t1": 64.08, "w": ["Neue", "Nachricht"], "hi": 1}, {"t0": 64.08, "t1": 65.28, "w": ["Von", "Vanessa"], "hi": 1}, {"t0": 65.28, "t1": 66.62, "w": ["Cindy", "steht", "hinter"], "hi": 2}, {"t0": 66.62, "t1": 67.1, "w": ["ihm"], "hi": -1}, {"t0": 67.1, "t1": 67.99, "w": ["Ich", "bin", "nicht"], "hi": 2}, {"t0": 67.99, "t1": 68.83, "w": ["sauer"], "hi": 0}, {"t0": 68.83, "t1": 70.52, "w": ["Team", "Cindy", "oder"], "hi": 0}, {"t0": 70.52, "t1": 73.53, "w": ["Team", "Achmed?"], "hi": 0}], "mouth": "33221110002444443332222101113444444444443321000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000322332222134444322111243321123333322211344444334433221110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222210014443343211011122221111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003"}/*END*/;
+      const TOTAL = DATA.total;
+      const W = DATA.words;
+      const CAPS = DATA.caps;
+      const SEGS = DATA.segs;
+      const MOUTH = DATA.mouth || "";
+      const T = (i) => W[i].t0;
+
+      const renderer = makeRenderer(document.getElementById("stage"), 1080, 1920);
+      const canvas = renderer.domElement;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#f4e4c4");
+      addLights(scene);
+      makeLivingRoom(scene);
+      for (const [x, c] of [
+        [16, "#7cc8f2"],
+        [20, "#f7c9a0"],
+        [24, "#ffd79a"],
+        [28, "#c7b8f0"],
+        [32, "#ffd79a"],
+        [36, "#bfe3f0"],
+        [40, "#e9dcc4"],
+      ])
+        makeBackdrop(scene, x, c);
+      const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, ...o });
+
+      // ---------- props ----------
+      function bouquet() {
+        const g = new THREE.Group();
+        const stem = M("#3f9a4a");
+        const cols = ["#e8343c", "#ff5fa2", "#ffd23f", "#f28fb0", "#ffffff", "#e8343c", "#ff9a3c"];
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2,
+            r = i ? 0.055 : 0;
+          const s = put(
+            g,
+            new THREE.CylinderGeometry(0.008, 0.008, 0.34, 6),
+            stem,
+            [Math.cos(a) * r * 0.5, 0, Math.sin(a) * r * 0.5],
+            [Math.sin(a) * 0.18, 0, Math.cos(a) * 0.18],
+          );
+          s.castShadow = false;
+          put(g, new THREE.SphereGeometry(0.045, 14, 10), M(cols[i]), [
+            Math.cos(a) * r * 1.5,
+            0.19 + (i ? 0 : 0.02),
+            Math.sin(a) * r * 1.5,
+          ]);
+        }
+        put(g, new THREE.ConeGeometry(0.11, 0.22, 16, 1, true), M("#fbf0d8", { side: THREE.DoubleSide }), [0, 0.02, 0], [Math.PI, 0, 0]);
+        return g;
+      }
+      // bathroom: toilet with the flowers in it
+      {
+        const white = M("#fbfbfb", { roughness: 0.25 });
+        const bx = 36.55;
+        put(scene, new THREE.CylinderGeometry(0.26, 0.19, 0.42, 28), white, [bx, 0.21, -0.55]);
+        put(scene, new THREE.TorusGeometry(0.24, 0.05, 12, 32), white, [bx, 0.44, -0.55], [Math.PI / 2, 0, 0]);
+        put(scene, rbox(0.56, 0.5, 0.2, 0.06), white, [bx, 0.62, -0.9]);
+        put(scene, new THREE.CircleGeometry(0.2, 24), M("#7cc8f2", { roughness: 0.1 }), [bx, 0.43, -0.55], [-Math.PI / 2, 0, 0]);
+        const b = bouquet();
+        b.position.set(bx + 0.02, 0.5, -0.55);
+        b.rotation.set(0.35, 0, -0.25);
+        b.scale.setScalar(1.6);
+        scene.add(b);
+        // tiles
+        const tl = M("#ffffff", { roughness: 0.3 });
+        for (let y = 0; y < 5; y++)
+          for (let x = 0; x < 9; x++)
+            put(scene, rbox(0.38, 0.38, 0.02, 0.02), tl, [34.5 + x * 0.42, 0.3 + y * 0.42, -1.18]).castShadow = false;
+      }
+      // Mama's cake
+      {
+        const cx = 32.75;
+        put(scene, rbox(0.5, 0.7, 0.5, 0.04), M("#8a5634"), [cx, 0.35, 0.05]);
+        put(scene, new THREE.CylinderGeometry(0.22, 0.22, 0.16, 28), M("#f28fb0"), [cx, 0.78, 0.05]);
+        put(scene, new THREE.CylinderGeometry(0.225, 0.225, 0.035, 28), M("#fff6ea"), [cx, 0.87, 0.05]);
+        put(scene, new THREE.CylinderGeometry(0.15, 0.15, 0.12, 28), M("#f28fb0"), [cx, 0.95, 0.05]);
+        put(scene, new THREE.CylinderGeometry(0.155, 0.155, 0.03, 28), M("#fff6ea"), [cx, 1.02, 0.05]);
+        put(scene, new THREE.SphereGeometry(0.045, 14, 10), M("#d8262e", { roughness: 0.2 }), [cx, 1.08, 0.05]);
+      }
+      // the crime pinboard
+      {
+        const c = document.createElement("canvas");
+        c.width = 1024;
+        c.height = 640;
+        const g = c.getContext("2d");
+        g.fillStyle = "#c8935a";
+        g.fillRect(0, 0, 1024, 640);
+        let s = 7;
+        const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+        for (let i = 0; i < 2600; i++) {
+          g.fillStyle = `rgba(${90 + rnd() * 60},${50 + rnd() * 30},20,.35)`;
+          g.fillRect(rnd() * 1024, rnd() * 640, 3, 3);
+        }
+        g.strokeStyle = "#6a4128";
+        g.lineWidth = 26;
+        g.strokeRect(13, 13, 998, 614);
+        const cards = [
+          [150, 150, "CINDY", "#f27aa6"],
+          [500, 120, "NICHTS?!", "#ffffff"],
+          [850, 160, "MAMA", "#ffd79a"],
+          [180, 450, "BLUMEN", "#9fd3a0"],
+          [520, 420, "KI", "#c7b8f0"],
+          [840, 470, "BAD ?", "#7cc8f2"],
+        ];
+        g.strokeStyle = "#d8161e";
+        g.lineWidth = 7;
+        const links = [
+          [0, 1], [1, 2], [0, 3], [3, 5], [1, 4], [4, 5], [2, 4], [0, 4],
+        ];
+        for (const [a, b] of links) {
+          g.beginPath();
+          g.moveTo(cards[a][0], cards[a][1]);
+          g.lineTo(cards[b][0], cards[b][1]);
+          g.stroke();
+        }
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        for (const [x, y, t, col] of cards) {
+          g.save();
+          g.translate(x, y);
+          g.rotate((rnd() - 0.5) * 0.25);
+          g.fillStyle = "rgba(0,0,0,.25)";
+          g.fillRect(-92, -66, 190, 140);
+          g.fillStyle = col;
+          g.fillRect(-98, -72, 190, 140);
+          g.fillStyle = "#222";
+          g.font = "900 38px sans-serif";
+          g.fillText(t, -3, -2);
+          g.fillStyle = "#d8161e";
+          g.beginPath();
+          g.arc(-3, -60, 11, 0, 7);
+          g.fill();
+          g.restore();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        put(scene, new THREE.PlaneGeometry(2.6, 1.625), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), [39.7, 1.75, -1.15]).castShadow = false;
+      }
+
+      // ---------- cast ----------
+      const CINDY = {
+        hairStyle: "bun",
+        scrunchie: "#ff5fa2",
+        lashes: true,
+        longLashes: true,
+        lipgloss: "#e0607e",
+        mole: true,
+        earrings: "ear",
+        nails: "#ff5fa2",
+        hoodie: true,
+        crop: true,
+        wideJeans: true,
+        chunky: true,
+        phone: "#f27aa6",
+        head: [0.6, 0.62, 0.55, 0.2],
+        wide: 0.92,
+        skin: "#f3c7a5",
+        skinDark: "#e8ad8c",
+        hair: "#ecc35e",
+        brow: "#b08a4a",
+        top: "#f28fb0",
+        pants: "#8fb0d8",
+        shoes: "#f4f0e8",
+      };
+      const ACHMED = {
+        hairStyle: "curly",
+        fade: "#6b5243",
+        beard: "goatee",
+        browSlit: true,
+        smirk: true,
+        hoodie: true,
+        goldChain: true,
+        earStuds: true,
+        shoeStripe: "#e8434a",
+        browH: 0.075,
+        browW: 0.17,
+        head: [0.68, 0.66, 0.58, 0.12],
+        wide: 1.18,
+        skin: "#e9b48e",
+        skinDark: "#d99a74",
+        hair: "#2e2018",
+        top: "#2a2a2e",
+        pants: "#3b4a63",
+        shoes: "#f4f0e8",
+        phone: "#2a2a2a",
+      };
+      const GREY = { ...ACHMED, hair: "#cfcfcf", fade: "#b5b5b5", brow: "#bdbdbd" };
+      const MAMA = {
+        hairStyle: "perm",
+        permSmall: true,
+        lashes: true,
+        necklace: true,
+        pearlStuds: true,
+        leopard: true,
+        glasses: "#c8202c",
+        lipgloss: "#d0182a",
+        nails: "#d0182a",
+        wide: 1.15,
+        head: [0.6, 0.62, 0.55, 0.2],
+        skin: "#f1c4a2",
+        skinDark: "#e3a888",
+        hair: "#f2e3b4",
+        brow: "#b8a274",
+        pants: "#2a2a2a",
+        shoes: "#d8343c",
+        phone: "#e6b53a",
+      };
+      const VANESSA = {
+        hairStyle: "long",
+        lashes: true,
+        earrings: true,
+        head: [0.6, 0.62, 0.55, 0.2],
+        wide: 0.9,
+        skin: "#f6d2b4",
+        skinDark: "#eab898",
+        hair: "#ecc56c",
+        brow: "#b08a4a",
+        top: "#7cc8f2",
+        pants: "#f4f0e8",
+        shoes: "#f4f0e8",
+      };
+      function person(o, pose, pos, ry = 0, scale = 1) {
+        const p = makePerson({ ...o, pose });
+        p.position.set(...pos);
+        p.rotation.y = ry;
+        p.scale.setScalar(scale);
+        scene.add(p);
+        return p;
+      }
+      const C = {
+        // living room, standing
+        cSt: person(CINDY, "stand", [-0.5, 0, 2.0], 0.35),
+        aSt: person(ACHMED, "stand", [0.55, 0, 2.0], -0.35, 1.08),
+        // sofa
+        cSofa: person(CINDY, "sit", [-0.5, 0, -0.45], 0.18),
+        aSofa: person(ACHMED, "sit", [0.52, 0, -0.45], -0.1, 1.08),
+        gSofa: person(GREY, "sit", [0.52, 0, -0.45], -0.1, 1.08),
+        cBack: person(CINDY, "stand", [-0.3, 0, -1.1], 0.2),
+        // other places
+        cBath: person(CINDY, "stand", [35.7, 0, -0.2], 0.5),
+        mCall: person(MAMA, "stand", [31.75, 0, 0.0], 0.25),
+        aBoard: person(ACHMED, "stand", [40.4, 0, 0.5], -0.5, 1.08),
+        // portraits for the phone and the end card
+        vPic: person(VANESSA, "stand", [16, 0, 0], 0.1),
+        cPic: person(CINDY, "stand", [20, 0, 0], -0.1),
+        mPic: person(MAMA, "stand", [24, 0, 0], 0.1),
+        aPic: person(ACHMED, "stand", [28, 0, 0], -0.1, 1.08),
+      };
+      // Achmed's flowers sit in his right hand instead of the phone
+      const flowers = bouquet();
+      {
+        const ph = C.aSt.userData.phone;
+        flowers.position.copy(ph.position).add(new THREE.Vector3(0, 0.02, 0.02));
+        flowers.scale.setScalar(1.5);
+        ph.parent.add(flowers);
+      }
+      const GROUPS = {
+        living: ["cSt", "aSt"],
+        sofa: ["cSofa", "aSofa"],
+        sofaA: ["aSofa"],
+        sofaG: ["gSofa"],
+        back: ["gSofa", "cBack"],
+        bath: ["cBath"],
+        mama: ["mCall"],
+        board: ["aBoard"],
+      };
+      const PICS = ["vPic", "cPic", "mPic", "aPic"];
+      const DEFAULT = {
+        cSt: { mood: "annoyed", head: 0.2, arms: "cross" },
+        aSt: { mood: "neutral", head: -0.2, phone: false },
+        cSofa: { mood: "annoyed", head: 0.2, arms: "cross", phone: false },
+        aSofa: { mood: "neutral", head: -0.2, phone: false },
+        gSofa: { mood: "scared", head: 0, phone: true, arms: "phoneLook", sweat: 1 },
+        cBack: { mood: "annoyed", head: 0.1, arms: "cross", phone: false },
+        cBath: { mood: "smug", head: 0.6, phone: false, arms: "point" },
+        mCall: { mood: "smug", head: 0.2, arms: "phoneUp" },
+        aBoard: { mood: "neutral", head: -0.5, arms: "point", phone: false },
+        vPic: { mood: "happy" },
+        cPic: { mood: "annoyed" },
+        mPic: { mood: "smug" },
+        aPic: { mood: "scared" },
+      };
+
+      // ---------- portraits (rendered once, deterministic) ----------
+      const pcam = new THREE.PerspectiveCamera(26, 1080 / 1920, 0.05, 40);
+      for (const k of Object.keys(C)) C[k].visible = PICS.includes(k);
+      function portrait(key, y, dist = 2.6) {
+        const p = C[key];
+        p.userData.setMood(DEFAULT[key].mood);
+        p.userData.setArms("rest");
+        pcam.position.set(p.position.x, y + 0.05, dist);
+        pcam.lookAt(p.position.x, y - 0.12, 0);
+        pcam.updateProjectionMatrix();
+        renderer.render(scene, pcam);
+        return canvas.toDataURL("image/jpeg", 0.85);
+      }
+      const PIC = {
+        vanessa: portrait("vPic", 1.6, 4.2),
+        cindy: portrait("cPic", 1.75),
+        mama: portrait("mPic", 1.75),
+        achmed: portrait("aPic", 1.9),
+      };
+      document.querySelectorAll("img[data-pic]").forEach((im) => (im.src = PIC[im.dataset.pic]));
+
+      // likes list for the scroll back to 2019
+      {
+        const cols = ["#ff8a80", "#ffb74d", "#81c784", "#64b5f6", "#ba68c8", "#f06292", "#4db6ac", "#ffd54f"];
+        const what = ["Katzenvideo", "Pizza-Rezept", "Fitness-Tipp", "Urlaubsfoto", "Meme", "Outfit", "Hundevideo", "Sonnenuntergang"];
+        let h = "";
+        for (let i = 0; i < 48; i++)
+          h += `<div class="row"><div class="av" style="background:${cols[(i * 5) % 8]}"></div><div>${what[(i * 3) % 8]}<small>♥ gefällt mir</small></div></div>`;
+        document.getElementById("likelist").innerHTML = h;
+      }
+
+      // ---------- cameras (framing with room around the heads) ----------
+      const CAM = {
+        LV_WIDE: { p: [0.05, 2.0, 7.9], l: [0, 1.2, 1.6], f: 44 },
+        LV_C: { p: [0.75, 1.85, 4.7], l: [-0.2, 1.5, 2.0], f: 44 },
+        LV_A: { p: [-0.35, 2.0, 5.2], l: [0.55, 1.62, 2.0], f: 44 },
+        LV_CA: { p: [0.6, 1.85, 4.9], l: [-0.15, 1.45, 2.0], f: 48 },
+        SOFA_WIDE: { p: [0.2, 1.75, 5.0], l: [0, 0.95, -0.4], f: 48 },
+        SOFA_C: { p: [0.15, 1.55, 2.6], l: [-0.68, 1.25, -0.45], f: 48 },
+        SOFA_A: { p: [-0.3, 1.65, 2.7], l: [0.52, 1.3, -0.45], f: 48 },
+        SOFA_AX: { p: [-0.15, 1.55, 2.1], l: [0.52, 1.32, -0.45], f: 46 },
+        BACK: { p: [0.2, 1.8, 3.6], l: [0.1, 1.35, -0.75], f: 48 },
+        BACK_C: { p: [-0.55, 2.0, 2.4], l: [-0.2, 1.55, -1.0], f: 44 },
+        BATH: { p: [36.2, 1.55, 4.3], l: [36.15, 1.15, -0.4], f: 46 },
+        MAMA: { p: [32.2, 1.55, 3.9], l: [32.2, 1.2, 0], f: 44 },
+        BOARD: { p: [40.15, 1.75, 4.6], l: [40.05, 1.45, -0.4], f: 48 },
+        BOARD_X: { p: [39.45, 1.8, 2.4], l: [39.4, 1.75, -1.15], f: 46 },
+        BOARD_A: { p: [39.9, 1.8, 3.2], l: [40.35, 1.6, 0.5], f: 44 },
+      };
+      // more room around the heads (TikTok framing): pull the closer cameras back along their view line
+      const BACK = { LV_WIDE: 1, SOFA_WIDE: 1.05, BOARD: 1.05, BOARD_X: 1.15, BATH: 1.2, MAMA: 1.3, SOFA_AX: 1.65, BACK: 1.15, BACK_C: 1.25 };
+      for (const k in CAM) {
+        const c = CAM[k],
+          b = BACK[k] ?? 1.4;
+        c.p = c.p.map((v, i) => c.l[i] + (v - c.l[i]) * b);
+        c.p[1] = Math.min(c.p[1], 2.5);
+      }
+
+      // ---------- shots: w = word index where the shot starts ----------
+      const DARKF = "saturate(0.35) brightness(0.8) sepia(0.25) hue-rotate(190deg) saturate(1.6) contrast(1.08) ";
+      const SHOTS = [
+        // hook
+        { w: 0, cam: "LV_C", show: "living", talk: "cSt", zoomFrom: 1.35, shake: 1, big: "ICH BIN\nNICHT SAUER.", bigSlam: 1, bigSize: 118, bigTop: 280, set: { cSt: { mood: "angry" }, aSt: { mood: "scared", sweat: 1, arms: "shrug" } }, flashAt: 0 },
+        { w: 4, cam: "LV_CA", show: "living", big: "SAUER.", bigColor: "#ff4b4b", bigTop: 290, shake: 0.6, set: { cSt: { mood: "angry", head: 0.35 }, aSt: { mood: "scared", sweat: 1 } } },
+        { w: 7, cam: "LV_A", show: "living", big: "???", bigTop: 290, set: { aSt: { mood: "shocked", arms: "shrug", head: 0 }, cSt: { mood: "angry" } } },
+        // Tag 1
+        { w: 11, cam: "SOFA_WIDE", show: "sofa", day: 1, set: { aSofa: { mood: "neutral", head: -0.5 } } },
+        { w: 13, cam: "SOFA_WIDE", show: "sofa", bub: ["Was ist los?", 700, 560, 62], set: { aSofa: { mood: "happy", head: -0.6 }, cSofa: { head: 0.6 } } },
+        { w: 15, cam: "SOFA_C", show: "sofa", bub: ["Nichts.", 250, 520, 50], set: { cSofa: { mood: "annoyed", head: 0.1 } } },
+        { w: 18, cam: "SOFA_AX", show: "sofa", punch: [0.1, 0.12], dark: 0, set: { aSofa: { mood: "scared", sweat: 1, head: -0.2 } } },
+        { w: 22, cam: "LV_WIDE", show: "living", set: { aSt: { mood: "happy", arms: "phoneShow", flowers: 1, head: -0.5 }, cSt: { mood: "annoyed" } } },
+        { w: 25, cam: "BATH", show: "bath", sfx: 1, big: "PLATSCH!", bigTop: 960, bigSize: 130, shake: 0.5 },
+        // Tag 2
+        { w: 30, cam: "SOFA_A", show: "sofaA", day: 2, set: { aSofa: { mood: "neutral", arms: "phoneLook", phone: true } } },
+        { w: 33, cam: "SOFA_A", show: "sofaA", ui: "chats", set: { aSofa: { mood: "neutral", arms: "phoneLook", phone: true } } },
+        { w: 38, cam: "SOFA_A", show: "sofaA", ui: "ki", set: { aSofa: { arms: "phoneLook", phone: true } } },
+        // Tag 3
+        { w: 47, cam: "SOFA_A", show: "sofaA", day: 3, set: { aSofa: { mood: "neutral", arms: "phoneUp", phone: true } } },
+        { w: 50, cam: "SOFA_A", show: "sofaA", ui: "call", set: { aSofa: { arms: "phoneUp", phone: true } } },
+        { w: 54, cam: "MAMA", show: "mama", set: { mCall: { mood: "smug" } } },
+        { w: 57, cam: "MAMA", show: "mama", set: { mCall: { mood: "smug", head: -0.5 } } },
+        { w: 61, cam: "MAMA", show: "mama", big: "KUCHEN.", bigTop: 400, set: { mCall: { mood: "happy", head: 0.6 } } },
+        // Tag 4
+        { w: 64, cam: "BOARD", show: "board", day: 4, set: { aBoard: { mood: "neutral", arms: "rest" } } },
+        { w: 66, cam: "BOARD", show: "board", set: { aBoard: { mood: "angry", arms: "point" } } },
+        { w: 72, cam: "BOARD_X", show: "board" },
+        { w: 75, cam: "BOARD_A", show: "board", dark: 1, set: { aBoard: { mood: "angry", head: -0.2, arms: "point" } } },
+        { w: 79, cam: "BOARD_A", show: "board", dark: 1, night: 1, set: { aBoard: { mood: "scared", sweat: 1, head: 0.1, arms: "rest" } } },
+        // Tag 5
+        { w: 83, cam: "SOFA_A", show: "sofaA", day: 5, set: { aSofa: { mood: "neutral", arms: "phoneLook", phone: true } } },
+        { w: 85, cam: "SOFA_A", show: "sofaA", ui: "likes", set: { aSofa: { arms: "phoneLook", phone: true } } },
+        { w: 95, cam: "SOFA_A", show: "sofaG", zoomFrom: 1.2, big: "GRAU.", bigColor: "#e6e6e6", bigTop: 400 },
+        // Tag 6
+        { w: 99, cam: "SOFA_A", show: "sofaG", day: 6 },
+        { w: 101, cam: "SOFA_AX", show: "sofaG", punch: [0.25, 0.14], flashAt: 0.2, set: { gSofa: { mood: "shocked" } } },
+        { w: 104, cam: "SOFA_A", show: "sofaG", ui: "found" },
+        { w: 115, cam: "SOFA_AX", show: "sofaG", talk: "gSofa", shake: 0.5, set: { gSofa: { mood: "scared", arms: "handsUp", phone: false, head: 0 } } },
+        { w: 120, cam: "SOFA_A", show: "sofaG", ui: "found", unlike: 1 },
+        { w: 129, cam: "BACK", show: "back", dark: 1, set: { gSofa: { mood: "scared", head: 0 } } },
+        { w: 133, cam: "BACK_C", show: "back", dark: 1, talk: "cBack", set: { cBack: { mood: "annoyed", head: 0 }, gSofa: { mood: "scared" } } },
+        // ending
+        { w: 137, cam: "SOFA_WIDE", show: "sofa", team: 1, noCap: 1, set: { cSofa: { mood: "annoyed" }, aSofa: { mood: "scared", sweat: 1 } } },
+      ];
+      for (const s of SHOTS) s.t = s.w === 0 ? 0 : T(s.w) - 0.06;
+      // the day counter stays on from its "Tag" until the next one (and off in the ending)
+      const dayAt = (t) => {
+        let d = 0;
+        for (const s of SHOTS) if (s.day && t >= s.t) d = s.day;
+        return t >= T(129) - 0.06 ? 0 : d;
+      };
+      const dayT0 = (t) => {
+        let a = -1;
+        for (const s of SHOTS) if (s.day && t >= s.t) a = s.t;
+        return a;
+      };
+
+      // ---------- helpers ----------
+      const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.05, 60);
+      const v3 = (a) => new THREE.Vector3(...a);
+      const $ = (id) => document.getElementById(id);
+      const backOut = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2);
+      const popScale = (dt, d = 0.22) => (dt < 0 ? 0 : dt >= d ? 1 : Math.max(0, backOut(dt / d)));
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const easeOut = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+      const mouthLevel = (t) => +(MOUTH[Math.floor(t * 30)] || 0);
+      const blinkAt = (t, k) => {
+        let h = 0;
+        for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) % 997;
+        const per = 3.1 + (h % 13) / 10,
+          ph = (t + h * 0.37) % per;
+        return ph < 0.16 ? Math.sin((ph / 0.16) * Math.PI) : 0;
+      };
+      const show = (id, on) => ($(id).style.visibility = on ? "visible" : "hidden");
+      const SCR = {};
+      document.querySelectorAll(".scr").forEach((s) => (SCR[s.dataset.scr] = s));
+      const shotIdx = (t) => {
+        let k = 0;
+        for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t) k = i;
+        return k;
+      };
+      const placeOf = (S) => S.cam.split("_")[0];
+      const uiStart = (k) => {
+        // an insert that continues over several shots keeps its own clock
+        let j = k;
+        while (j > 0 && SHOTS[j - 1].ui === SHOTS[k].ui) j--;
+        return SHOTS[j].t;
+      };
+
+      function renderAt(t) {
+        const k = shotIdx(t);
+        const S = SHOTS[k];
+        const PS = SHOTS[k - 1];
+        const t0 = S.t;
+        const t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t : TOTAL;
+        const dt = t - t0;
+        const p = clamp01(dt / (t1 - t0));
+
+        // cast visibility + poses
+        const vis = GROUPS[S.show] || [];
+        for (const key of Object.keys(C)) {
+          const p0 = C[key];
+          p0.visible = vis.includes(key);
+          if (!p0.visible) continue;
+          const d = { ...DEFAULT[key], ...((S.set || {})[key] || {}) };
+          if (p0.userData.phone) p0.userData.phone.visible = !!d.phone && !d.flowers;
+          if (key === "aSt") flowers.visible = !!d.flowers;
+          p0.userData.setMood(d.mood || "neutral", -1);
+          p0.userData.setBlink(blinkAt(t, key));
+          p0.userData.setArms(d.arms || "rest");
+          p0.userData.setSweat(!!d.sweat);
+          const ph = (key.charCodeAt(0) * 1.7 + key.charCodeAt(1) * 0.9 + key.length) % 6.28;
+          p0.userData.baseRotY ??= p0.rotation.y;
+          p0.userData.baseScaleY ??= p0.scale.y;
+          p0.rotation.y = p0.userData.baseRotY + Math.sin(t * 0.9 + ph) * 0.03;
+          p0.scale.y = p0.userData.baseScaleY * (1 + Math.sin(t * 2.3 + ph) * 0.007);
+          p0.userData.head.rotation.y = (d.head ?? 0) + Math.sin(t * 0.7 + ph * 2) * 0.06;
+          p0.userData.head.rotation.z = Math.sin(t * 1.3 + ph) * 0.03;
+          p0.userData.head.rotation.x = Math.sin(t * 1.1 + ph * 3) * 0.02;
+          // at night he trembles
+          if (S.night && key === "aBoard") p0.rotation.z = Math.sin(t * 40) * 0.012;
+          else p0.rotation.z = 0;
+        }
+
+        // camera: slow push-in, glide between shots of one place, shake, crash zoom, punch-in
+        const camState = (S2, e2) => {
+          const c2 = CAM[S2.cam];
+          const ps = v3(c2.p),
+            lk = v3(c2.l);
+          ps.add(lk.clone().sub(ps).multiplyScalar(0.07 * e2));
+          return { pos: ps, look: lk, f: c2.f };
+        };
+        const e = p * p * (3 - 2 * p);
+        const cur = camState(S, e);
+        const GLIDE = 0.34;
+        if (PS && dt < GLIDE && PS.cam !== S.cam && placeOf(PS) === placeOf(S) && !S.shake && !S.zoomFrom) {
+          const from = camState(PS, 1);
+          const x = dt / GLIDE,
+            kk = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+          cur.pos.lerpVectors(from.pos, cur.pos, kk);
+          cur.look.lerpVectors(from.look, cur.look, kk);
+          cur.f = from.f + (cur.f - from.f) * kk;
+        }
+        let f = cur.f;
+        if (S.shake) {
+          const a = S.shake * 0.025 * Math.max(0, 1 - dt / 0.8);
+          cur.pos.x += Math.sin(t * 73) * a;
+          cur.pos.y += Math.sin(t * 91 + 1) * a;
+        }
+        if (S.zoomFrom) f *= 1 + (S.zoomFrom - 1) * (1 - easeOut(dt / 0.35));
+        if (S.punch) f *= 1 - S.punch[1] * easeOut((dt - S.punch[0]) / 0.14);
+        camera.fov = f;
+        camera.updateProjectionMatrix();
+        camera.position.copy(cur.pos);
+        camera.lookAt(cur.look);
+
+        // the character who speaks moves the mouth (narrator lines: nobody)
+        const seg = SEGS.find((s) => t >= s.start - 0.02 && t <= s.end + 0.05);
+        let talker = null;
+        if (seg && seg.who !== "N" && S.talk && C[S.talk].visible) {
+          talker = S.talk;
+          const d = { ...DEFAULT[talker], ...((S.set || {})[talker] || {}) };
+          const lv = mouthLevel(t);
+          C[talker].userData.setMood(d.mood || "neutral", lv);
+          const talkK = Math.min(1, lv / 3);
+          C[talker].userData.head.rotation.x += -0.006 * lv + Math.sin(t * 8.5) * 0.045 * talkK;
+          C[talker].userData.head.rotation.z += Math.sin(t * 3.1) * 0.05 * talkK;
+        }
+        renderer.render(scene, camera);
+        window.__probe = { t, k, cam: S.cam, ui: S.ui || "", talker, seg: seg ? seg.n : "", C, camera, THREE };
+
+        // place change: short blur dip
+        let dip = 0;
+        const NS = SHOTS[k + 1];
+        if (PS && placeOf(PS) !== placeOf(S) && dt < 0.18) dip = 1 - dt / 0.18;
+        if (NS && placeOf(NS) !== placeOf(S) && t1 - t < 0.1) dip = Math.max(dip, 1 - (t1 - t) / 0.1);
+        const fx = [];
+        if (dip > 0.02) fx.push(`blur(${(dip * 12).toFixed(2)}px) brightness(${(1 + 0.15 * dip).toFixed(3)})`);
+        canvas.style.filter = (S.dark ? DARKF : "") + fx.join(" ") || "none";
+
+        // ---------- overlays ----------
+        const ui = S.ui || "";
+        show("phone", !!ui);
+        if (ui) {
+          for (const [name, el] of Object.entries(SCR)) el.style.display = name === ui ? "block" : "none";
+          const ud = t - uiStart(k);
+          $("phone").style.transform = `scale(${(0.6 + 0.4 * popScale(ud, 0.3)) * 0.84})`;
+          if (ui === "chats") $("clean").style.transform = `rotate(-6deg) scale(${popScale(t - T(36) + 0.04, 0.25)})`;
+          if (ui === "ki") {
+            $("q").style.transform = `scale(${popScale(t - T(39), 0.25)})`;
+            $("a").style.transform = `scale(${popScale(t - T(45) + 0.04, 0.3)})`;
+          }
+          if (ui === "call") $("callst").textContent = t < T(52) ? "Anruf …" : "verbunden";
+          if (ui === "likes") {
+            // scroll back through the years: 2026 -> 2019, landing exactly on "2019"
+            const q = clamp01((t - T(88)) / (T(94) - T(88)));
+            const yr = Math.round(2026 - 7 * q * q);
+            $("yr").textContent = t < T(88) ? "2026" : String(yr);
+            $("likelist").style.transform = `translateY(${-q * 4200}px)`;
+          }
+          if (ui === "found") {
+            const un = !!S.unlike && t >= T(121) - 0.03;
+            const hb = S.unlike ? 0 : clamp01((t - T(112)) / 0.3);
+            $("heart").textContent = un ? "♡" : "♥";
+            $("heart").style.color = un ? "#9a9a9a" : "#e8343c";
+            $("heart").style.transform = `scale(${1 + 0.45 * Math.sin(hb * Math.PI)})`;
+            $("liketxt").innerHTML = un
+              ? 'Gefällt dir nicht mehr<br /><span style="color:#8a7f78">gerade eben</span>'
+              : 'Gefällt Achmed<br /><span style="color:#e8343c">14.03.2019 · 03:00 Uhr</span>';
+            const nv = S.unlike ? t - T(124) + 0.05 : -1;
+            $("note").style.display = nv > 0 ? "flex" : "none";
+            if (nv > 0) $("note").style.transform = `translateY(${-160 * (1 - easeOut(nv / 0.25))}px) rotate(${Math.sin(t * 60) * (nv < 0.6 ? 1.2 : 0)}deg)`;
+            $("phone").style.transform += S.unlike && t > T(124) - 0.05 && t < T(124) + 0.55 ? ` rotate(${Math.sin(t * 70) * 2.2}deg)` : "";
+          }
+        }
+        // speech bubble
+        show("bub", !!S.bub && dt > 0.05);
+        if (S.bub) {
+          const [txt, x, y, tail] = S.bub;
+          $("bub").textContent = txt;
+          $("bub").style.left = x - 0 + "px";
+          $("bub").style.top = y + "px";
+          $("bub").style.setProperty("--tail", tail + "%");
+          $("bub").style.transform = `translateX(-50%) scale(${popScale(dt - 0.05, 0.25)})`;
+        }
+        // day counter
+        const dn = dayAt(t);
+        show("day", dn > 0);
+        if (dn) {
+          $("day").textContent = "TAG " + dn;
+          $("day").style.transform = `rotate(-3deg) scale(${popScale(t - dayT0(t), 0.3)})`;
+        }
+        show("nclock", !!S.night);
+        if (S.night) $("nclock").style.transform = `scale(${popScale(dt - 0.1, 0.25)})`;
+        show("team", !!S.team);
+        if (S.team) $("team").style.transform = `scale(${popScale(dt, 0.3)})`;
+        // big words
+        show("big", !!S.big && dt >= 0);
+        if (S.big) {
+          $("big").textContent = S.big;
+          $("big").style.top = (S.bigTop || 300) + "px";
+          $("big").style.fontSize = (S.bigSize || 150) + "px";
+          $("big").style.color = S.bigColor || "";
+          $("big").style.transform = S.bigSlam
+            ? `rotate(${-4 + Math.sin(t * 61) * 1.5}deg) scale(${1 + 1.6 * (1 - easeOut(dt / 0.1))})`
+            : `rotate(-4deg) scale(${popScale(dt, 0.25)})`;
+        }
+        // white flash
+        const fd = S.flashAt != null ? dt - S.flashAt : -1;
+        $("flash").style.opacity = fd >= 0 && fd < 0.18 ? (0.75 * (1 - fd / 0.18)).toFixed(3) : "0";
+        // captions
+        let g = null;
+        for (const c of CAPS) if (t >= c.t0 && t < c.t1) g = c;
+        const cap = $("cap");
+        if (g && !S.noCap) {
+          cap.innerHTML = g.w.map((w, i) => (i === g.hi ? `<b>${w}</b>` : w)).join(" ");
+          cap.style.transform = `scale(${0.82 + 0.18 * popScale(t - g.t0, 0.14)})`;
+        } else cap.innerHTML = "";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+      window.addEventListener("hf-seek", (e) => {
+        if (typeof e.detail?.time === "number") renderAt(Math.max(0, Math.min(TOTAL - 0.001, e.detail.time)));
+      });
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ep03"] = tl;
+    </script>
+  </body>
+</html>

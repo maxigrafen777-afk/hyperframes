@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cindy &amp; Achmed – Jürgen von nebenan</title>
+    <script src="assets/gsap-3.14.2.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        font-family: "Poppins", sans-serif;
+      }
+      #stage,
+      #ui {
+        position: absolute;
+        inset: 0;
+      }
+      .layer {
+        position: absolute;
+        visibility: hidden;
+      }
+      /* captions: 1-3 words, mid-screen, keyword in yellow (kept out of TikTok's UI zones) */
+      #cap {
+        position: absolute;
+        left: 60px;
+        right: 170px;
+        top: 1300px;
+        text-align: center;
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 1.08;
+        color: #fff;
+        letter-spacing: -1px;
+        transform-origin: 50% 50%;
+        text-shadow:
+          0 0 5px #000,
+          0 6px 0 #161616,
+          5px 5px 0 #161616,
+          -5px 5px 0 #161616,
+          5px -4px 0 #161616,
+          -5px -4px 0 #161616;
+      }
+      #cap b {
+        color: #ffd23f;
+      }
+      #big {
+        left: 40px;
+        right: 160px;
+        top: 300px;
+        white-space: pre;
+        text-align: center;
+        font-size: 150px;
+        font-weight: 900;
+        line-height: 1;
+        color: #ffd23f;
+        transform-origin: 50% 50%;
+        text-shadow:
+          0 9px 0 #2a1a10,
+          7px 7px 0 #2a1a10,
+          -7px 7px 0 #2a1a10,
+          7px -5px 0 #2a1a10,
+          -7px -5px 0 #2a1a10;
+      }
+      /* note counter */
+      #day {
+        left: 56px;
+        top: 262px;
+        padding: 14px 34px 16px;
+        border-radius: 26px;
+        background: #ffd23f;
+        color: #222;
+        font-size: 62px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        box-shadow:
+          0 8px 0 #a8831c,
+          0 14px 30px rgba(0, 0, 0, 0.35);
+        transform-origin: 0 50%;
+      }
+      /* speed sign */
+      #speed {
+        left: 640px;
+        top: 290px;
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: #fff;
+        border: 26px solid #e8343c;
+        box-sizing: border-box;
+        color: #111;
+        font-size: 108px;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      /* phone insert */
+      #phone {
+        left: 230px;
+        top: 250px;
+        width: 620px;
+        height: 1010px;
+        border-radius: 86px;
+        background: #17171c;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.45),
+          inset 0 0 0 6px #33333c;
+        transform-origin: 50% 100%;
+      }
+      #screen {
+        position: absolute;
+        inset: 22px;
+        border-radius: 66px;
+        overflow: hidden;
+        background: #111;
+      }
+      .notch {
+        position: absolute;
+        left: 50%;
+        top: 18px;
+        width: 150px;
+        height: 36px;
+        margin-left: -75px;
+        background: #111;
+        border-radius: 20px;
+        z-index: 5;
+      }
+      .scr {
+        position: absolute;
+        inset: 0;
+        display: none;
+        overflow: hidden;
+      }
+      .scr img.bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .rec {
+        position: absolute;
+        left: 40px;
+        top: 80px;
+        padding: 10px 24px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 40px;
+        font-weight: 800;
+      }
+      .rec i {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #ff2b2b;
+        margin-right: 12px;
+        vertical-align: -2px;
+        font-style: normal;
+      }
+      .frame {
+        position: absolute;
+        inset: 160px 50px 160px;
+        border: 6px solid rgba(255, 255, 255, 0.85);
+        border-radius: 24px;
+      }
+      .vid .side {
+        position: absolute;
+        right: 26px;
+        bottom: 260px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+        color: #fff;
+        font-size: 36px;
+        font-weight: 800;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      }
+      .vid .side b {
+        font-size: 74px;
+        line-height: 1;
+      }
+      .vid .title {
+        position: absolute;
+        left: 34px;
+        right: 130px;
+        bottom: 120px;
+        color: #fff;
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1.2;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      }
+      .vid .title small {
+        display: block;
+        font-size: 34px;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .vid .views {
+        position: absolute;
+        left: 30px;
+        top: 80px;
+        padding: 12px 26px;
+        border-radius: 24px;
+        background: #e8343c;
+        color: #fff;
+        font-size: 50px;
+        font-weight: 900;
+        transform-origin: 0 50%;
+      }
+      /* sunday 7:00 clock */
+      #nclock {
+        left: 56px;
+        top: 400px;
+        padding: 18px 34px;
+        border-radius: 24px;
+        background: #111;
+        color: #ff3b3b;
+        font-size: 88px;
+        font-weight: 900;
+        letter-spacing: 4px;
+        font-family: "DejaVu Sans Mono", monospace;
+        box-shadow: 0 0 40px rgba(255, 40, 40, 0.35);
+        text-align: center;
+        line-height: 1;
+      }
+      #nclock small {
+        display: block;
+        font-size: 44px;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      /* closing card */
+      #team {
+        left: 60px;
+        top: 270px;
+        width: 800px;
+        text-align: center;
+        color: #fff;
+        transform-origin: 50% 0;
+      }
+      #team .pp {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+      }
+      #team figure {
+        margin: 0;
+        padding: 14px 14px 18px;
+        border-radius: 34px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        font-size: 44px;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+      #team .two {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      #team img {
+        height: 300px;
+        object-fit: cover;
+        border-radius: 22px;
+        display: block;
+      }
+      #team .two img {
+        width: 160px;
+      }
+      #team .one img {
+        width: 260px;
+        margin-bottom: 12px;
+      }
+      #team .or {
+        font-size: 56px;
+        font-weight: 900;
+        color: #ffd23f;
+        text-shadow:
+          0 5px 0 #161616,
+          3px 3px 0 #161616,
+          -3px 3px 0 #161616;
+      }
+      #team .cm {
+        margin-top: 26px;
+        display: inline-block;
+        padding: 16px 34px 20px;
+        border-radius: 24px;
+        background: #ffd23f;
+        color: #222;
+        font-size: 48px;
+        font-weight: 900;
+        box-shadow: 0 8px 0 #a8831c;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        background: #fff6c8;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="ep04"
+      data-start="0"
+      data-duration="63.75"
+      data-width="1080"
+      data-height="1920"
+    >
+      <section
+        id="stage"
+        class="clip"
+        data-start="0"
+        data-duration="63.75"
+        data-track-index="0"
+      ></section>
+      <section id="ui" class="clip" data-start="0" data-duration="63.75" data-track-index="1">
+        <div id="phone" class="layer">
+          <div class="notch"></div>
+          <div id="screen">
+            <div class="scr" data-scr="rec">
+              <img class="bg" data-pic="kombi" alt="" />
+              <div class="frame"></div>
+              <div class="rec"><i></i>REC 00:07</div>
+            </div>
+            <div class="scr vid" data-scr="vid">
+              <img class="bg" data-pic="kombi" alt="" />
+              <div class="views" id="views" data-layout-allow-overlap>👁 0</div>
+              <div class="side" data-layout-allow-overlap>
+                <div><b>♥</b>418K</div>
+                <div><b>💬</b>12K</div>
+              </div>
+              <div class="title">
+                @cindy_und_achmed<small>Opa im Kombi 😂🐢 #30er #drängeln</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="team" class="layer">
+          <div class="pp">
+            <figure style="background: #f27aa6">
+              <div class="two">
+                <img data-pic="cindy" alt="" /><img data-pic="achmed" alt="" />
+              </div>
+              Team Cindy<br />&amp; Achmed
+            </figure>
+            <div class="or">oder</div>
+            <figure class="one" style="background: #c9b48a; color: #222">
+              <img data-pic="juergen" alt="" />Team<br />Jürgen
+            </figure>
+          </div>
+          <div class="cm">Schreib's in die Kommentare!</div>
+        </div>
+        <div id="speed" class="layer">30</div>
+        <div id="nclock" class="layer"><small>SONNTAG</small>07:00</div>
+        <div id="day" class="layer">ZETTEL 1</div>
+        <div id="big" class="layer"></div>
+        <div id="cap"></div>
+        <div id="flash"></div>
+      </section>
+      <audio
+        id="mix"
+        src="audio/mix.wav"
+        class="clip"
+        data-start="0"
+        data-duration="63.75"
+        data-track-index="2"
+      ></audio>
+    </div>
+
+    <script type="module">
+      import {
+        THREE,
+        makePerson,
+        makeLivingRoom,
+        makeBackdrop,
+        makeRenderer,
+        addLights,
+        rbox,
+        put,
+      } from "./assets/world.js";
+
+      const DATA = /*DATA*/{"total": 63.75, "segs": [{"n": "n1", "who": "N", "start": 0.0, "end": 6.361}, {"n": "a1", "who": "ACHMED", "start": 6.561, "end": 8.37}, {"n": "j1", "who": "JUERGEN", "start": 8.52, "end": 10.366}, {"n": "n2", "who": "N", "start": 10.666, "end": 18.725}, {"n": "c1", "who": "CINDY", "start": 18.975, "end": 21.629}, {"n": "n3", "who": "N", "start": 21.929, "end": 53.829}, {"n": "a2", "who": "ACHMED", "start": 54.079, "end": 57.011}, {"n": "j2", "who": "JUERGEN", "start": 57.161, "end": 58.458}, {"n": "n4", "who": "N", "start": 58.908, "end": 61.953}], "words": [{"w": "Cindy", "t0": 0.01, "t1": 0.4}, {"w": "und", "t0": 0.4, "t1": 0.64}, {"w": "Achmed", "t0": 0.64, "t1": 1.03}, {"w": "fahren", "t0": 1.11, "t1": 1.51}, {"w": "Cabrio.", "t0": 1.51, "t1": 2.05}, {"w": "Vor", "t0": 2.44, "t1": 2.71}, {"w": "ihnen:", "t0": 2.71, "t1": 3.06}, {"w": "ein", "t0": 3.35, "t1": 3.66}, {"w": "Kombi.", "t0": 3.66, "t1": 4.47}, {"w": "In", "t0": 4.47, "t1": 4.66}, {"w": "Beige.", "t0": 4.66, "t1": 5.33}, {"w": "Genau", "t0": 5.35, "t1": 5.82}, {"w": "dreißig.", "t0": 5.82, "t1": 6.46}, {"w": "Digga!", "t0": 6.47, "t1": 7.18}, {"w": "Gib", "t0": 7.18, "t1": 7.42}, {"w": "Gas,", "t0": 7.57, "t1": 7.84}, {"w": "Opa!", "t0": 7.93, "t1": 8.44}, {"w": "Dreißig", "t0": 8.47, "t1": 9.18}, {"w": "ist", "t0": 9.27, "t1": 9.65}, {"w": "dreißig!", "t0": 9.65, "t1": 10.46}, {"w": "Cindy", "t0": 10.47, "t1": 10.92}, {"w": "filmt", "t0": 10.92, "t1": 11.38}, {"w": "alles", "t0": 11.38, "t1": 11.84}, {"w": "für", "t0": 11.84, "t1": 12.1}, {"w": "TikTok.", "t0": 12.1, "t1": 12.96}, {"w": "Der", "t0": 12.98, "t1": 13.24}, {"w": "Fahrer", "t0": 13.24, "t1": 13.79}, {"w": "wird", "t0": 13.81, "t1": 14.16}, {"w": "rot.", "t0": 14.16, "t1": 14.45}, {"w": "Dann", "t0": 14.84, "t1": 15.08}, {"w": "qualmt", "t0": 15.08, "t1": 15.74}, {"w": "er.", "t0": 15.81, "t1": 16.3}, {"w": "Zu", "t0": 16.3, "t1": 16.46}, {"w": "Hause", "t0": 16.46, "t1": 16.8}, {"w": "parkt", "t0": 17.02, "t1": 17.26}, {"w": "der", "t0": 17.26, "t1": 17.42}, {"w": "Kombi", "t0": 17.42, "t1": 17.72}, {"w": "direkt", "t0": 17.72, "t1": 18.22}, {"w": "daneben.", "t0": 18.22, "t1": 18.82}, {"w": "Achmed,", "t0": 18.82, "t1": 19.84}, {"w": "das", "t0": 19.93, "t1": 20.38}, {"w": "ist", "t0": 20.38, "t1": 20.8}, {"w": "der", "t0": 20.85, "t1": 21.32}, {"w": "Opa.", "t0": 21.33, "t1": 21.82}, {"w": "Das", "t0": 21.83, "t1": 22.11}, {"w": "ist", "t0": 22.11, "t1": 22.39}, {"w": "Jürgen.", "t0": 22.41, "t1": 23.15}, {"w": "Der", "t0": 23.15, "t1": 23.44}, {"w": "neue", "t0": 23.44, "t1": 23.8}, {"w": "Nachbar.", "t0": 23.8, "t1": 24.82}, {"w": "Jürgen", "t0": 24.82, "t1": 25.31}, {"w": "sieht", "t0": 25.34, "t1": 25.66}, {"w": "das", "t0": 25.66, "t1": 25.79}, {"w": "Video.", "t0": 26.2, "t1": 26.66}, {"w": "„Opa", "t0": 26.67, "t1": 27}, {"w": "im", "t0": 27, "t1": 27.23}, {"w": "Kombi.“", "t0": 27.23, "t1": 28.03}, {"w": "Zwei", "t0": 28.03, "t1": 28.35}, {"w": "Millionen", "t0": 28.37, "t1": 29.4}, {"w": "Aufrufe.", "t0": 29.4, "t1": 30.51}, {"w": "Zettel", "t0": 30.59, "t1": 31.5}, {"w": "eins.", "t0": 31.5, "t1": 32.22}, {"w": "Achmed", "t0": 32.22, "t1": 32.56}, {"w": "grillt", "t0": 32.62, "t1": 33.1}, {"w": "auf", "t0": 33.1, "t1": 33.34}, {"w": "dem", "t0": 33.34, "t1": 33.58}, {"w": "Balkon.", "t0": 33.58, "t1": 34.3}, {"w": "Jürgen", "t0": 34.3, "t1": 34.55}, {"w": "ruft", "t0": 34.6, "t1": 35.01}, {"w": "das", "t0": 35.01, "t1": 35.23}, {"w": "Ordnungsamt.", "t0": 35.23, "t1": 36.26}, {"w": "Das", "t0": 36.33, "t1": 36.6}, {"w": "Ordnungsamt", "t0": 36.6, "t1": 37.6}, {"w": "isst", "t0": 37.76, "t1": 38}, {"w": "mit.", "t0": 38, "t1": 38.64}, {"w": "Zettel", "t0": 38.65, "t1": 39.23}, {"w": "zwei.", "t0": 39.23, "t1": 39.84}, {"w": "Achmed", "t0": 39.84, "t1": 40.33}, {"w": "rächt", "t0": 40.34, "t1": 40.63}, {"w": "sich.", "t0": 41.06, "t1": 41.57}, {"w": "Er", "t0": 41.57, "t1": 41.7}, {"w": "bohrt.", "t0": 41.97, "t1": 42.49}, {"w": "Sonntags.", "t0": 42.94, "t1": 43.37}, {"w": "Um", "t0": 43.4, "t1": 43.59}, {"w": "sieben.", "t0": 43.59, "t1": 44.46}, {"w": "Jürgens", "t0": 44.46, "t1": 44.99}, {"w": "Kopf", "t0": 45.2, "t1": 45.36}, {"w": "pfeift", "t0": 45.36, "t1": 45.85}, {"w": "wie", "t0": 45.85, "t1": 46.1}, {"w": "ein", "t0": 46.1, "t1": 46.34}, {"w": "Wasserkocher.", "t0": 46.34, "t1": 47.63}, {"w": "Zettel", "t0": 47.69, "t1": 48.19}, {"w": "drei.", "t0": 48.23, "t1": 48.7}, {"w": "Jürgen", "t0": 48.79, "t1": 49.24}, {"w": "rächt", "t0": 49.24, "t1": 49.66}, {"w": "sich.", "t0": 49.66, "t1": 50.29}, {"w": "Mit", "t0": 50.29, "t1": 50.55}, {"w": "einem", "t0": 50.55, "t1": 50.74}, {"w": "Kran.", "t0": 51.02, "t1": 51.53}, {"w": "Das", "t0": 51.53, "t1": 52.06}, {"w": "Cabrio", "t0": 52.06, "t1": 52.38}, {"w": "steht", "t0": 52.39, "t1": 52.67}, {"w": "jetzt", "t0": 52.72, "t1": 53.17}, {"w": "auf", "t0": 53.17, "t1": 53.36}, {"w": "dem", "t0": 53.43, "t1": 53.63}, {"w": "Dach.", "t0": 53.63, "t1": 54.02}, {"w": "Jürgen!", "t0": 54.03, "t1": 55.5}, {"w": "Mein", "t0": 55.5, "t1": 56}, {"w": "Baby!", "t0": 56.49, "t1": 57.02}, {"w": "Parkverbot.", "t0": 57.03, "t1": 59.02}, {"w": "Team", "t0": 59.03, "t1": 59.4}, {"w": "Cindy", "t0": 59.4, "t1": 59.88}, {"w": "und", "t0": 59.88, "t1": 60.17}, {"w": "Achmed", "t0": 60.17, "t1": 60.65}, {"w": "oder", "t0": 60.65, "t1": 61}, {"w": "Team", "t0": 61, "t1": 61.07}, {"w": "Jürgen?", "t0": 61.44, "t1": 62.02}], "caps": [{"t0": 0.01, "t1": 1.11, "w": ["Cindy", "und", "Achmed"], "hi": 2}, {"t0": 1.11, "t1": 2.3, "w": ["fahren", "Cabrio"], "hi": 1}, {"t0": 2.44, "t1": 3.31, "w": ["Vor", "ihnen"], "hi": 1}, {"t0": 3.35, "t1": 4.47, "w": ["ein", "Kombi"], "hi": 1}, {"t0": 4.47, "t1": 5.35, "w": ["In", "Beige"], "hi": 1}, {"t0": 5.35, "t1": 6.47, "w": ["Genau", "dreißig"], "hi": 1}, {"t0": 6.47, "t1": 7.18, "w": ["Digga!"], "hi": 0}, {"t0": 7.18, "t1": 7.93, "w": ["Gib", "Gas"], "hi": 1}, {"t0": 7.93, "t1": 8.47, "w": ["Opa!"], "hi": 0}, {"t0": 8.47, "t1": 10.47, "w": ["Dreißig", "ist", "dreißig!"], "hi": 0}, {"t0": 10.47, "t1": 11.84, "w": ["Cindy", "filmt", "alles"], "hi": 0}, {"t0": 11.84, "t1": 12.98, "w": ["für", "TikTok"], "hi": 1}, {"t0": 12.98, "t1": 14.16, "w": ["Der", "Fahrer", "wird"], "hi": 1}, {"t0": 14.16, "t1": 14.7, "w": ["rot"], "hi": 0}, {"t0": 14.84, "t1": 16.3, "w": ["Dann", "qualmt", "er"], "hi": 1}, {"t0": 16.3, "t1": 17.26, "w": ["Zu", "Hause", "parkt"], "hi": 1}, {"t0": 17.26, "t1": 18.22, "w": ["der", "Kombi", "direkt"], "hi": 1}, {"t0": 18.22, "t1": 18.82, "w": ["daneben"], "hi": 0}, {"t0": 18.82, "t1": 19.93, "w": ["Achmed"], "hi": 0}, {"t0": 19.93, "t1": 21.33, "w": ["das", "ist", "der"], "hi": -1}, {"t0": 21.33, "t1": 21.83, "w": ["Opa"], "hi": 0}, {"t0": 21.83, "t1": 23.15, "w": ["Das", "ist", "Jürgen"], "hi": 2}, {"t0": 23.15, "t1": 24.82, "w": ["Der", "neue", "Nachbar"], "hi": 2}, {"t0": 24.82, "t1": 26.04, "w": ["Jürgen", "sieht", "das"], "hi": 0}, {"t0": 26.2, "t1": 26.67, "w": ["Video"], "hi": 0}, {"t0": 26.67, "t1": 28.03, "w": ["„Opa", "im", "Kombi“"], "hi": 2}, {"t0": 28.03, "t1": 29.4, "w": ["Zwei", "Millionen"], "hi": 1}, {"t0": 29.4, "t1": 30.76, "w": ["Aufrufe"], "hi": 0}, {"t0": 32.22, "t1": 33.34, "w": ["Achmed", "grillt", "auf"], "hi": 1}, {"t0": 33.34, "t1": 34.3, "w": ["dem", "Balkon"], "hi": 1}, {"t0": 34.3, "t1": 35.23, "w": ["Jürgen", "ruft", "das"], "hi": 0}, {"t0": 35.23, "t1": 36.33, "w": ["Ordnungsamt"], "hi": 0}, {"t0": 36.33, "t1": 37.76, "w": ["Das", "Ordnungsamt"], "hi": 1}, {"t0": 37.76, "t1": 38.89, "w": ["isst", "mit"], "hi": 0}, {"t0": 39.84, "t1": 41.57, "w": ["Achmed", "rächt", "sich"], "hi": 1}, {"t0": 41.57, "t1": 42.74, "w": ["Er", "bohrt"], "hi": 1}, {"t0": 42.94, "t1": 43.4, "w": ["Sonntags"], "hi": 0}, {"t0": 43.4, "t1": 44.46, "w": ["Um", "sieben"], "hi": 1}, {"t0": 44.46, "t1": 45.85, "w": ["Jürgens", "Kopf", "pfeift"], "hi": 0}, {"t0": 45.85, "t1": 47.88, "w": ["wie", "ein", "Wasserkocher"], "hi": 2}, {"t0": 48.79, "t1": 50.29, "w": ["Jürgen", "rächt", "sich"], "hi": 0}, {"t0": 50.29, "t1": 51.53, "w": ["Mit", "einem", "Kran"], "hi": 2}, {"t0": 51.53, "t1": 52.72, "w": ["Das", "Cabrio", "steht"], "hi": 1}, {"t0": 52.72, "t1": 53.63, "w": ["jetzt", "auf", "dem"], "hi": 0}, {"t0": 53.63, "t1": 54.03, "w": ["Dach"], "hi": 0}, {"t0": 54.03, "t1": 55.5, "w": ["Jürgen!"], "hi": 0}, {"t0": 55.5, "t1": 57.03, "w": ["Mein", "Baby!"], "hi": 1}, {"t0": 57.03, "t1": 59.03, "w": ["Parkverbot"], "hi": 0}, {"t0": 59.03, "t1": 60.17, "w": ["Team", "Cindy", "und"], "hi": 0}, {"t0": 60.17, "t1": 61.32, "w": ["Achmed", "oder", "Team"], "hi": 2}, {"t0": 61.44, "t1": 63.55, "w": ["Jürgen?"], "hi": 0}], "mouth": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044432444333221100024431124444432111332114443433322211000000222334432212221110023321110000002223344432111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011222211113444444310000000000000000000000000122211121111443110144444211134444444210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012344444433332113344443333332222211111111000000444432110024443332333211333322222122211121000111234444321111322102211111100011111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}/*END*/;
+      const TOTAL = DATA.total;
+      const W = DATA.words;
+      const CAPS = DATA.caps;
+      const SEGS = DATA.segs;
+      const MOUTH = DATA.mouth || "";
+      const T = (i) => W[i].t0;
+
+      const renderer = makeRenderer(document.getElementById("stage"), 1080, 1920);
+      const canvas = renderer.domElement;
+      const scene = new THREE.Scene();
+      const INDOOR = new THREE.Color("#f4e4c4");
+      const SKY = new THREE.Color("#8fd0f5");
+      scene.background = INDOOR;
+      addLights(scene);
+      // the sun also lights the outdoor sets far from the living room
+      const sun = new THREE.DirectionalLight("#fff3dc", 2.2);
+      sun.position.set(-6, 14, 10);
+      scene.add(sun);
+      makeLivingRoom(scene);
+      for (const [x, c] of [
+        [20, "#f7c9a0"],
+        [24, "#c7b8f0"],
+        [28, "#9fd3a0"],
+        [150, "#d9ccb0"],
+      ])
+        makeBackdrop(scene, x, c);
+      const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, ...o });
+      const glass = new THREE.MeshStandardMaterial({ color: "#a9d4ea", roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.28 });
+      function canvasPlane(w, h, draw, pw, ph) {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        draw(c.getContext("2d"), w, h);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: true }));
+        m.castShadow = false;
+        m.receiveShadow = true;
+        return m;
+      }
+
+      // ---------- cars (Mercedes-like silver cabrio without a logo, beige estate car) ----------
+      const wheels = [];
+      function wheel(g, x, z, rim = "silver") {
+        const w = new THREE.Group();
+        w.position.set(x, 0.36, z);
+        const side = x > 0 ? 1 : -1;
+        put(w, new THREE.CylinderGeometry(0.36, 0.36, 0.26, 28), M("#1c1c1e", { roughness: 0.85 }), [0, 0, 0], [0, 0, Math.PI / 2]);
+        put(w, new THREE.TorusGeometry(0.3, 0.05, 8, 28), M("#2a2a2c", { roughness: 0.9 }), [side * 0.13, 0, 0], [0, Math.PI / 2, 0]);
+        if (rim === "gold") {
+          const gm = M("#e6c068", { metalness: 0.9, roughness: 0.2 });
+          put(w, new THREE.CylinderGeometry(0.25, 0.25, 0.27, 24), M("#2a2a2c"), [0, 0, 0], [0, 0, Math.PI / 2]);
+          for (let i = 0; i < 5; i++) put(w, rbox(0.04, 0.44, 0.07, 0.015), gm, [side * 0.135, 0, 0], [(i / 5) * Math.PI, 0, 0]);
+          put(w, new THREE.TorusGeometry(0.235, 0.025, 8, 28), gm, [side * 0.135, 0, 0], [0, Math.PI / 2, 0]);
+          put(w, new THREE.CylinderGeometry(0.07, 0.07, 0.29, 12), gm, [0, 0, 0], [0, 0, Math.PI / 2]);
+        } else {
+          // old-fashioned full hubcap
+          put(w, new THREE.CylinderGeometry(0.25, 0.25, 0.28, 24), M("#c9ced6", { metalness: 0.6, roughness: 0.35 }), [0, 0, 0], [0, 0, Math.PI / 2]);
+          for (let i = 0; i < 8; i++) put(w, rbox(0.01, 0.2, 0.02, 0.005), M("#8a8f96"), [side * 0.142, Math.cos((i / 8) * 6.283) * 0.13, Math.sin((i / 8) * 6.283) * 0.13], [(i / 8) * 6.283, 0, 0]);
+        }
+        put(w, rbox(0.3, 0.05, 0.05, 0.02), M("#8a8f96", { metalness: 0.6 }), [side * 0.15, 0, 0]);
+        g.add(w);
+        wheels.push(w);
+      }
+      function lights(g, zf, zb) {
+        const head = [],
+          tail = [];
+        for (const s of [-1, 1]) {
+          head.push(put(g, rbox(0.36, 0.14, 0.06, 0.04), new THREE.MeshStandardMaterial({ color: "#fffbe8", emissive: "#fff3b0", emissiveIntensity: 0.6 }), [s * 0.6, 0.72, zf]));
+          tail.push(put(g, rbox(0.34, 0.14, 0.06, 0.04), new THREE.MeshStandardMaterial({ color: "#c81e1e", emissive: "#ff2020", emissiveIntensity: 0.4 }), [s * 0.6, 0.74, zb]));
+        }
+        return { head, tail };
+      }
+      const dackels = [];
+      const fabricM = (c) => M(c, { roughness: 0.95 });
+      function plateMesh(text) {
+        return canvasPlane(320, 76, (c, w, h) => {
+          c.fillStyle = "#f7f7f2";
+          c.fillRect(0, 0, w, h);
+          c.fillStyle = "#2a4fb0";
+          c.fillRect(0, 0, 34, h);
+          c.strokeStyle = "#222";
+          c.lineWidth = 5;
+          c.strokeRect(2, 2, w - 4, h - 4);
+          c.fillStyle = "#111";
+          c.font = "700 50px DejaVu Sans Mono, monospace";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText(text, w / 2 + 16, h / 2 + 3);
+        }, 0.52, 0.12);
+      }
+      function carDetails(g, o) {
+        const hw = o.w / 2 + 0.005,
+          hl = o.len / 2;
+        const dark = M("#1a1a1c", { roughness: 0.6 });
+        for (const sx of [-1, 1]) {
+          put(g, rbox(0.02, 0.04, o.len - 0.7, 0.01), o.chrome, [sx * hw, 0.66, 0]); // side trim
+          put(g, rbox(0.03, 0.08, o.len - 1.9, 0.02), dark, [sx * hw, 0.4, 0]); // skirt
+          for (const dz of [0.6, -0.9]) put(g, rbox(0.012, 0.44, 0.012, 0.004), dark, [sx * hw, 0.62, dz]); // door seams
+          put(g, rbox(0.03, 0.04, 0.16, 0.015), o.chrome, [sx * (hw + 0.005), 0.78, -0.55]); // handle
+          if (o.trim) put(g, rbox(0.03, 0.09, o.len - 0.4, 0.02), dark, [sx * hw, 0.55, 0]);
+          // mirror
+          const mg = new THREE.Group();
+          put(mg, rbox(0.06, 0.04, 0.08, 0.01), o.silver, [-sx * 0.06, 0, 0]);
+          put(mg, rbox(0.18, 0.12, 0.08, 0.04), o.silver, [sx * 0.05, 0.02, 0]);
+          put(mg, rbox(0.15, 0.09, 0.01, 0.01), M("#9fc4de", { metalness: 0.9, roughness: 0.05 }), [sx * 0.05, 0.02, -0.045]);
+          mg.position.set(sx * (hw + 0.08), o.mirrorY, o.mirrorZ);
+          g.add(mg);
+          // amber indicators
+          put(g, rbox(0.14, 0.06, 0.04, 0.02), new THREE.MeshStandardMaterial({ color: "#ff9a1f", emissive: "#ff8a00", emissiveIntensity: 0.3 }), [sx * 0.78, 0.5, hl + 0.005]);
+        }
+        const fp = plateMesh(o.plate);
+        fp.position.set(0, 0.42, hl + 0.03);
+        g.add(fp);
+        const rp = plateMesh(o.plate);
+        rp.position.set(0, 0.42, -hl - 0.03);
+        rp.rotation.y = Math.PI;
+        g.add(rp);
+      }
+      function cabrio() {
+        // front points to +z
+        const g = new THREE.Group();
+        const silver = M("#c9ced6", { metalness: 0.75, roughness: 0.28 });
+        const chrome = M("#eef1f4", { metalness: 0.95, roughness: 0.12 });
+        put(g, rbox(1.84, 0.5, 4.3, 0.18), silver, [0, 0.6, 0]);
+        for (const s of [-1, 1]) put(g, rbox(0.14, 0.34, 2.2, 0.06), silver, [s * 0.85, 1.0, -0.15]);
+        put(g, rbox(1.84, 0.2, 1.35, 0.12), silver, [0, 0.93, 1.45]); // hood
+        put(g, rbox(1.84, 0.2, 1.0, 0.12), silver, [0, 0.93, -1.65]); // rear deck
+        put(g, rbox(1.2, 0.3, 0.06, 0.03), chrome, [0, 0.62, 2.16]); // grille
+        for (let i = 0; i < 4; i++) put(g, rbox(1.1, 0.025, 0.02, 0.01), M("#2a2a2e"), [0, 0.52 + i * 0.07, 2.19]);
+        put(g, rbox(1.86, 0.1, 0.1, 0.04), chrome, [0, 0.38, 2.17]);
+        put(g, rbox(1.86, 0.1, 0.1, 0.04), chrome, [0, 0.38, -2.17]);
+        const ws = put(g, rbox(1.7, 0.5, 0.04, 0.03), glass, [0, 1.28, 0.75], [-0.5, 0, 0]);
+        ws.castShadow = false;
+        put(g, rbox(1.74, 0.05, 0.06, 0.02), chrome, [0, 1.5, 0.64], [-0.5, 0, 0]);
+        const seatM = M("#7a2a2a", { roughness: 0.7 });
+        for (const s of [-1, 1]) {
+          put(g, rbox(0.62, 0.16, 0.62, 0.06), seatM, [s * 0.42, 0.78, -0.2]);
+          put(g, rbox(0.6, 0.62, 0.14, 0.06), seatM, [s * 0.42, 1.08, -0.56]);
+        }
+        put(g, new THREE.TorusGeometry(0.17, 0.03, 8, 24), M("#222"), [-0.42, 1.15, 0.42], [-0.9, 0, 0]); // steering wheel
+        for (const [x, z] of [[-0.86, 1.35], [0.86, 1.35], [-0.86, -1.35], [0.86, -1.35]]) wheel(g, x, z, "gold");
+        g.userData.lights = lights(g, 2.16, -2.16);
+        carDetails(g, { w: 1.84, len: 4.3, silver, chrome, plate: "C·AC 777", mirrorY: 1.02, mirrorZ: 0.55 });
+        // dashboard, headrests, roll bars, exhausts, pink underglow
+        put(g, rbox(1.6, 0.2, 0.32, 0.06), M("#1e1e22"), [0, 1.0, 0.5]);
+        put(g, rbox(0.3, 0.16, 0.03, 0.02), new THREE.MeshBasicMaterial({ color: "#6fd3ff" }), [0.05, 1.12, 0.34], [-0.4, 0, 0]);
+        for (const sx of [-1, 1]) {
+          put(g, rbox(0.34, 0.22, 0.12, 0.06), seatM, [sx * 0.42, 1.5, -0.6]);
+          put(g, new THREE.TorusGeometry(0.2, 0.03, 8, 20, Math.PI), chrome, [sx * 0.42, 1.18, -0.85]);
+          put(g, new THREE.CylinderGeometry(0.055, 0.055, 0.2, 14), chrome, [sx * 0.55, 0.35, -2.2], [Math.PI / 2, 0, 0]);
+        }
+        const glow = put(g, new THREE.PlaneGeometry(1.7, 4.0), new THREE.MeshBasicMaterial({ color: "#ff4fd8", transparent: true, opacity: 0.55 }), [0, 0.03, 0], [-Math.PI / 2, 0, 0]);
+        glow.castShadow = false;
+        return g;
+      }
+      function kombi() {
+        const g = new THREE.Group();
+        const beige = M("#d8c7a0", { roughness: 0.45, metalness: 0.2 });
+        put(g, rbox(1.8, 0.55, 4.6, 0.16), beige, [0, 0.62, 0]);
+        put(g, rbox(1.8, 0.18, 1.2, 0.1), beige, [0, 0.95, 1.7]);
+        const cab = put(g, rbox(1.68, 0.62, 3.2, 0.12), glass, [0, 1.2, -0.55]);
+        cab.castShadow = false;
+        put(g, rbox(1.72, 0.08, 3.25, 0.04), beige, [0, 1.53, -0.55]);
+        for (const [x, z] of [[-0.82, 1.02], [0.82, 1.02], [-0.82, -2.12], [0.82, -2.12], [-0.82, -0.5], [0.82, -0.5]])
+          put(g, rbox(0.07, 0.62, 0.08, 0.02), beige, [x, 1.2, z]);
+        put(g, rbox(1.5, 0.08, 0.5, 0.02), M("#555"), [0, 1.6, -1.2]); // roof rack
+        put(g, rbox(1.2, 0.28, 0.06, 0.03), M("#555"), [0, 0.62, 2.31]);
+        put(g, rbox(0.5, 0.12, 0.03, 0.01), M("#ffffff"), [0, 0.42, -2.31]); // number plate
+        for (const [x, z] of [[-0.86, 1.45], [0.86, 1.45], [-0.86, -1.45], [0.86, -1.45]]) wheel(g, x, z, "cap");
+        const seatM = M("#6b5a45", { roughness: 0.7 });
+        put(g, rbox(0.6, 0.6, 0.14, 0.06), seatM, [-0.42, 1.1, -0.55]);
+        put(g, rbox(0.3, 0.2, 0.12, 0.06), seatM, [-0.42, 1.5, -0.6]);
+        g.userData.lights = lights(g, 2.31, -2.31);
+        carDetails(g, { w: 1.8, len: 4.6, silver: beige, chrome: M("#b9bdc2", { metalness: 0.6, roughness: 0.3 }), plate: "J·ÜR 30", mirrorY: 1.08, mirrorZ: 0.95, trim: true });
+        put(g, rbox(1.62, 0.04, 1.2, 0.02), M("#4a3a2a"), [0, 0.92, -1.6]); // hat shelf
+        // roof rails instead of the rack
+        for (const sx of [-1, 1]) put(g, rbox(0.06, 0.06, 2.8, 0.02), M("#3a3a3a"), [sx * 0.7, 1.62, -0.55]);
+        // nodding dachshund and a crocheted toilet-roll hat on the hat shelf
+        const dog = new THREE.Group();
+        const brown = M("#8a4f24", { roughness: 0.8 });
+        put(dog, rbox(0.28, 0.12, 0.12, 0.05), brown, [0, 0.08, 0]);
+        for (const lx of [-0.1, 0.1]) put(dog, rbox(0.04, 0.06, 0.04, 0.01), brown, [lx, 0.02, 0]);
+        const dh = new THREE.Group();
+        dh.position.set(0.15, 0.16, 0);
+        put(dh, rbox(0.12, 0.1, 0.1, 0.04), brown, [0.04, 0.02, 0]);
+        put(dh, rbox(0.03, 0.08, 0.05, 0.01), M("#5a3014"), [0.02, -0.01, 0.06]);
+        put(dh, rbox(0.03, 0.08, 0.05, 0.01), M("#5a3014"), [0.02, -0.01, -0.06]);
+        dog.add(dh);
+        dog.position.set(-0.45, 0.94, -1.95);
+        dog.rotation.y = Math.PI / 2;
+        g.add(dog);
+        dackels.push(dh);
+        put(g, new THREE.CylinderGeometry(0.09, 0.09, 0.14, 16), M("#ffffff", { roughness: 0.9 }), [0.45, 1.01, -1.95]);
+        put(g, new THREE.SphereGeometry(0.1, 16, 10, 0, 6.283, 0, Math.PI / 2), fabricM("#f06aa0"), [0.45, 1.08, -1.95]);
+        put(g, new THREE.SphereGeometry(0.03, 8, 6), M("#ffffff"), [0.45, 1.19, -1.95]);
+        // sticker on the rear window
+        const st = canvasPlane(300, 90, (c, w, h) => {
+          c.fillStyle = "#fff";
+          c.fillRect(0, 0, w, h);
+          c.fillStyle = "#c81e1e";
+          c.font = "900 44px sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText("ABSTAND!", w / 2, h / 2 + 2);
+        }, 0.5, 0.15);
+        st.position.set(0.3, 1.3, -2.175);
+        st.rotation.y = Math.PI;
+        g.add(st);
+        put(g, new THREE.SphereGeometry(0.05, 10, 8), M("#888", { metalness: 0.7 }), [0, 0.3, -2.42]); // tow ball
+        for (const sx of [-1, 1]) put(g, rbox(0.22, 0.22, 0.02, 0.01), M("#1a1a1a"), [sx * 0.86, 0.22, -1.88]); // mud flaps
+        return g;
+      }
+
+      function noiseTex(base, spread, rep, seed = 7, px = 256) {
+        const c = document.createElement("canvas");
+        c.width = c.height = px;
+        const g = c.getContext("2d");
+        g.fillStyle = base;
+        g.fillRect(0, 0, px, px);
+        let sd = seed;
+        const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+        for (let i = 0; i < px * px * 0.18; i++) {
+          const v = (rnd() - 0.5) * spread;
+          g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`;
+          g.fillRect(rnd() * px, rnd() * px, 1 + rnd() * 2, 1 + rnd() * 2);
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(rep[0], rep[1]);
+        return t;
+      }
+      const ASPHALT = noiseTex("#5a5d63", 0.35, [3, 90], 11);
+      const GRASS = noiseTex("#7cc26a", 0.4, [25, 80], 23);
+      const GRASS2 = noiseTex("#8bc77a", 0.4, [20, 20], 29);
+      const PAVE = noiseTex("#c9c4ba", 0.25, [1, 60], 31);
+      const LOT = noiseTex("#7d8088", 0.3, [6, 3], 37);
+      function cloud(x, y, z, sc) {
+        const g = new THREE.Group();
+        const cm = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.25 });
+        for (const [dx, dy, r] of [[0, 0, 1], [1.1, -0.2, 0.8], [-1.1, -0.25, 0.75], [0.5, 0.5, 0.7], [-0.5, 0.4, 0.65]]) {
+          const m = put(g, new THREE.SphereGeometry(r, 16, 12), cm, [dx, dy, 0]);
+          m.castShadow = false;
+        }
+        g.position.set(x, y, z);
+        g.scale.set(sc * 1.4, sc, sc);
+        scene.add(g);
+      }
+
+      // ---------- road set (x = 100), everything scrolls past at exactly 30 km/h ----------
+      const RX = 200,
+        SPEED = 8.33;
+      {
+        const grass = put(scene, new THREE.PlaneGeometry(60, 200), M("#ffffff", { roughness: 1, map: GRASS }), [RX, -0.01, 0], [-Math.PI / 2, 0, 0]);
+        grass.castShadow = false;
+        const road = put(scene, new THREE.PlaneGeometry(6.5, 200), M("#ffffff", { roughness: 0.95, map: ASPHALT }), [RX, 0, 0], [-Math.PI / 2, 0, 0]);
+        road.castShadow = false;
+        for (const s of [-1, 1]) {
+          const w = put(scene, new THREE.PlaneGeometry(0.15, 200), M("#f4f4f4"), [RX + s * 3.0, 0.005, 0], [-Math.PI / 2, 0, 0]);
+          w.castShadow = false;
+          const kerb = put(scene, new THREE.PlaneGeometry(1.6, 200), M("#ffffff", { roughness: 1, map: PAVE }), [RX + s * 4.05, 0.02, 0], [-Math.PI / 2, 0, 0]);
+          kerb.castShadow = false;
+          put(scene, rbox(0.15, 0.12, 200, 0.02), M("#a9a49a"), [RX + s * 3.25, 0.06, 0]);
+        }
+        // hills and clouds far away on both ends
+        for (const zz of [-95, 95])
+          for (let i = 0; i < 5; i++) {
+            const h = put(scene, new THREE.SphereGeometry(1, 24, 16), M(i % 2 ? "#6fb561" : "#82c46f", { roughness: 1 }), [RX - 40 + i * 20, -2, zz + (i % 2) * 6], null, [16, 9 + (i % 3) * 3, 10]);
+            h.castShadow = false;
+          }
+        for (const [dx, y, z, sc] of [[-10, 14, 60, 2.2], [8, 17, 75, 2.6], [-4, 12, -60, 2.0], [12, 15, -75, 2.4], [24, 18, 40, 2.0], [-24, 16, -40, 2.2]]) cloud(RX + dx, y, z, sc);
+      }
+      const scroll = [];
+      {
+        // dashes, trees, lamp posts, houses: placed on a loop that moves toward -z
+        const dash = M("#f4f4f4");
+        for (let i = 0; i < 20; i++) {
+          const d = put(scene, rbox(0.15, 0.01, 1.6, 0.005), dash, [RX, 0.01, 0]);
+          d.castShadow = false;
+          scroll.push({ o: d, z0: i * 5, len: 100 });
+        }
+        const trunk = M("#7a5232"),
+          leaf = M("#3f9a4a", { roughness: 0.9 }),
+          leaf2 = M("#5bb35a", { roughness: 0.9 });
+        for (let i = 0; i < 14; i++) {
+          const g = new THREE.Group();
+          put(g, new THREE.CylinderGeometry(0.12, 0.16, 1.6, 10), trunk, [0, 0.8, 0]);
+          put(g, new THREE.SphereGeometry(0.9, 16, 12), i % 2 ? leaf : leaf2, [0, 2.2, 0]);
+          put(g, new THREE.SphereGeometry(0.65, 16, 12), i % 2 ? leaf2 : leaf, [0.35, 2.75, 0.1]);
+          g.position.set(RX + (i % 2 ? 6.2 : -6.2) + ((i * 37) % 7) * 0.2, 0, 0);
+          scene.add(g);
+          scroll.push({ o: g, z0: i * 7.3, len: 102 });
+        }
+        const pole = M("#5d6168", { metalness: 0.5 });
+        for (let i = 0; i < 6; i++) {
+          const g = new THREE.Group();
+          put(g, new THREE.CylinderGeometry(0.06, 0.08, 4.6, 8), pole, [0, 2.3, 0]);
+          put(g, rbox(0.9, 0.1, 0.25, 0.04), pole, [i % 2 ? -0.4 : 0.4, 4.6, 0]);
+          g.position.set(RX + (i % 2 ? 4.5 : -4.5), 0, 0);
+          scene.add(g);
+          scroll.push({ o: g, z0: i * 17, len: 102 });
+        }
+        const walls = ["#f2c6a0", "#d6e4f0", "#f4e3b0", "#e7c7d6", "#cfe3c2"];
+        for (let i = 0; i < 8; i++) {
+          const g = new THREE.Group();
+          const h = 4 + (i % 3) * 1.2;
+          put(g, rbox(5, h, 5, 0.1), M(walls[i % 5], { roughness: 0.9 }), [0, h / 2, 0]);
+          put(g, rbox(5.3, 0.5, 5.3, 0.1), M("#b0533a"), [0, h + 0.25, 0]);
+          for (let k = 0; k < 2; k++)
+            put(g, rbox(0.9, 0.9, 0.05, 0.02), glass, [i % 2 ? -2.53 : 2.53, 1.6 + k * 1.6, -1], [0, Math.PI / 2, 0]);
+          g.position.set(RX + (i % 2 ? 12 : -12), 0, 0);
+          scene.add(g);
+          scroll.push({ o: g, z0: i * 12.5, len: 100 });
+        }
+        const bush = M("#4f9f45", { roughness: 0.95 }),
+          bush2 = M("#67b556", { roughness: 0.95 });
+        for (let i = 0; i < 18; i++) {
+          const g = new THREE.Group();
+          put(g, new THREE.SphereGeometry(0.45, 14, 10), i % 2 ? bush : bush2, [0, 0.3, 0], null, [1.3, 0.85, 1]);
+          put(g, new THREE.SphereGeometry(0.35, 14, 10), i % 2 ? bush2 : bush, [0.35, 0.35, 0.2]);
+          g.position.set(RX + (i % 2 ? 5.1 : -5.1), 0, 0);
+          scene.add(g);
+          scroll.push({ o: g, z0: i * 5.6 + 2, len: 101 });
+        }
+        const fenceM = M("#f4f1ea");
+        for (let i = 0; i < 40; i++) {
+          const g = new THREE.Group();
+          put(g, rbox(0.08, 0.8, 0.08, 0.02), fenceM, [0, 0.4, 0]);
+          put(g, rbox(0.05, 0.08, 2.5, 0.02), fenceM, [0, 0.6, 1.25]);
+          put(g, rbox(0.05, 0.08, 2.5, 0.02), fenceM, [0, 0.3, 1.25]);
+          g.position.set(RX + 7.8, 0, 0);
+          scene.add(g);
+          scroll.push({ o: g, z0: i * 2.5, len: 100 });
+        }
+        // the 30 sign the camera passes
+        const sign = new THREE.Group();
+        put(sign, new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), pole, [0, 1.1, 0]);
+        const face = canvasPlane(256, 256, (g) => {
+          g.fillStyle = "#e8343c";
+          g.beginPath();
+          g.arc(128, 128, 126, 0, 7);
+          g.fill();
+          g.fillStyle = "#fff";
+          g.beginPath();
+          g.arc(128, 128, 96, 0, 7);
+          g.fill();
+          g.fillStyle = "#111";
+          g.font = "900 120px sans-serif";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText("30", 128, 136);
+        }, 0.75, 0.75);
+        face.position.set(0, 2.4, 0.06);
+        sign.add(face);
+        sign.position.set(RX - 3.7, 0, 0);
+        scene.add(sign);
+        scroll.push({ o: sign, z0: 22, len: 120 });
+      }
+      const roadCab = cabrio();
+      roadCab.position.set(RX - 1.5, 0, 0);
+      scene.add(roadCab);
+      const roadKom = kombi();
+      roadKom.position.set(RX - 1.5, 0, 6.6);
+      scene.add(roadKom);
+
+      // ---------- house set (x = 60): facade, parking, crane ----------
+      const HX = 60;
+      const houseCab = cabrio();
+      const houseKom = kombi();
+      {
+        const ground = put(scene, new THREE.PlaneGeometry(50, 50), M("#ffffff", { roughness: 1, map: GRASS2 }), [HX, -0.01, 6], [-Math.PI / 2, 0, 0]);
+        ground.castShadow = false;
+        const lot = put(scene, new THREE.PlaneGeometry(14, 7), M("#ffffff", { roughness: 1, map: LOT }), [HX, 0.0, 3.2], [-Math.PI / 2, 0, 0]);
+        lot.castShadow = false;
+        for (const x of [-3.3, -1.0, 1.3, 3.6]) {
+          const l = put(scene, new THREE.PlaneGeometry(0.1, 4.6), M("#f4f4f4"), [HX + x, 0.01, 3.4], [-Math.PI / 2, 0, 0]);
+          l.castShadow = false;
+        }
+        const walk = put(scene, new THREE.PlaneGeometry(14, 1.6), M("#d2ccc0", { roughness: 1 }), [HX, 0.02, -0.9], [-Math.PI / 2, 0, 0]);
+        walk.castShadow = false;
+        const wallM = M("#f1e2c6", { roughness: 0.95 });
+        put(scene, rbox(11, 6.6, 7, 0.05), wallM, [HX, 3.3, -5.2]);
+        put(scene, rbox(11.3, 0.35, 7.3, 0.05), M("#d8d0c0"), [HX, 6.75, -5.2]); // flat roof
+        for (const s of [-1, 1]) put(scene, rbox(0.15, 0.5, 7.3, 0.03), M("#d8d0c0"), [HX + s * 5.6, 7.1, -5.2]);
+        put(scene, rbox(11.3, 0.5, 0.15, 0.03), M("#d8d0c0"), [HX, 7.1, -1.6]);
+        // doors: left = Cindy & Achmed (red), right = Jürgen (beige, tidy)
+        put(scene, rbox(1.1, 2.15, 0.1, 0.03), M("#c8323a"), [HX - 2.2, 1.08, -1.66]);
+        put(scene, rbox(1.1, 2.15, 0.1, 0.03), M("#cbb892"), [HX + 2.2, 1.08, -1.66]);
+        for (const x of [-2.2, 2.2]) put(scene, new THREE.SphereGeometry(0.05, 10, 8), M("#e6c068", { metalness: 0.8 }), [HX + x + 0.38, 1.05, -1.58]);
+        // Jürgen: doormat, garden gnome, perfectly cut hedge
+        put(scene, rbox(0.9, 0.03, 0.55, 0.01), M("#7a5a3a"), [HX + 2.2, 0.03, -1.2]);
+        put(scene, rbox(1.4, 0.7, 0.55, 0.04), M("#3f8a44", { roughness: 0.9 }), [HX + 3.7, 0.35, -1.3]);
+        put(scene, new THREE.ConeGeometry(0.12, 0.3, 12), M("#d8262e"), [HX + 1.35, 0.42, -1.25]);
+        put(scene, new THREE.SphereGeometry(0.12, 12, 10), M("#f3c7a5"), [HX + 1.35, 0.22, -1.25]);
+        // Cindy & Achmed: shoes and a pizza box by the door
+        put(scene, rbox(0.45, 0.06, 0.45, 0.02), M("#e9d2a8"), [HX - 3.2, 0.05, -1.25]);
+        // windows
+        for (const [x, y] of [[-4.2, 1.5], [-0.6, 1.5], [0.6, 1.5], [4.2, 1.5], [-4.2, 4.6], [-2.2, 4.6], [0, 4.6], [2.2, 4.6], [4.2, 4.6]]) {
+          put(scene, rbox(1.2, 1.2, 0.08, 0.03), M("#ffffff"), [HX + x, y, -1.66]);
+          put(scene, rbox(1.0, 1.0, 0.1, 0.02), M("#9cc7e0", { roughness: 0.1, metalness: 0.3 }), [HX + x, y, -1.64]);
+        }
+        const plate = canvasPlane(256, 96, (g, w, h) => {
+          g.fillStyle = "#f4f0e6";
+          g.fillRect(0, 0, w, h);
+          g.strokeStyle = "#8a7a5a";
+          g.lineWidth = 8;
+          g.strokeRect(4, 4, w - 8, h - 8);
+          g.fillStyle = "#222";
+          g.font = "700 50px serif";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText("Jürgen", w / 2, h / 2 + 3);
+        }, 0.5, 0.19);
+        plate.position.set(HX + 3.05, 1.45, -1.6);
+        scene.add(plate);
+        // plinth, sills, flower boxes, drainpipes, lamps, house numbers
+        put(scene, rbox(11.1, 0.4, 0.06, 0.02), M("#9a948a"), [HX, 0.2, -1.66]);
+        for (const [x, y] of [[-4.2, 1.5], [-0.6, 1.5], [0.6, 1.5], [4.2, 1.5], [-4.2, 4.6], [-2.2, 4.6], [0, 4.6], [2.2, 4.6], [4.2, 4.6]]) {
+          put(scene, rbox(1.36, 0.07, 0.2, 0.02), M("#ffffff"), [HX + x, y - 0.64, -1.56]);
+          for (const sx of [-1, 1]) put(scene, rbox(0.34, 1.2, 0.05, 0.02), M(x > 0.5 ? "#6f8f5a" : "#8a6a4a"), [HX + x + sx * 0.8, y, -1.62]);
+          if (y > 3 && x > 0.5) {
+            put(scene, rbox(1.1, 0.22, 0.24, 0.04), M("#8a5634"), [HX + x, y - 0.5, -1.45]);
+            for (let i = 0; i < 5; i++) put(scene, new THREE.SphereGeometry(0.08, 10, 8), M(["#e8343c", "#ffd23f", "#ff5fa2"][i % 3]), [HX + x - 0.4 + i * 0.2, y - 0.33, -1.45]);
+          }
+        }
+        for (const sx of [-1, 1]) {
+          put(scene, new THREE.CylinderGeometry(0.06, 0.06, 6.8, 10), M("#8a8f96", { metalness: 0.5 }), [HX + sx * 5.42, 3.4, -1.55]);
+          put(scene, rbox(0.18, 0.26, 0.14, 0.04), new THREE.MeshStandardMaterial({ color: "#fff4c8", emissive: "#ffe08a", emissiveIntensity: 0.5 }), [HX + sx * 2.2 - 0.8, 2.15, -1.58]);
+        }
+        for (const [x, txt] of [[-2.2, "12a"], [2.2, "12b"]]) {
+          const n = canvasPlane(128, 64, (c, w, h) => {
+            c.fillStyle = "#2a2a2a";
+            c.font = "800 44px sans-serif";
+            c.textAlign = "center";
+            c.textBaseline = "middle";
+            c.fillText(txt, w / 2, h / 2);
+          }, 0.34, 0.17);
+          n.position.set(HX + x, 2.42, -1.6);
+          scene.add(n);
+        }
+        // bins: Jürgen's neatly lined up, labelled; next door one overflowing with pizza boxes
+        for (const [i, c] of ["#4a4a4a", "#2a5db0", "#6b4a2e"].entries()) {
+          put(scene, rbox(0.55, 0.9, 0.6, 0.05), M(c), [HX + 4.45 + i * 0.6 - 0.6, 0.45, -1.05]);
+          put(scene, rbox(0.6, 0.06, 0.66, 0.02), M(c), [HX + 4.45 + i * 0.6 - 0.6, 0.92, -1.05]);
+        }
+        put(scene, rbox(0.6, 0.9, 0.62, 0.05), M("#4a4a4a"), [HX - 4.6, 0.45, -1.05]);
+        put(scene, rbox(0.62, 0.06, 0.66, 0.02), M("#4a4a4a"), [HX - 4.6, 1.12, -1.32], [-1.1, 0, 0]);
+        for (let i = 0; i < 4; i++) put(scene, rbox(0.5, 0.05, 0.5, 0.02), M("#e9d2a8"), [HX - 4.6 + (i % 2) * 0.05, 0.95 + i * 0.06, -1.0], [0, i * 0.3, 0.08]);
+        put(scene, new THREE.SphereGeometry(0.28, 12, 10), M("#f2d64b", { roughness: 0.5 }), [HX - 3.95, 0.25, -0.95], null, [1, 0.9, 1]);
+        // "private parking" sign at Jürgen's space
+        put(scene, new THREE.CylinderGeometry(0.04, 0.04, 2.3, 8), M("#8a8f96", { metalness: 0.5 }), [HX + 2.05, 1.15, 0.75]);
+        const ps = canvasPlane(256, 200, (c, w, h) => {
+          c.fillStyle = "#1f5fbf";
+          c.fillRect(0, 0, w, h);
+          c.fillStyle = "#fff";
+          c.fillRect(8, 8, w - 16, h - 16);
+          c.fillStyle = "#1f5fbf";
+          c.font = "900 70px sans-serif";
+          c.textAlign = "center";
+          c.fillText("P", w / 2, 78);
+          c.fillStyle = "#111";
+          c.font = "800 34px sans-serif";
+          c.fillText("PRIVAT", w / 2, 122);
+          c.font = "700 28px sans-serif";
+          c.fillText("nur Jürgen!", w / 2, 164);
+        }, 0.6, 0.47);
+        ps.position.set(HX + 2.05, 2.15, 0.8);
+        scene.add(ps);
+        // tree, street lamp, hedge along the lot, clouds
+        put(scene, new THREE.CylinderGeometry(0.16, 0.22, 2.4, 10), M("#7a5232"), [HX - 6.8, 1.2, 1.0]);
+        put(scene, new THREE.SphereGeometry(1.4, 18, 14), M("#3f9a4a", { roughness: 0.9 }), [HX - 6.8, 3.2, 1.0]);
+        put(scene, new THREE.SphereGeometry(1.0, 18, 14), M("#5bb35a", { roughness: 0.9 }), [HX - 6.2, 3.9, 1.3]);
+        put(scene, new THREE.CylinderGeometry(0.06, 0.08, 4.4, 8), M("#5d6168", { metalness: 0.5 }), [HX - 4.6, 2.2, 6.6]);
+        put(scene, rbox(0.5, 0.18, 0.3, 0.05), M("#5d6168"), [HX - 4.4, 4.4, 6.6]);
+        for (const sx of [-1, 1]) put(scene, rbox(0.6, 0.7, 5.5, 0.15), M("#3f8a44", { roughness: 0.95 }), [HX + sx * 6.2, 0.35, 3.6]);
+        for (const [dx, y, z, sc] of [[-8, 13, -14, 2.2], [6, 15, -18, 2.6], [16, 11, -12, 1.8], [-18, 16, -20, 2.4], [0, 19, -22, 2.0]]) cloud(HX + dx, y, z, sc);
+        // crane
+        const yel = M("#f2b632", { roughness: 0.5 });
+        put(scene, rbox(0.5, 12, 0.5, 0.05), yel, [HX + 7.2, 6, 1.0]);
+        for (let i = 0; i < 12; i++) put(scene, rbox(0.55, 0.06, 0.55, 0.02), M("#c58a12"), [HX + 7.2, 0.5 + i, 1.0]);
+        put(scene, rbox(14, 0.4, 0.4, 0.05), yel, [HX + 2.2, 12.1, 1.0]);
+        put(scene, rbox(1.4, 0.9, 1.0, 0.05), M("#e8e0c8"), [HX + 7.2, 11.5, 1.0]);
+        put(scene, rbox(2.2, 1.1, 1.1, 0.05), M("#6b6b6b"), [HX + 9.8, 11.7, 1.0]);
+        put(scene, rbox(3, 0.3, 3, 0.05), M("#8a8a8a"), [HX + 7.2, 0.15, 1.0]);
+      }
+      houseCab.position.set(HX - 1.6, 0, 3.4);
+      scene.add(houseCab);
+      houseKom.position.set(HX + 1.2, 0, 3.4);
+      scene.add(houseKom);
+      const cable = put(scene, new THREE.CylinderGeometry(0.025, 0.025, 1, 6), M("#222"), [0, 0, 0]);
+      const hook = put(scene, rbox(0.3, 0.25, 0.3, 0.05), M("#e8343c"), [0, 0, 0]);
+      const straps = new THREE.Group();
+      for (const [x, z] of [[-0.8, 1.2], [0.8, 1.2], [-0.8, -1.2], [0.8, -1.2]]) {
+        const s = put(straps, new THREE.CylinderGeometry(0.015, 0.015, 1, 4), M("#333"), [0, 0, 0]);
+        s.userData.end = [x, z];
+      }
+      scene.add(straps);
+
+      // ---------- door with notes (x = 70) ----------
+      const NX = 140;
+      const notes = [];
+      {
+        const wall = put(scene, new THREE.PlaneGeometry(6, 4), M("#eee4d0", { roughness: 0.95 }), [NX, 2, -1.2]);
+        wall.castShadow = false;
+        const fl = put(scene, new THREE.PlaneGeometry(6, 4), M("#b99a78", { roughness: 0.9 }), [NX, 0, 0.6], [-Math.PI / 2, 0, 0]);
+        fl.castShadow = false;
+        put(scene, rbox(1.2, 2.3, 0.12, 0.03), M("#c8323a", { roughness: 0.5 }), [NX, 1.15, -1.14]);
+        put(scene, rbox(1.32, 2.42, 0.08, 0.03), M("#f4efe4"), [NX, 1.2, -1.18]);
+        put(scene, new THREE.SphereGeometry(0.06, 12, 10), M("#e6c068", { metalness: 0.8 }), [NX + 0.42, 1.05, -1.04]);
+        put(scene, rbox(0.9, 0.03, 0.55, 0.01), M("#333"), [NX, 0.02, -0.6]);
+        // sneakers thrown in front of the door
+        for (const [x, r] of [[-0.75, 0.4], [-0.45, -0.3]]) {
+          put(scene, rbox(0.14, 0.12, 0.32, 0.05), M("#f4f0e8"), [NX + x, 0.06, -0.35], [0, r, 0]);
+          put(scene, rbox(0.145, 0.03, 0.26, 0.01), M("#e8434a"), [NX + x, 0.09, -0.35], [0, r, 0]);
+        }
+        const TXT = [
+          ["VIDEO", "LÖSCHEN!", "– J."],
+          ["GRILLEN", "VERBOTEN!", "§ 7 Hausordnung"],
+          ["RUHE!!!", "SONNTAG!", "Letzte Warnung. – J."],
+        ];
+        const POS = [
+          [-0.25, 1.7, 0.08],
+          [0.28, 1.38, -0.1],
+          [-0.15, 1.02, 0.06],
+        ];
+        TXT.forEach((lines, i) => {
+          const n = canvasPlane(320, 320, (g, w, h) => {
+            g.fillStyle = "#fff59a";
+            g.fillRect(0, 0, w, h);
+            g.fillStyle = "rgba(0,0,0,.06)";
+            g.fillRect(0, 0, w, 40);
+            g.fillStyle = "#1b2a6b";
+            g.textAlign = "center";
+            g.font = "900 58px sans-serif";
+            g.fillText(lines[0], w / 2, 110);
+            g.fillText(lines[1], w / 2, 180);
+            g.font = "700 30px sans-serif";
+            g.fillText(lines[2], w / 2, 262);
+          }, 0.42, 0.42);
+          n.position.set(NX + POS[i][0], POS[i][1], -1.06 + i * 0.004);
+          n.rotation.z = POS[i][2];
+          scene.add(n);
+          notes.push(n);
+        });
+      }
+
+      // ---------- balconies (x = 80) ----------
+      const BX = 120;
+      const grillSmoke = [];
+      {
+        const wall = put(scene, new THREE.PlaneGeometry(8, 5), M("#f1e2c6", { roughness: 0.95 }), [BX, 2.2, -1.2]);
+        wall.castShadow = false;
+        const fl = put(scene, new THREE.PlaneGeometry(8, 3), M("#bdb6aa", { roughness: 1 }), [BX, 0, 0.3], [-Math.PI / 2, 0, 0]);
+        fl.castShadow = false;
+        put(scene, rbox(8, 0.12, 0.12, 0.03), M("#ffffff"), [BX, 1.05, 1.5]);
+        for (let i = 0; i < 27; i++) put(scene, rbox(0.04, 1.0, 0.04, 0.01), M("#ffffff"), [BX - 4 + i * 0.3, 0.52, 1.5]);
+        put(scene, rbox(0.14, 2.6, 2.7, 0.03), M("#e4d4b4"), [BX + 0.15, 1.3, 0.15]); // divider
+        for (const x of [-1.9, 2.1]) {
+          put(scene, rbox(1.2, 2.2, 0.08, 0.03), M("#ffffff"), [BX + x, 1.1, -1.16]);
+          put(scene, rbox(1.0, 2.0, 0.1, 0.02), M("#9cc7e0", { roughness: 0.1, metalness: 0.3 }), [BX + x, 1.1, -1.14]);
+        }
+        // Jürgen's side: flower box and a tidy little chair
+        put(scene, rbox(0.9, 0.22, 0.25, 0.04), M("#8a5634"), [BX + 1.2, 1.2, 1.38]);
+        for (let i = 0; i < 5; i++) put(scene, new THREE.SphereGeometry(0.07, 10, 8), M(["#e8343c", "#ffd23f", "#ff5fa2"][i % 3]), [BX + 0.85 + i * 0.18, 1.36, 1.38]);
+        // Achmed's side: fairy lights, speaker, plastic chair
+        for (let i = 0; i < 14; i++) {
+          const b = put(scene, new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: ["#ffe27a", "#ff7ad9", "#7ad3ff"][i % 3] }), [BX - 3.9 + i * 0.28, 1.18 + Math.sin(i * 1.1) * 0.03, 1.5]);
+          b.castShadow = false;
+        }
+        put(scene, rbox(0.4, 0.65, 0.38, 0.06), M("#1c1c1e"), [BX - 3.3, 0.33, -0.5]);
+        for (const y of [0.2, 0.45]) put(scene, new THREE.CylinderGeometry(0.11, 0.11, 0.02, 20), M("#444"), [BX - 3.3, y, -0.3], [Math.PI / 2, 0, 0]);
+        const chairM = M("#f4f4f0", { roughness: 0.5 });
+        put(scene, rbox(0.5, 0.06, 0.5, 0.03), chairM, [BX - 3.0, 0.45, 0.6]);
+        put(scene, rbox(0.5, 0.5, 0.06, 0.03), chairM, [BX - 3.0, 0.72, 0.35]);
+        for (const [x, z] of [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]]) put(scene, rbox(0.04, 0.45, 0.04, 0.01), chairM, [BX - 3.0 + x, 0.22, 0.6 + z]);
+        // Jürgen's side: little table with a coffee cup, thermometer, gnome
+        put(scene, new THREE.CylinderGeometry(0.3, 0.3, 0.04, 20), M("#e8e0c8"), [BX + 2.6, 0.72, 0.2]);
+        put(scene, new THREE.CylinderGeometry(0.03, 0.03, 0.7, 8), M("#8a8f96"), [BX + 2.6, 0.36, 0.2]);
+        put(scene, new THREE.CylinderGeometry(0.05, 0.04, 0.09, 12), M("#ffffff"), [BX + 2.55, 0.79, 0.2]);
+        put(scene, rbox(0.08, 0.35, 0.02, 0.01), M("#ffffff"), [BX + 3.2, 1.6, -1.18]);
+        put(scene, rbox(0.02, 0.24, 0.025, 0.005), M("#e8343c"), [BX + 3.2, 1.56, -1.165]);
+        put(scene, new THREE.ConeGeometry(0.1, 0.26, 12), M("#d8262e"), [BX + 0.6, 0.38, -0.7]);
+        put(scene, new THREE.SphereGeometry(0.11, 12, 10), M("#f3c7a5"), [BX + 0.6, 0.2, -0.7]);
+        put(scene, rbox(0.2, 0.12, 0.16, 0.04), M("#2f6fbf"), [BX + 0.6, 0.06, -0.7]);
+        // the grill
+        const gx = BX - 1.3;
+        put(scene, rbox(0.75, 0.32, 0.5, 0.06), M("#2a2a2e", { metalness: 0.4 }), [gx, 0.88, 0.55]);
+        for (const [x, z] of [[-0.3, 0.2], [0.3, 0.2], [-0.3, -0.2], [0.3, -0.2]]) put(scene, rbox(0.04, 0.72, 0.04, 0.01), M("#2a2a2e"), [gx + x, 0.36, 0.55 + z]);
+        put(scene, rbox(0.66, 0.03, 0.42, 0.01), new THREE.MeshStandardMaterial({ color: "#ff6a2a", emissive: "#ff4a10", emissiveIntensity: 0.9 }), [gx, 1.03, 0.55]);
+        for (let i = 0; i < 4; i++) put(scene, new THREE.CapsuleGeometry(0.04, 0.32, 4, 8), M("#a0522d", { roughness: 0.6 }), [gx - 0.2 + i * 0.13, 1.07, 0.55], [Math.PI / 2, 0, Math.PI / 2]);
+        const sm = new THREE.MeshStandardMaterial({ color: "#d9d9d9", roughness: 1, transparent: true, opacity: 0.6 });
+        for (let i = 0; i < 9; i++) {
+          const m = put(scene, new THREE.SphereGeometry(0.16, 10, 8), sm.clone(), [gx, 1.2, 0.55]);
+          m.castShadow = false;
+          grillSmoke.push(m);
+        }
+      }
+
+      // ---------- Jürgen's living room (x = 150) ----------
+      {
+        const frameM = M("#8a6a3a");
+        put(scene, rbox(0.9, 0.7, 0.05, 0.02), frameM, [149.2, 2.1, -1.17]);
+        const pic = canvasPlane(256, 196, (g, w, h) => {
+          g.fillStyle = "#cfe3f0";
+          g.fillRect(0, 0, w, h);
+          g.fillStyle = "#7cc26a";
+          g.fillRect(0, h * 0.62, w, h);
+          g.fillStyle = "#d8c7a0";
+          g.fillRect(70, 100, 120, 40);
+          g.fillStyle = "#333";
+          g.beginPath();
+          g.arc(95, 142, 12, 0, 7);
+          g.arc(165, 142, 12, 0, 7);
+          g.fill();
+        }, 0.78, 0.58);
+        pic.position.set(149.2, 2.1, -1.14);
+        scene.add(pic);
+        // cuckoo-style clock
+        put(scene, rbox(0.5, 0.6, 0.2, 0.04), M("#6b4a2e"), [151.2, 2.2, -1.08]);
+        put(scene, new THREE.ConeGeometry(0.42, 0.3, 4), M("#4a3220"), [151.2, 2.62, -1.08], [0, Math.PI / 4, 0]);
+        put(scene, new THREE.CylinderGeometry(0.17, 0.17, 0.03, 24), M("#f4efe4"), [151.2, 2.2, -0.97], [Math.PI / 2, 0, 0]);
+        put(scene, new THREE.CylinderGeometry(0.34, 0.2, 0.5, 16), M("#b0533a"), [151.4, 0.25, -0.9]);
+        put(scene, new THREE.SphereGeometry(0.4, 14, 10), M("#3f9a4a", { roughness: 0.9 }), [151.4, 0.8, -0.9]);
+        put(scene, rbox(1.6, 0.9, 0.5, 0.08), M("#8a7a5a"), [148.9, 0.45, -0.9]);
+        put(scene, rbox(0.5, 0.02, 0.4, 0.01), M("#efe8d8"), [148.9, 0.91, -0.9]);
+      }
+
+      // the wall Achmed drills into (living room), with a hole
+      {
+        const w = put(scene, new THREE.PlaneGeometry(2.2, 2.8), M("#f1e6d2", { roughness: 0.95 }), [-3.4, 1.4, 1.0], [0, Math.PI / 2, 0]);
+        w.castShadow = false;
+        put(scene, new THREE.CylinderGeometry(0.035, 0.035, 0.02, 16), M("#3a3a3a"), [-3.39, 1.32, 1.0], [0, 0, Math.PI / 2]);
+      }
+      const dust = [];
+      for (let i = 0; i < 8; i++) {
+        const d = put(scene, new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshStandardMaterial({ color: "#e9e2d4", transparent: true, opacity: 0.8 }), [-3.3, 1.32, 1.0]);
+        d.castShadow = false;
+        dust.push(d);
+      }
+
+      // ---------- drill prop ----------
+      function drillProp() {
+        const g = new THREE.Group();
+        put(g, rbox(0.1, 0.12, 0.28, 0.03), M("#2f8f4a"), [0, 0.02, 0.06]);
+        put(g, rbox(0.07, 0.16, 0.08, 0.02), M("#222"), [0, -0.1, 0]);
+        put(g, new THREE.CylinderGeometry(0.012, 0.012, 0.2, 6), M("#c9ced6", { metalness: 0.9 }), [0, 0.02, 0.3], [Math.PI / 2, 0, 0]);
+        return g;
+      }
+
+      // ---------- cast ----------
+      const CINDY = {
+        hairStyle: "bun",
+        scrunchie: "#ff5fa2",
+        lashes: true,
+        longLashes: true,
+        lipgloss: "#e0607e",
+        mole: true,
+        earrings: "ear",
+        nails: "#ff5fa2",
+        hoodie: true,
+        crop: true,
+        wideJeans: true,
+        chunky: true,
+        phone: "#f27aa6",
+        head: [0.6, 0.62, 0.55, 0.2],
+        wide: 0.92,
+        skin: "#f3c7a5",
+        skinDark: "#e8ad8c",
+        hair: "#ecc35e",
+        brow: "#b08a4a",
+        top: "#f28fb0",
+        pants: "#8fb0d8",
+        shoes: "#f4f0e8",
+      };
+      const ACHMED = {
+        hairStyle: "curly",
+        fade: "#6b5243",
+        beard: "goatee",
+        browSlit: true,
+        smirk: true,
+        hoodie: true,
+        goldChain: true,
+        earStuds: true,
+        shoeStripe: "#e8434a",
+        browH: 0.075,
+        browW: 0.17,
+        head: [0.68, 0.66, 0.58, 0.12],
+        wide: 1.18,
+        skin: "#e9b48e",
+        skinDark: "#d99a74",
+        hair: "#2e2018",
+        top: "#2a2a2e",
+        pants: "#3b4a63",
+        shoes: "#f4f0e8",
+        phone: "#2a2a2a",
+      };
+      const JUERGEN = {
+        glasses: "#4a4036",
+        mustache: true,
+        browH: 0.07,
+        browW: 0.17,
+        head: [0.64, 0.64, 0.58, 0.14],
+        wide: 1.05,
+        belly: true,
+        skin: "#f0c8a8",
+        skinDark: "#dcae8e",
+        hair: "#aaa39a",
+        brow: "#8a8379",
+        top: "#8b6b4a",
+        pants: "#7d6247",
+        shoes: "#f2f2ee",
+        phone: "#3a3a3a",
+      };
+      const PYJ = { ...JUERGEN, top: "#8fb0e0", pants: "#8fb0e0", stripes: true, shoes: "#6b4a3a" };
+      const SHIRT = (() => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g = c.getContext("2d");
+        g.fillStyle = "#dfeaf5";
+        g.fillRect(0, 0, 64, 64);
+        g.fillStyle = "rgba(60,100,170,.45)";
+        for (let i = 0; i < 64; i += 16) {
+          g.fillRect(i, 0, 5, 64);
+          g.fillRect(0, i, 64, 5);
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(3, 6);
+        return t;
+      })();
+      // old-man outfit: checked shirt under a brown cardigan with buttons, sandals over white socks, flat cap
+      function dressOld(p, o, sit, cap) {
+        const hipY = sit ? 0.5 : 0.8,
+          ty = hipY + 0.3,
+          W = o.wide || 1;
+        const shirt = new THREE.MeshStandardMaterial({ color: "#ffffff", map: SHIRT, roughness: 0.85 });
+        put(p, rbox(0.15, 0.6, 0.02, 0.008), shirt, [0, ty + 0.01, 0.176]);
+        put(p, new THREE.SphereGeometry(1, 24, 16), shirt, [0, ty - 0.08, 0.106], null, [0.075, 0.236, 0.172]);
+        for (const sx of [-1, 1]) put(p, rbox(0.13, 0.07, 0.03, 0.01), shirt, [sx * 0.07, ty + 0.33, 0.1], [0.3, 0, sx * -0.55]);
+        const btn = M("#4a3420", { roughness: 0.4 });
+        for (let i = 0; i < 4; i++) {
+          const y = ty + 0.2 - i * 0.14,
+            x = 0.09;
+          const dy = (y - (ty - 0.08)) / 0.24;
+          const k = 1 - (x / (0.27 * W)) ** 2 - dy * dy;
+          const z = Math.max(0.19, k > 0 ? 0.1 + 0.17 * Math.sqrt(k) : 0.19) + 0.008;
+          put(p, new THREE.SphereGeometry(0.018, 8, 6), btn, [x, y, z]);
+        }
+        const sole = M("#5a3a22"),
+          strap = M("#6b4a2e", { roughness: 0.6 });
+        for (const sx of [-1, 1]) {
+          const fz = sit ? 0.5 : 0.05;
+          put(p, rbox(0.24, 0.035, 0.33, 0.01), sole, [sx * 0.13, 0.015, fz]);
+          for (const dz of [-0.03, 0.08]) put(p, rbox(0.232, 0.035, 0.05, 0.01), strap, [sx * 0.13, 0.105, fz + dz]);
+        }
+        if (cap) {
+          const cm = M("#5a4e40", { roughness: 0.95 });
+          const hd = p.userData.head;
+          put(hd, new THREE.SphereGeometry(1, 32, 16, 0, 6.283, 0, Math.PI / 2), cm, [0, 0.36, -0.02], null, [0.43, 0.2, 0.41]);
+          put(hd, rbox(0.84, 0.08, 0.78, 0.035), cm, [0, 0.36, -0.02]);
+          put(hd, rbox(0.58, 0.05, 0.26, 0.02), cm, [0, 0.36, 0.44], [0.14, 0, 0]);
+        }
+      }
+      const AMT = {
+        hairStyle: "bald",
+        hairRing: true,
+        mustache: "walrus",
+        mustacheColor: "#6a5a4a",
+        head: [0.66, 0.64, 0.58, 0.14],
+        wide: 1.2,
+        belly: true,
+        skin: "#e6b08c",
+        skinDark: "#d49a76",
+        hair: "#5a4a3a",
+        top: "#2d3e66",
+        pants: "#2d3e66",
+        shoes: "#1a1a1a",
+        phone: "#a0522d",
+      };
+      function person(o, pose, pos, ry = 0, scale = 1) {
+        const p = makePerson({ ...o, pose });
+        p.position.set(...pos);
+        p.rotation.y = ry;
+        p.scale.setScalar(scale);
+        scene.add(p);
+        return p;
+      }
+      function addShades(p, o) {
+        const g = new THREE.Group();
+        const hd = o.head[2];
+        const blk = M("#111", { roughness: 0.15, metalness: 0.4 });
+        for (const s of [-1, 1]) put(g, rbox(0.22, 0.14, 0.03, 0.04), blk, [s * 0.135, 0.0, hd / 2 + 0.04]);
+        put(g, rbox(0.08, 0.025, 0.02, 0.01), blk, [0, 0.04, hd / 2 + 0.04]);
+        p.userData.head.add(g);
+        p.userData.shades = g;
+      }
+      const C = {
+        // road
+        aCar: person(ACHMED, "sit", [RX - 1.92, 0.22, -0.2], 0, 0.9),
+        cCar: person(CINDY, "sit", [RX - 1.08, 0.22, -0.2], 0, 0.9),
+        jCar: person(JUERGEN, "sit", [RX - 1.92, 0.3, 6.05], 0, 0.82),
+        // house
+        aPark: person(ACHMED, "sit", [HX - 2.02, 0.22, 3.2], 0, 0.9),
+        cPark: person(CINDY, "sit", [HX - 1.18, 0.22, 3.2], 0, 0.9),
+        jWalk: person(JUERGEN, "stand", [HX + 2.6, 0, 1.6], Math.PI, 1.02),
+        jDoor: person(JUERGEN, "stand", [HX + 2.2, 0, -0.9], 0, 1.02),
+        aLook: person(ACHMED, "stand", [HX - 0.5, 0, 2.2], 0, 1.08),
+        cLook: person(CINDY, "stand", [HX - 1.45, 0, 2.3], 0.2),
+        jLook: person(JUERGEN, "stand", [HX + 2.7, 0, 0.4], -0.35, 1.02),
+        // Jürgen's room
+        jRoom: person(JUERGEN, "stand", [150.2, 0, 0.0], -0.1, 1.02),
+        jPyj: person(PYJ, "stand", [150.1, 0, 0.2], 0, 1.02),
+        // balcony
+        aBal: person(ACHMED, "stand", [BX - 2.15, 0, 0.3], 0.35, 1.08),
+        oBal: person(AMT, "stand", [BX - 0.6, 0, 0.5], -0.35, 1.05),
+        jBal: person(JUERGEN, "stand", [BX + 1.3, 0, 0.35], -0.35, 1.02),
+        // living room: drilling
+        aDrill: person(ACHMED, "stand", [-2.5, 0, 0.9], -1.25, 1.08),
+        // portraits
+        cPic: person(CINDY, "stand", [20, 0, 0], -0.1),
+        aPic: person(ACHMED, "stand", [24, 0, 0], 0.1, 1.08),
+        jPic: person(JUERGEN, "stand", [28, 0, 0], 0, 1.02),
+      };
+      for (const k of ["aCar", "cCar", "aPark", "cPark"]) addShades(C[k], k[0] === "a" ? ACHMED : CINDY);
+      for (const [k, sit, cap] of [["jCar", 1, 1], ["jWalk", 0, 1], ["jDoor", 0, 1], ["jLook", 0, 1], ["jRoom", 0, 0], ["jBal", 0, 0], ["jPic", 0, 1]]) dressOld(C[k], JUERGEN, !!sit, !!cap);
+      // a sausage for the Ordnungsamt and the drill for Achmed take the place of their phones
+      {
+        const ph = C.aDrill.userData.phone;
+        const d = drillProp();
+        d.position.copy(ph.position);
+        d.rotation.set(-1.2, 0, 0);
+        ph.parent.add(d);
+        ph.visible = false;
+        C.aDrill.userData.drill = d;
+      }
+      const JUERGENS = ["jCar", "jWalk", "jDoor", "jLook", "jRoom", "jPyj", "jBal"];
+      // red head + smoke for every Jürgen
+      const RED = new THREE.Color("#e8322a");
+      for (const k of JUERGENS) {
+        const p = C[k];
+        const skinMats = new Set();
+        p.traverse((m) => {
+          if (m.isMesh && m.material && m.material.color) {
+            const hx = "#" + m.material.color.getHexString();
+            if (hx === JUERGEN.skin || hx === JUERGEN.skinDark) skinMats.add(m.material);
+          }
+        });
+        p.userData.skinMats = [...skinMats].map((m) => ({ m, c0: m.color.clone() }));
+        const puffs = [];
+        for (let i = 0; i < 12; i++) {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshStandardMaterial({ color: "#8a8a8a", roughness: 1, transparent: true, opacity: 0.7 }));
+          m.castShadow = false;
+          p.userData.head.add(m);
+          puffs.push(m);
+        }
+        p.userData.puffs = puffs;
+      }
+      function setAnger(p, red, smoke, steam, t) {
+        for (const { m, c0 } of p.userData.skinMats) m.color.copy(c0).lerp(RED, red);
+        p.userData.puffs.forEach((m, i) => {
+          if (smoke <= 0 && !steam) return void (m.visible = false);
+          m.visible = true;
+          const per = steam ? 0.55 : 1.1;
+          const ph = ((t / per + i / 12) % 1 + 1) % 1;
+          if (steam) {
+            // two white jets out of the ears
+            const s = i % 2 ? 1 : -1;
+            m.position.set(s * (0.36 + ph * 0.9), 0.05 + ph * 0.5, 0);
+            m.scale.setScalar(0.6 + ph * 2.4);
+            m.material.color.set("#ffffff");
+            m.material.opacity = 0.85 * (1 - ph);
+          } else {
+            const a = i * 2.4;
+            m.position.set(Math.sin(a) * 0.12 * (1 + ph), 0.42 + ph * 0.9 * smoke, Math.cos(a) * 0.1);
+            m.scale.setScalar((0.6 + ph * 2.2) * Math.min(1.4, 0.5 + smoke));
+            m.material.color.set("#7a7a7a");
+            m.material.opacity = 0.75 * (1 - ph) * Math.min(1, smoke);
+          }
+        });
+      }
+      const GROUPS = {
+        road: ["aCar", "cCar", "jCar"],
+        park: ["aPark", "cPark", "jWalk"],
+        parkD: ["aPark", "cPark", "jDoor"],
+        door: ["jDoor"],
+        room: ["jRoom"],
+        pyj: ["jPyj"],
+        notes: [],
+        balc: ["aBal", "jBal"],
+        balcO: ["aBal", "oBal", "jBal"],
+        drill: ["aDrill"],
+        crane: ["jLook"],
+        look: ["aLook", "cLook"],
+        lookJ: ["jLook"],
+        end: ["aLook", "cLook", "jLook"],
+      };
+      const PICS = ["cPic", "aPic", "jPic"];
+      const DEFAULT = {
+        aCar: { mood: "smug", head: 0, phone: false },
+        cCar: { mood: "smug", head: 0, phone: false },
+        jCar: { mood: "annoyed", phone: false },
+        aPark: { mood: "smug", phone: false },
+        cPark: { mood: "smug", phone: false },
+        jWalk: { mood: "annoyed", phone: false },
+        jDoor: { mood: "annoyed", phone: false, arms: "cross" },
+        aLook: { mood: "shocked", phone: false },
+        cLook: { mood: "shocked", phone: false },
+        jLook: { mood: "smug", phone: false, arms: "cross" },
+        jRoom: { mood: "annoyed", phone: true, arms: "phoneLook" },
+        jPyj: { mood: "angry", phone: false, arms: "handsUp" },
+        aBal: { mood: "happy", phone: false, arms: "reach" },
+        oBal: { mood: "happy", phone: true, arms: "phoneUp" },
+        jBal: { mood: "angry", phone: false, arms: "cross" },
+        aDrill: { mood: "smug", phone: false, arms: "point" },
+        cPic: { mood: "smug" },
+        aPic: { mood: "smug" },
+        jPic: { mood: "annoyed" },
+      };
+
+      // ---------- portraits + the phone still (rendered once, deterministic) ----------
+      const pcam = new THREE.PerspectiveCamera(26, 1080 / 1920, 0.05, 80);
+      for (const k of Object.keys(C)) C[k].visible = PICS.includes(k);
+      for (const k of ["aBal", "jBal", "oBal"]) C[k].visible = false;
+      function portrait(key, y, dist = 2.6) {
+        const p = C[key];
+        p.userData.setMood(DEFAULT[key].mood);
+        p.userData.setArms("rest");
+        if (p.userData.phone) p.userData.phone.visible = false;
+        pcam.position.set(p.position.x, y + 0.05, dist);
+        pcam.lookAt(p.position.x, y - 0.12, 0);
+        pcam.updateProjectionMatrix();
+        renderer.render(scene, pcam);
+        return canvas.toDataURL("image/jpeg", 0.85);
+      }
+      const PIC = { cindy: portrait("cPic", 1.75), achmed: portrait("aPic", 1.9), juergen: portrait("jPic", 1.85) };
+      {
+        // what Cindy films: the estate car from the cabrio, Jürgen red in the back window
+        for (const k of Object.keys(C)) C[k].visible = k === "jCar";
+        setAnger(C.jCar, 0.9, 0.9, false, 0.4);
+        C.jCar.userData.setMood("angry");
+        scene.background = SKY;
+        pcam.fov = 40;
+        pcam.position.set(RX - 1.5, 1.7, 0.9);
+        pcam.lookAt(RX - 1.5, 1.2, 6.6);
+        pcam.updateProjectionMatrix();
+        renderer.render(scene, pcam);
+        PIC.kombi = canvas.toDataURL("image/jpeg", 0.85);
+        scene.background = INDOOR;
+      }
+      document.querySelectorAll("img[data-pic]").forEach((im) => (im.src = PIC[im.dataset.pic]));
+
+      // ---------- cameras ----------
+      const CAM = {
+        // road: cars drive toward +z
+        ROAD_FRONT: { p: [RX - 1.4, 2.0, 5.2], l: [RX - 1.5, 1.05, 0], f: 50 },
+        ROAD_BACK: { p: [RX - 0.4, 3.4, -6.0], l: [RX - 1.5, 1.3, 5.0], f: 50 },
+        ROAD_SIDE: { p: [RX + 5.5, 2.2, 1.5], l: [RX - 1.5, 1.0, 3.2], f: 50 },
+        ROAD_A: { p: [RX - 4.6, 1.75, 1.9], l: [RX - 1.85, 1.35, -0.2], f: 44 },
+        ROAD_C: { p: [RX + 1.7, 1.75, 1.9], l: [RX - 1.1, 1.35, -0.2], f: 44 },
+        ROAD_J: { p: [RX - 1.85, 1.2, 10.2], l: [RX - 1.92, 1.3, 6.05], f: 40 },
+        // house
+        PARK_WIDE: { p: [HX + 0.3, 3.3, 13.8], l: [HX + 0.3, 1.2, 1.0], f: 50 },
+        PARK_C: { p: [HX - 1.4, 3.1, 8.6], l: [HX - 1.6, 1.35, 3.0], f: 44 },
+        DOOR_J: { p: [HX + 3.1, 1.8, 3.1], l: [HX + 2.2, 1.6, -0.9], f: 48 },
+        CRANE: { p: [HX + 0.5, 4.0, 18.0], l: [HX - 0.6, 5.2, 0.0], f: 50 },
+        ROOF: { p: [HX - 1.6, 9.6, 6.5], l: [HX - 2.2, 7.2, -4.2], f: 46 },
+        LOOK: { p: [HX - 0.9, 0.9, 6.6], l: [HX - 1.0, 2.8, 0.0], f: 54 },
+        LOOK_J: { p: [HX + 3.0, 1.65, 4.0], l: [HX + 2.7, 1.45, 0.4], f: 46 },
+        END: { p: [HX + 0.6, 4.5, 12.5], l: [HX + 0.5, 1.8, 0.5], f: 54 },
+        // others
+        NOTES: { p: [NX + 0.2, 1.5, 2.4], l: [NX, 1.35, -1.1], f: 44 },
+        ROOM: { p: [150.3, 1.6, 4.0], l: [150.2, 1.3, 0.0], f: 46 },
+        PYJ: { p: [150.15, 1.7, 4.6], l: [150.1, 1.6, 0.2], f: 48 },
+        BALC: { p: [BX - 0.25, 2.3, 10.6], l: [BX - 0.25, 1.35, 0.3], f: 46 },
+        BALC_J: { p: [BX + 0.6, 1.8, 4.2], l: [BX + 1.3, 1.5, 0.35], f: 44 },
+        DRILL: { p: [-1.9, 1.9, 5.4], l: [-2.9, 1.35, 0.9], f: 46 },
+      };
+      const OUTDOOR = ["ROAD", "PARK", "DOOR", "CRANE", "ROOF", "LOOK", "END", "BALC"];
+
+      // ---------- shots: w = word index where the shot starts ----------
+      const SHOTS = [
+        { w: 0, cam: "ROAD_FRONT", show: "road", zoomFrom: 1.3, shake: 0.6, bob: 1, set: { aCar: { mood: "smug" }, cCar: { mood: "laugh" } } },
+        { w: 5, cam: "ROAD_BACK", show: "road", set: {} },
+        { w: 9, cam: "ROAD_J", show: "road", set: { jCar: { mood: "neutral" } } },
+        { w: 11, cam: "ROAD_J", show: "road", speed: 1, set: { jCar: { mood: "smug" } } },
+        { w: 13, cam: "ROAD_A", show: "road", talk: "aCar", shake: 0.5, flashAt: [0.02, 0.32], headFlash: 1, set: { aCar: { mood: "angry", arms: "point" }, cCar: { mood: "laugh" } } },
+        { w: 17, cam: "ROAD_J", show: "road", talk: "jCar", red: 0.45, set: { jCar: { mood: "angry" } } },
+        { w: 20, cam: "ROAD_C", show: "road", ui: "rec", set: { cCar: { mood: "laugh", arms: "phoneUp", phone: true } } },
+        { w: 25, cam: "ROAD_J", show: "road", redRamp: [0.2, 0.95], smokeAt: 29, set: { jCar: { mood: "angry" } } },
+        { w: 32, cam: "PARK_WIDE", show: "park", walk: 1 },
+        { w: 39, cam: "PARK_C", show: "parkD", talk: "cPark", set: { cPark: { mood: "shocked", shades: 0, head: 0.4 }, aPark: { mood: "shocked", head: 0.4 } } },
+        { w: 44, cam: "DOOR_J", show: "door", red: 0.3, big: "DER NEUE\nNACHBAR.", bigSize: 110, bigTop: 300 },
+        { w: 50, cam: "ROOM", show: "room", set: { jRoom: { mood: "annoyed" } } },
+        { w: 54, cam: "ROOM", show: "room", ui: "vid", set: { jRoom: { mood: "angry" } } },
+        { w: 57, cam: "ROOM", show: "room", redRamp: [0.4, 1], smoke: 1, zoomFrom: 1.15, set: { jRoom: { mood: "angry" } } },
+        // Zettel 1
+        { w: 60, cam: "NOTES", show: "notes", note: 1 },
+        { w: 62, cam: "BALC", show: "balc", set: { aBal: { mood: "happy" }, jBal: { mood: "annoyed" } } },
+        { w: 67, cam: "BALC_J", show: "balc", red: 0.6, smoke: 0.5, set: { jBal: { mood: "angry", arms: "phoneUp", phone: true } } },
+        { w: 71, cam: "BALC", show: "balcO", red: 0.9, smoke: 1.1, set: { jBal: { mood: "angry", arms: "cross" }, aBal: { mood: "laugh" } } },
+        // Zettel 2
+        { w: 75, cam: "NOTES", show: "notes", note: 2 },
+        { w: 77, cam: "DRILL", show: "drill", shakeCont: 0.25, set: { aDrill: { mood: "smug" } } },
+        { w: 82, cam: "DRILL", show: "drill", clock: 1, shakeCont: 0.25, set: { aDrill: { mood: "laugh" } } },
+        { w: 85, cam: "PYJ", show: "pyj", red: 1, steam: 1, shake: 0.6, set: { jPyj: { mood: "angry" } } },
+        // Zettel 3
+        { w: 91, cam: "NOTES", show: "notes", note: 3 },
+        { w: 93, cam: "CRANE", show: "crane", lift: 1 },
+        { w: 99, cam: "ROOF", show: "crane", roof: 1, punch: [0.1, 0.1] },
+        { w: 106, cam: "LOOK", show: "look", talk: "aLook", roof: 1, shake: 0.5, set: { aLook: { mood: "shocked", arms: "handsUp", head: 0 }, cLook: { mood: "shocked", head: 0.3 } } },
+        { w: 109, cam: "LOOK_J", show: "lookJ", talk: "jLook", roof: 1, set: { jLook: { mood: "smug" } } },
+        { w: 110, cam: "END", show: "end", roof: 1, team: 1, noCap: 1, set: { jLook: { mood: "smug" } } },
+      ];
+      for (const s of SHOTS) s.t = s.w === 0 ? 0 : T(s.w) - 0.06;
+      const noteAt = (t) => {
+        let d = 0;
+        for (const s of SHOTS) if (s.note && t >= s.t) d = s.note;
+        return t >= T(93) - 0.06 ? 0 : d;
+      };
+      const noteT0 = (t) => {
+        let a = -1;
+        for (const s of SHOTS) if (s.note && t >= s.t) a = s.t;
+        return a;
+      };
+
+      // ---------- helpers ----------
+      const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.05, 220);
+      const v3 = (a) => new THREE.Vector3(...a);
+      const $ = (id) => document.getElementById(id);
+      const backOut = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2);
+      const popScale = (dt, d = 0.22) => (dt < 0 ? 0 : dt >= d ? 1 : Math.max(0, backOut(dt / d)));
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const easeOut = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+      const smooth = (x) => {
+        x = clamp01(x);
+        return x * x * (3 - 2 * x);
+      };
+      const mouthLevel = (t) => +(MOUTH[Math.floor(t * 30)] || 0);
+      const blinkAt = (t, k) => {
+        let h = 0;
+        for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) % 997;
+        const per = 3.1 + (h % 13) / 10,
+          ph = (t + h * 0.37) % per;
+        return ph < 0.16 ? Math.sin((ph / 0.16) * Math.PI) : 0;
+      };
+      const show = (id, on) => ($(id).style.visibility = on ? "visible" : "hidden");
+      const SCR = {};
+      document.querySelectorAll(".scr").forEach((s) => (SCR[s.dataset.scr] = s));
+      const shotIdx = (t) => {
+        let k = 0;
+        for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t) k = i;
+        return k;
+      };
+      const placeOf = (S) => S.cam.split("_")[0];
+      const uiStart = (k) => {
+        let j = k;
+        while (j > 0 && SHOTS[j - 1].ui === SHOTS[k].ui) j--;
+        return SHOTS[j].t;
+      };
+      // the cabrio's trip to the roof: up, over, down
+      const ROOF_POS = [HX - 2.2, 6.93, -4.2];
+      function cabPos(t) {
+        const a = T(93) + 0.3,
+          b = T(99) - 0.15;
+        const q = clamp01((t - a) / (b - a));
+        const p0 = [HX - 1.6, 0, 3.4];
+        const up = 9.0;
+        let x, y, z;
+        if (q < 0.45) {
+          const e = smooth(q / 0.45);
+          x = p0[0];
+          z = p0[2];
+          y = e * up;
+        } else if (q < 0.8) {
+          const e = smooth((q - 0.45) / 0.35);
+          x = p0[0] + (ROOF_POS[0] - p0[0]) * e;
+          z = p0[2] + (ROOF_POS[2] - p0[2]) * e;
+          y = up;
+        } else {
+          const e = smooth((q - 0.8) / 0.2);
+          x = ROOF_POS[0];
+          z = ROOF_POS[2];
+          y = up + (ROOF_POS[1] - up) * e;
+        }
+        return { x, y, z, q, sway: q > 0 && q < 1 ? Math.sin(t * 3.1) * 0.06 : 0 };
+      }
+
+      function renderAt(t) {
+        const k = shotIdx(t);
+        const S = SHOTS[k];
+        const PS = SHOTS[k - 1];
+        const t0 = S.t;
+        const t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t : TOTAL;
+        const dt = t - t0;
+        const p = clamp01(dt / (t1 - t0));
+        const place = placeOf(S);
+        scene.background = OUTDOOR.includes(place) ? SKY : INDOOR;
+
+        // scenery and wheels keep moving on the road
+        const dist = t * SPEED;
+        for (const s of scroll) s.o.position.z = ((((s.z0 - dist) % s.len) + s.len) % s.len) - s.len / 2 + 3;
+        for (const w of wheels) w.rotation.x = dist / 0.36;
+        dackels.forEach((d, i) => (d.rotation.z = Math.sin(t * 5.5 + i) * 0.35));
+        roadCab.position.y = S.bob ? Math.abs(Math.sin(t * 7.5)) * 0.03 : Math.abs(Math.sin(t * 5)) * 0.012;
+        roadKom.position.y = Math.abs(Math.sin(t * 4.3 + 1)) * 0.01;
+        // Lichthupe: the cabrio's headlights blink twice
+        const blink = S.headFlash && ((dt > 0.02 && dt < 0.2) || (dt > 0.32 && dt < 0.5));
+        roadCab.userData.lights.head.forEach((h) => (h.material.emissiveIntensity = blink ? 6 : 0.6));
+        // the house cabrio: parked, lifted, or on the roof
+        const cp = cabPos(t);
+        const onRoof = !!S.roof || t >= T(99) - 0.15;
+        if (S.lift || onRoof) {
+          houseCab.position.set(cp.x, cp.y, cp.z);
+          houseCab.rotation.z = cp.sway;
+        } else {
+          houseCab.position.set(HX - 1.6, 0, 3.4);
+          houseCab.rotation.z = 0;
+        }
+        const hookY = houseCab.position.y + 2.4;
+        const lifting = !!S.lift && cp.q < 1;
+        cable.visible = hook.visible = straps.visible = lifting;
+        if (lifting) {
+          const top = 12.0;
+          cable.position.set(houseCab.position.x, (top + hookY) / 2, houseCab.position.z);
+          cable.scale.y = top - hookY;
+          hook.position.set(houseCab.position.x, hookY, houseCab.position.z);
+          straps.children.forEach((s) => {
+            const [ex, ez] = s.userData.end;
+            const a = new THREE.Vector3(houseCab.position.x, hookY, houseCab.position.z);
+            const b = new THREE.Vector3(houseCab.position.x + ex, houseCab.position.y + 0.9, houseCab.position.z + ez);
+            s.position.copy(a).add(b).multiplyScalar(0.5);
+            s.scale.y = a.distanceTo(b);
+            s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+          });
+        }
+        // the notes on the door appear one after another
+        notes.forEach((n, i) => {
+          const s = SHOTS.find((x) => x.note === i + 1);
+          const sc = popScale(t - s.t - 0.12, 0.25);
+          n.visible = sc > 0;
+          n.scale.setScalar(Math.max(0.001, sc));
+        });
+        // drill dust
+        dust.forEach((d, i) => {
+          const ph = (t / 0.7 + i / 8) % 1;
+          d.visible = S.show === "drill";
+          d.position.set(-3.3 + ph * 0.35, 1.32 - ph * ph * 0.9 + Math.sin(i * 3.1) * 0.05, 1.0 + Math.cos(i * 2.3) * ph * 0.3);
+          d.scale.setScalar(0.5 + ph * 1.4);
+          d.material.opacity = 0.8 * (1 - ph);
+        });
+        // grill smoke
+        grillSmoke.forEach((m, i) => {
+          const ph = (t / 1.6 + i / 9) % 1;
+          m.position.set(BX - 1.3 + ph * 0.5 + Math.sin(i * 2.1 + t) * 0.08, 1.15 + ph * 1.5, 0.75 + Math.cos(i * 1.3) * 0.1);
+          m.scale.setScalar(0.6 + ph * 2);
+          m.material.opacity = 0.45 * (1 - ph);
+        });
+
+        // cast visibility + poses
+        const vis = GROUPS[S.show] || [];
+        for (const key of Object.keys(C)) {
+          const p0 = C[key];
+          p0.visible = vis.includes(key);
+          if (!p0.visible) continue;
+          const d = { ...DEFAULT[key], ...((S.set || {})[key] || {}) };
+          if (p0.userData.phone) p0.userData.phone.visible = !!d.phone && key !== "aDrill";
+          if (p0.userData.shades) p0.userData.shades.visible = d.shades !== 0;
+          p0.userData.setMood(d.mood || "neutral", -1);
+          p0.userData.setBlink(p0.userData.shades && d.shades !== 0 ? 0 : blinkAt(t, key));
+          p0.userData.setArms(d.arms || "rest");
+          p0.userData.setSweat(!!d.sweat);
+          const ph = (key.charCodeAt(0) * 1.7 + key.charCodeAt(1) * 0.9 + key.length) % 6.28;
+          p0.userData.baseRotY ??= p0.rotation.y;
+          p0.userData.baseScaleY ??= p0.scale.y;
+          p0.userData.basePos ??= p0.position.clone();
+          p0.rotation.y = p0.userData.baseRotY + Math.sin(t * 0.9 + ph) * 0.03;
+          p0.scale.y = p0.userData.baseScaleY * (1 + Math.sin(t * 2.3 + ph) * 0.007);
+          p0.userData.head.rotation.y = (d.head ?? 0) + Math.sin(t * 0.7 + ph * 2) * 0.06;
+          p0.userData.head.rotation.z = Math.sin(t * 1.3 + ph) * 0.03;
+          p0.userData.head.rotation.x = Math.sin(t * 1.1 + ph * 3) * 0.02;
+          // people in the cabrio ride with it
+          if (key === "aCar" || key === "cCar") p0.position.y = p0.userData.basePos.y + roadCab.position.y;
+          // Jürgen walks from his car to his door while Cindy talks
+          if (key === "jWalk") {
+            const e = smooth((t - T(32)) / (T(39) - T(32)));
+            p0.position.set(HX + 2.6 + (2.2 - 2.6) * e, Math.abs(Math.sin(p * Math.PI * 5)) * 0.04, 1.6 + (-1.2 - 1.6) * e);
+          }
+          // the drill shakes the arm
+          if (key === "aDrill") p0.userData.arms[1].rotation.x += Math.sin(t * 60) * 0.03;
+        }
+        // anger of the visible Jürgen
+        let red = S.red || 0,
+          smoke = S.smoke || 0;
+        if (S.redRamp) red = S.redRamp[0] + (S.redRamp[1] - S.redRamp[0]) * smooth(dt / 1.2);
+        if (S.smokeAt != null) smoke = clamp01((t - T(S.smokeAt) + 0.05) / 0.4) * 1.1;
+        for (const k of JUERGENS) if (C[k].visible) setAnger(C[k], red, smoke, !!S.steam, t);
+
+        // camera: slow push-in, glide inside one place, shake, crash zoom, punch-in
+        const camState = (S2, e2) => {
+          const c2 = CAM[S2.cam];
+          const ps = v3(c2.p),
+            lk = v3(c2.l);
+          ps.add(lk.clone().sub(ps).multiplyScalar(0.07 * e2));
+          return { pos: ps, look: lk, f: c2.f };
+        };
+        const e = p * p * (3 - 2 * p);
+        const cur = camState(S, e);
+        const GLIDE = 0.34;
+        if (PS && dt < GLIDE && PS.cam !== S.cam && placeOf(PS) === place && !S.shake && !S.zoomFrom) {
+          const from = camState(PS, 1);
+          const x = dt / GLIDE,
+            kk = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+          cur.pos.lerpVectors(from.pos, cur.pos, kk);
+          cur.look.lerpVectors(from.look, cur.look, kk);
+          cur.f = from.f + (cur.f - from.f) * kk;
+        }
+        // on the road the camera rides along
+        if (place === "ROAD") cur.pos.y += Math.sin(t * 6.3) * 0.01;
+        let f = cur.f;
+        if (S.shake) {
+          const a = S.shake * 0.025 * Math.max(0, 1 - dt / 0.8);
+          cur.pos.x += Math.sin(t * 73) * a;
+          cur.pos.y += Math.sin(t * 91 + 1) * a;
+        }
+        if (S.shakeCont) {
+          cur.pos.x += Math.sin(t * 83) * 0.012 * S.shakeCont * 4;
+          cur.pos.y += Math.sin(t * 97 + 1) * 0.012 * S.shakeCont * 4;
+        }
+        if (S.zoomFrom) f *= 1 + (S.zoomFrom - 1) * (1 - easeOut(dt / 0.35));
+        if (S.punch) f *= 1 - S.punch[1] * easeOut((dt - S.punch[0]) / 0.14);
+        camera.fov = f;
+        camera.updateProjectionMatrix();
+        camera.position.copy(cur.pos);
+        camera.lookAt(cur.look);
+
+        // the character who speaks moves the mouth (narrator lines: nobody)
+        const seg = SEGS.find((s) => t >= s.start - 0.02 && t <= s.end + 0.05);
+        let talker = null;
+        if (seg && seg.who !== "N" && S.talk && C[S.talk].visible) {
+          talker = S.talk;
+          const d = { ...DEFAULT[talker], ...((S.set || {})[talker] || {}) };
+          const lv = mouthLevel(t);
+          C[talker].userData.setMood(d.mood || "neutral", lv);
+          const talkK = Math.min(1, lv / 3);
+          C[talker].userData.head.rotation.x += -0.006 * lv + Math.sin(t * 8.5) * 0.045 * talkK;
+          C[talker].userData.head.rotation.z += Math.sin(t * 3.1) * 0.05 * talkK;
+        }
+        renderer.render(scene, camera);
+        window.__probe = { t, k, cam: S.cam, ui: S.ui || "", talker, seg: seg ? seg.n : "", C, camera, THREE };
+
+        // place change: short blur dip
+        let dip = 0;
+        const NS = SHOTS[k + 1];
+        if (PS && placeOf(PS) !== place && dt < 0.18) dip = 1 - dt / 0.18;
+        if (NS && placeOf(NS) !== place && t1 - t < 0.1) dip = Math.max(dip, 1 - (t1 - t) / 0.1);
+        canvas.style.filter = dip > 0.02 ? `blur(${(dip * 12).toFixed(2)}px) brightness(${(1 + 0.15 * dip).toFixed(3)})` : "none";
+
+        // ---------- overlays ----------
+        const ui = S.ui || "";
+        show("phone", !!ui);
+        if (ui) {
+          for (const [name, el] of Object.entries(SCR)) el.style.display = name === ui ? "block" : "none";
+          const ud = t - uiStart(k);
+          $("phone").style.transform = `scale(${(0.6 + 0.4 * popScale(ud, 0.3)) * 0.84})`;
+          if (ui === "vid") {
+            // the views count up to two million on "Millionen"
+            const q = clamp01((t - T(54) + 0.05) / (T(59) - T(54)));
+            const v = Math.round(2000000 * (1 - Math.pow(1 - q, 2.2)));
+            $("views").textContent = "👁 " + v.toLocaleString("de-DE");
+            $("views").style.transform = `scale(${1 + 0.15 * Math.sin(clamp01((t - T(58)) / 0.3) * Math.PI)})`;
+          }
+        }
+        show("speed", !!S.speed && dt > 0.1);
+        if (S.speed) $("speed").style.transform = `scale(${popScale(dt - 0.1, 0.25)})`;
+        const dn = noteAt(t);
+        show("day", dn > 0);
+        if (dn) {
+          $("day").textContent = "ZETTEL " + dn;
+          $("day").style.transform = `rotate(-3deg) scale(${popScale(t - noteT0(t), 0.3)})`;
+        }
+        show("nclock", !!S.clock);
+        if (S.clock) $("nclock").style.transform = `scale(${popScale(dt - 0.05, 0.25)})`;
+        show("team", !!S.team);
+        if (S.team) $("team").style.transform = `scale(${popScale(dt, 0.3)})`;
+        show("big", !!S.big && dt >= 0);
+        if (S.big) {
+          $("big").textContent = S.big;
+          $("big").style.top = (S.bigTop || 300) + "px";
+          $("big").style.fontSize = (S.bigSize || 150) + "px";
+          $("big").style.color = S.bigColor || "";
+          $("big").style.transform = `rotate(-4deg) scale(${popScale(dt - 0.1, 0.25)})`;
+        }
+        // light flash (Lichthupe)
+        let fl = 0;
+        if (S.flashAt) for (const a of [].concat(S.flashAt)) if (dt - a >= 0 && dt - a < 0.16) fl = Math.max(fl, 0.7 * (1 - (dt - a) / 0.16));
+        $("flash").style.opacity = fl.toFixed(3);
+        // captions
+        let g = null;
+        for (const c of CAPS) if (t >= c.t0 && t < c.t1) g = c;
+        const cap = $("cap");
+        if (g && !S.noCap) {
+          cap.innerHTML = g.w.map((w, i) => (i === g.hi ? `<b>${w}</b>` : w)).join(" ");
+          cap.style.transform = `scale(${0.82 + 0.18 * popScale(t - g.t0, 0.14)})`;
+        } else cap.innerHTML = "";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+      window.addEventListener("hf-seek", (e) => {
+        if (typeof e.detail?.time === "number") renderAt(Math.max(0, Math.min(TOTAL - 0.001, e.detail.time)));
+      });
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ep04"] = tl;
+    </script>
+  </body>
+</html>

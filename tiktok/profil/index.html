@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de"><head><meta charset="UTF-8" /><title>Profilbild</title>
+<style>html,body{margin:0;background:#000}#stage{width:1080px;height:1080px}</style></head>
+<body><div id="stage"></div>
+<script type="module">
+import { THREE, makePerson, makeRenderer, addLights } from "./assets/world.js";
+const P = new URLSearchParams(location.search);
+const renderer = makeRenderer(document.getElementById("stage"), 1080, 1080);
+const scene = new THREE.Scene();
+{
+  const cv = document.createElement("canvas"); cv.width = cv.height = 512;
+  const g = cv.getContext("2d"), gr = g.createRadialGradient(256, 220, 40, 256, 256, 380);
+  gr.addColorStop(0, P.get("bg1") || "#ffe27a"); gr.addColorStop(1, P.get("bg") || "#ff5fa2");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx;
+}
+addLights(scene);
+      const CINDY = {
+        hairStyle: "bun",
+        scrunchie: "#ff5fa2",
+        lashes: true,
+        longLashes: true,
+        lipgloss: "#e0607e",
+        mole: true,
+        earrings: "ear",
+        nails: "#ff5fa2",
+        hoodie: true,
+        crop: true,
+        wideJeans: true,
+        chunky: true,
+        phone: "#f27aa6",
+        head: [0.6, 0.62, 0.55, 0.2],
+        wide: 0.92,
+        skin: "#f3c7a5",
+        skinDark: "#e8ad8c",
+        hair: "#ecc35e",
+        brow: "#b08a4a",
+        top: "#f28fb0",
+        pants: "#8fb0d8",
+        shoes: "#f4f0e8",
+      };
+      const ACHMED = {
+        hairStyle: "curly",
+        fade: "#6b5243",
+        beard: "goatee",
+        browSlit: true,
+        smirk: true,
+        hoodie: true,
+        goldChain: true,
+        earStuds: true,
+        shoeStripe: "#e8434a",
+        browH: 0.075,
+        browW: 0.17,
+        head: [0.68, 0.66, 0.58, 0.12],
+        wide: 1.18,
+        skin: "#e9b48e",
+        skinDark: "#d99a74",
+        hair: "#2e2018",
+        top: "#2a2a2e",
+        pants: "#3b4a63",
+        shoes: "#f4f0e8",
+        phone: "#2a2a2a",
+      };
+
+const cm = P.get("cm") || "annoyed", am = P.get("am") || "smug";
+const c = makePerson({ ...CINDY, pose: "stand" }); c.position.set(-0.46, 0, 0.15); c.rotation.y = +(P.get("cr") || 0.25); scene.add(c);
+const a = makePerson({ ...ACHMED, pose: "stand" }); a.position.set(0.44, 0, -0.1); a.rotation.y = +(P.get("ar") || -0.2); a.scale.setScalar(1.08); scene.add(a);
+c.userData.setMood(cm, -1); c.userData.setArms(P.get("ca") || "cross"); c.userData.head.rotation.y = +(P.get("ch") || 0.35); c.userData.head.rotation.z = 0.06;
+a.userData.setMood(am, -1); a.userData.setArms(P.get("aa") || "shrug"); a.userData.head.rotation.y = +(P.get("ah") || -0.15); a.userData.head.rotation.z = -0.05;
+if (a.userData.phone) a.userData.phone.visible = P.get("aphone") === "1";
+if (c.userData.phone) c.userData.phone.visible = false;
+a.userData.setSweat(P.get("sweat") === "1");
+const camera = new THREE.PerspectiveCamera(+(P.get("f") || 30), 1, 0.05, 60);
+camera.position.set(0, +(P.get("cy") || 1.75), +(P.get("cz") || 5.2));
+camera.lookAt(0.03, +(P.get("ly") || 1.55), 0);
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>
